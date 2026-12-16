@@ -1,195 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Harivya | AI Websites & Automation for Local Businesses</title>
-  <meta name="description" content="Websites, WhatsApp AI agents, automation and video editing for businesses in Hyderabad.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harivya Digital Solutions — Premium Digital Work</title>
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --panel:#121214;
+    --panel2:#17171a;
+    --gold:#d6b25e;
+    --gold-soft:rgba(214,178,94,.14);
+    --text:#f6f3ec;
+    --muted:#aaa49a;
+    --line:rgba(255,255,255,.09);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+  h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:700}
+  h1{font-size:clamp(40px,6vw,76px)}
+  h2{font-size:clamp(30px,4vw,48px)}
+  p{color:var(--muted)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:50px;padding:0 24px;border-radius:999px;
+    font-weight:700;font-size:15px;border:1px solid transparent;
+    transition:transform .2s ease,background .2s ease,border-color .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:#17130a}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:rgba(214,178,94,.5)}
+
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,10,11,.78);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+  .brand-mark{
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#e8c878,#b58b35);color:#17130a;font-weight:900;
+  }
+  .brand small{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:600}
+  .nav-links{display:flex;align-items:center;gap:28px;font-size:14px;color:#d6d1c8}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav-cta .btn{min-height:42px;padding:0 17px;font-size:13px}
+  .menu-toggle{display:none;background:none;border:0;color:var(--text);font-size:24px}
+
+  .hero{position:relative;padding:92px 0 78px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-260px;right:-180px;width:720px;height:720px;
+    background:radial-gradient(circle,rgba(214,178,94,.18),transparent 62%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;position:relative}
+  .hero p.lead{font-size:18px;max-width:590px;margin:24px 0 32px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .trust{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+  .trust span{
+    font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:#cfc8ba;border:1px solid var(--line);border-radius:999px;padding:8px 13px;
+    background:rgba(255,255,255,.025);
+  }
+  .cap-card{
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    border:1px solid var(--line);border-radius:28px;padding:26px;
+    box-shadow:0 30px 90px rgba(0,0,0,.45);
+  }
+  .cap-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .cap-top strong{font-size:14px;letter-spacing:.02em}
+  .online{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#9fe3bd}
+  .online i{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.14)}
+  .cap-row{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line)}
+  .cap-row:last-child{border-bottom:0}
+  .cap-row span{font-size:14px;color:#d9d4ca}
+  .cap-row em{font-style:normal;font-size:12px;color:var(--gold)}
+  .cap-note{margin-top:18px;padding:15px;border-radius:14px;background:var(--gold-soft);font-size:13px;color:#e7d6ad}
+
+  section.block{padding:86px 0}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}
+  .section-head p{max-width:490px}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .service{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:transform .22s ease,border-color .22s ease,background .22s ease;
+  }
+  .service:hover{transform:translateY(-4px);border-color:rgba(214,178,94,.38);background:var(--panel2)}
+  .service .num{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:.14em}
+  .service h3{font-size:21px;margin:16px 0 10px}
+  .service p{font-size:14px}
+  .service ul{list-style:none;margin-top:18px;display:flex;flex-wrap:wrap;gap:7px}
+  .service li{font-size:11px;color:#cfc8ba;border:1px solid var(--line);padding:5px 9px;border-radius:999px}
+
+  .tech{background:linear-gradient(180deg,rgba(255,255,255,.018),transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tech-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .tech-card h3{font-size:15px;margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{font-size:12px;color:#d7d1c6;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+
+  .cta{
+    margin:80px 0;padding:44px;border-radius:26px;
+    background:linear-gradient(135deg,rgba(214,178,94,.17),rgba(255,255,255,.03));
+    border:1px solid rgba(214,178,94,.28);
+    display:flex;align-items:center;justify-content:space-between;gap:30px;
+  }
+  .cta h2{font-size:clamp(26px,3vw,38px);max-width:650px}
+  .cta p{margin-top:8px}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+
+  .chat-launch{
+    position:fixed;right:22px;bottom:22px;z-index:200;
+    display:inline-flex;align-items:center;gap:9px;height:56px;padding:0 18px 0 16px;
+    border-radius:999px;background:#111;color:#fff;border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 14px 40px rgba(0,0,0,.4);font-weight:700;font-size:14px;cursor:pointer;
+  }
+  .chat-launch i{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.14)}
+  .chat-launch svg{width:21px;height:21px}
+
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .services{grid-template-columns:repeat(2,1fr)}
+    .tech-grid{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+    .menu-toggle{display:block}
+    .nav-cta .btn-ghost{display:none}
+  }
+  @media(max-width:640px){
+    .wrap{width:calc(100% - 36px)}
+    .nav{height:68px}
+    .brand small{display:none}
+    .hero{padding:58px 0 52px}
+    .hero p.lead{font-size:16px;margin:20px 0 26px}
+    .hero-actions{flex-direction:column}
+    .hero-actions .btn{width:100%}
+    .cap-card{padding:20px;border-radius:22px}
+    section.block{padding:58px 0}
+    .section-head{display:block;margin-bottom:26px}
+    .section-head p{margin-top:12px}
+    .services,.tech-grid{grid-template-columns:1fr}
+    .cta{margin:52px 0;padding:28px 22px;flex-direction:column;align-items:flex-start}
+    .cta .btn{width:100%}
+    .chat-launch{right:14px;bottom:14px;height:52px;padding:0 15px 0 13px;font-size:13px}
+    footer{padding-bottom:76px}
+  }
+</style>
 </head>
 <body>
-  <header class="header">
-    <div class="container nav">
-      <a class="logo" href="#">Harivya</a>
-      <nav>
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a class="btn small" href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
 
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="brand-mark">H</span>
+      <span>Harivya<small>DIGITAL SOLUTIONS</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#tech">Technologies</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="tel:+910000000000">Call Now</a>
+      <a class="btn btn-gold" href="#contact">Start a Project</a>
+    </div>
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main>
   <section class="hero">
-    <div class="container">
-      <p class="eyebrow">Hyderabad · Web · AI · Automation · Video</p>
-      <h1>AI-powered websites and automation that bring you more enquiries.</h1>
-      <p class="lead">I build business websites, WhatsApp AI assistants and lead automation for local businesses, with video content to promote them.</p>
-      <div class="actions">
-        <a class="btn" href="#work">See demos</a>
-        <a class="btn ghost" href="#contact">Get a free mockup</a>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Web • Automation • AI • Video</span>
+        <h1>Premium digital work that moves your business forward.</h1>
+        <p class="lead">We design and develop high-performance websites, run digital promotions, build AI-powered automations, and create videos that convert.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#contact">Start a Project</a>
+          <a class="btn btn-ghost" href="#services">Explore Services</a>
+        </div>
+        <div class="trust">
+          <span>Web Development</span><span>Digital Marketing</span><span>AI Automation</span><span>Video Editing</span>
+        </div>
       </div>
+      <aside class="cap-card" aria-label="What we do">
+        <div class="cap-top"><strong>What we build</strong><span class="online"><i></i>Available</span></div>
+        <div class="cap-row"><span>Websites & Web Apps</span><em>Design + Code</em></div>
+        <div class="cap-row"><span>Digital Promotions</span><em>SEO + Ads</em></div>
+        <div class="cap-row"><span>Automation & AI</span><em>Workflows</em></div>
+        <div class="cap-row"><span>Video Editing</span><em>Reels + Ads</em></div>
+        <div class="cap-note">Have a question? Use Live Chat or call us directly — we will guide you.</div>
+      </aside>
     </div>
   </section>
-  <!-- About Section -->
-<section id="about" class="section about-section">
-  <div class="container">
-    <p class="section-label">About Me</p>
-    <h2 class="section-title">Building practical AI-powered web experiences</h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>
-          I'm Hari, a freelance web developer and automation builder behind
-          Vennela AI. I help small businesses and creators turn manual work
-          into simple, reliable digital systems.
-        </p>
-        <p>
-          My work combines clean websites, workflow automation, and AI
-          assistants that save time and make everyday operations smoother.
-        </p>
-        <a href="#contact" class="btn btn-primary">Let's work together</a>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Services</span><h2>Everything your business needs to look and work better.</h2></div>
+        <p>One team for design, development, promotions, automation, and video — so your brand stays consistent everywhere.</p>
       </div>
-      <div class="about-highlights">
-        <div class="highlight-card">
-          <span class="highlight-number">Web</span>
-          <p>Fast, responsive websites built for real business needs.</p>
-        </div>
-        <div class="highlight-card">
-          <span class="highlight-number">AI</span>
-          <p>Chatbots and assistants that handle repetitive conversations.</p>
-        </div>
-        <div class="highlight-card">
-          <span class="highlight-number">Auto</span>
-          <p>n8n workflows that connect tools and remove manual steps.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Services Section -->
-<section id="services" class="section services-section">
-  <div class="container">
-    <p class="section-label">Services</p>
-    <h2 class="section-title">What I can build for you</h2>
-    <div class="services-grid">
-      <article class="service-card">
-        <h3>Website Development</h3>
-        <p>
-          Clean, mobile-friendly websites for portfolios, clinics, and small
-          businesses — designed to load fast and convert visitors.
-        </p>
-      </article>
-
-      <article class="service-card">
-        <h3>AI Chatbot Setup</h3>
-        <p>
-          Custom chatbots that answer common questions, qualify leads, and
-          hand off important conversations to you.
-        </p>
-      </article>
-
-      <article class="service-card">
-        <h3>Workflow Automation</h3>
-        <p>
-          n8n automations for email follow-ups, lead capture, reminders, and
-          connecting the tools you already use.
-        </p>
-      </article>
-
-      <article class="service-card">
-        <h3>Landing Pages</h3>
-        <p>
-          Focused one-page sites for launches, offers, and service businesses
-          that need a clear call to action.
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
-
-  <section id="work" class="section">
-    <div class="container">
-      <h2>Demo work</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>SmileCare Dental Clinic</h3>
-          <p class="tag">Website + chat assistant</p>
-          <p>Clinic website with services, doctors, appointment form and an enquiry chat assistant.</p>
-          <a class="link" href="https://harivyaofficial-droid.github.io/smilecare-clinic-demo/" target="_blank" rel="noopener">View live demo</a>
+      <div class="services">
+        <article class="service">
+          <div class="num">01</div><h3>Web Design & Development</h3>
+          <p>Fast, responsive, SEO-friendly websites and web apps built to convert visitors into customers.</p>
+          <ul><li>React</li><li>Next.js</li><li>WordPress</li><li>Node.js</li></ul>
         </article>
-        <article class="card">
-          <h3>Lead Automation</h3>
-          <p class="tag">n8n workflow</p>
-          <p>Enquiry form, n8n webhook and instant personalized auto-reply for every lead.</p>
-          <video class="demo-video" controls muted playsinline preload="metadata">
-            <source src="https://harivyaofficial-droid.github.io/smilecare-clinic-demo/demo-lead-automation.mp4" type="video/mp4">
-          </video>
-          <a class="link" href="https://harivyaofficial-droid.github.io/smilecare-clinic-demo/" target="_blank" rel="noopener">View live demo</a>
+        <article class="service">
+          <div class="num">02</div><h3>Digital Promotions</h3>
+          <p>SEO, paid ads, landing pages, and analytics that bring the right traffic and measurable leads.</p>
+          <ul><li>SEO</li><li>Google Ads</li><li>Meta Ads</li><li>Analytics</li></ul>
         </article>
-        <article class="card">
-          <h3>Video Showreel</h3>
-          <p class="tag">Wedding · Birthday · Promo</p>
-          <p>Wedding highlights, birthday edits, invitation videos and promo reels.</p>
-          <span class="soon">Coming soon</span>
+        <article class="service">
+          <div class="num">03</div><h3>Automation</h3>
+          <p>Connect your tools and remove repetitive work with reliable business workflows.</p>
+          <ul><li>n8n</li><li>Make</li><li>Zapier</li><li>APIs</li></ul>
+        </article>
+        <article class="service">
+          <div class="num">04</div><h3>AI Automation</h3>
+          <p>AI chatbots, document processing, lead qualification, and custom assistants for real business tasks.</p>
+          <ul><li>OpenAI</li><li>Gemini</li><li>Claude</li><li>Custom AI</li></ul>
+        </article>
+        <article class="service">
+          <div class="num">05</div><h3>Video Editing</h3>
+          <p>Clean edits, motion graphics, reels, and ads designed to hold attention and drive action.</p>
+          <ul><li>Premiere Pro</li><li>DaVinci Resolve</li></ul>
+        </article>
+        <article class="service">
+          <div class="num">06</div><h3>Ongoing Support</h3>
+          <p>Maintenance, updates, performance checks, and improvements after launch.</p>
+          <ul><li>Support</li><li>Hosting</li><li>Security</li><li>Updates</li></ul>
         </article>
       </div>
     </div>
   </section>
 
-  
-
-  <section id="process" class="section">
-    <div class="container">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><strong>Discuss</strong> your business and goals in a short call.</li>
-        <li><strong>Agree</strong> scope, price and timeline in writing.</li>
-        <li><strong>Build</strong> with daily progress updates.</li>
-        <li><strong>Launch</strong> and support with a monthly care plan.</li>
-      </ol>
+  <section class="block tech" id="tech">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Technologies</span><h2>Tools we use to build reliable digital systems.</h2></div>
+        <p>We choose the right stack for the job — not the trendiest one.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card"><h3>Frontend</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Tailwind</span></div></div>
+        <div class="tech-card"><h3>Backend & Data</h3><div class="chips"><span>Node.js</span><span>Python</span><span>PHP</span><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>REST APIs</span></div></div>
+        <div class="tech-card"><h3>AI & Automation</h3><div class="chips"><span>OpenAI</span><span>Gemini</span><span>Claude</span><span>n8n</span><span>Make</span><span>Zapier</span></div></div>
+        <div class="tech-card"><h3>Marketing</h3><div class="chips"><span>SEO</span><span>Google Ads</span><span>Meta Ads</span><span>Google Analytics</span><span>Search Console</span></div></div>
+        <div class="tech-card"><h3>Cloud & Hosting</h3><div class="chips"><span>Vercel</span><span>Netlify</span><span>Cloudflare</span><span>GitHub Pages</span></div></div>
+        <div class="tech-card"><h3>Video</h3><div class="chips"><span>Premiere Pro</span><span>DaVinci Resolve</span></div></div>
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="section alt">
-    <div class="container narrow center">
-      <h2>Let's talk</h2>
-      <p>Send a message and I will share a free mockup for your business.</p>
-      <a class="btn" href="https://wa.me/917013653695?text=Hi%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener">Chat on WhatsApp</a>
-      <p class="small">Email: harivyaofficial@gmail.com</p>
+  <section class="wrap">
+    <div class="cta" id="contact">
+      <div><h2>Ready to build something that looks premium and works hard?</h2><p>Tell us what you need — website, promotions, automation, AI, or video.</p></div>
+      <a class="btn btn-gold" href="mailto:hello@harivya.com">Start a Conversation</a>
     </div>
   </section>
+</main>
 
-  <footer class="footer"><div class="container">© 2026 Harivya · Hyderabad, India</div></footer>
+<footer>
+  <div class="wrap">© 2026 Harivya Digital Solutions. Websites, automation, AI, and video.</div>
+</footer>
 
-<section id="demos" style="padding:70px 20px;font-family:system-ui,-apple-system,sans-serif;max-width:1050px;margin:0 auto;">
-  <h2 style="text-align:center;font-size:2rem;margin:0 0 8px;">Live Demos</h2>
-  <p style="text-align:center;color:#666;margin:0 0 44px;">Real, working samples built by Harivya Digital Solutions</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;">
-    <div style="border:1px solid #e5e7eb;border-radius:14px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.05);">
-      <div style="font-size:1.25rem;font-weight:700;margin-bottom:8px;">SmileCare Clinic Website</div>
-      <p style="color:#555;font-size:.95rem;line-height:1.5;">Responsive dental clinic site with appointment form and an AI-style chatbot.</p>
-      <a href="https://harivyaofficial-droid.github.io/smilecare-clinic-demo/" target="_blank" style="display:inline-block;margin-top:12px;background:#2563eb;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;">View Live Site &rarr;</a>
-    </div>
-    <div style="border:1px solid #e5e7eb;border-radius:14px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.05);">
-      <div style="font-size:1.25rem;font-weight:700;margin-bottom:8px;">AI Chatbot Lead Form</div>
-      <p style="color:#555;font-size:.95rem;line-height:1.5;">Website form that captures a lead and instantly generates a smart, personalised reply using n8n + AI.</p>
-      <span style="display:inline-block;margin-top:12px;background:#f3f4f6;color:#374151;padding:9px 16px;border-radius:8px;font-weight:600;font-size:.9rem;">Live demo on request</span>
-    </div>
-    <div style="border:1px solid #e5e7eb;border-radius:14px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.05);">
-      <div style="font-size:1.25rem;font-weight:700;margin-bottom:8px;">Email Auto-Responder</div>
-      <p style="color:#555;font-size:.95rem;line-height:1.5;">Lead triggers an automatic, personalised confirmation email via n8n + Gmail SMTP &mdash; delivered in seconds.</p>
-      <span style="display:inline-block;margin-top:12px;background:#f3f4f6;color:#374151;padding:9px 16px;border-radius:8px;font-weight:600;font-size:.9rem;">Live demo on request</span>
-    </div>
-  </div>
-</section>
-<!-- Harivya Portfolio FAQ Chatbot v25 -->
+<script>
+  document.querySelector('.menu-toggle').addEventListener('click', function(){
+    var links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.position = 'absolute';
+    links.style.top = '68px';
+    links.style.left = '18px';
+    links.style.right = '18px';
+    links.style.background = '#121214';
+    links.style.padding = '18px';
+    links.style.borderRadius = '14px';
+    links.style.flexDirection = 'column';
+  });
+</script>
+<!-- Harivya Portfolio FAQ Chatbot v26 -->
 <style>
-  .hvchat-launcher{position:fixed;right:22px;bottom:22px;z-index:9999;width:58px;height:58px;border:0;border-radius:50%;background:#111;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.22);transition:transform .2s ease,background .2s ease}
-  .hvchat-launcher:hover{transform:translateY(-2px);background:#000}
-  .hvchat-launcher svg{width:26px;height:26px}
+  .hvchat-launcher{position:fixed;right:22px;bottom:22px;z-index:9999;width:auto;height:56px;padding:0 18px 0 16px;gap:9px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:#111;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 12px 34px rgba(0,0,0,.28);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+  .hvchat-launcher-text{font:600 14px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.01em;white-space:nowrap}
+  .hvchat-launcher-dot{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 3px rgba(53,208,127,.18)}
+  .hvchat-launcher:hover{transform:translateY(-2px);background:#000;box-shadow:0 16px 40px rgba(0,0,0,.34)}
+  .hvchat-launcher svg{width:22px;height:22px;flex:0 0 auto}
   .hvchat-panel{position:fixed;right:22px;bottom:92px;z-index:9999;width:350px;max-width:calc(100vw - 32px);height:500px;max-height:calc(100vh - 130px);background:#fff;border:1px solid #e6e6e6;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.22);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
   .hvchat-panel.hvchat-open{display:flex}
   .hvchat-head{display:flex;align-items:center;gap:10px;padding:15px 16px;background:#111;color:#fff}
@@ -213,13 +331,15 @@
   .hvchat-typing span:nth-child(2){animation-delay:.15s}
   .hvchat-typing span:nth-child(3){animation-delay:.3s}
   @keyframes hvchat-bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
-  @media(max-width:480px){.hvchat-panel{right:12px;left:12px;bottom:86px;width:auto;height:calc(100vh - 120px)}.hvchat-launcher{right:16px;bottom:16px}}
+  @media(max-width:480px){.hvchat-panel{right:12px;left:12px;bottom:86px;width:auto;height:calc(100vh - 120px)}.hvchat-launcher{right:16px;bottom:16px;height:52px;padding:0 16px 0 14px}}
 </style>
 
-<button class="hvchat-launcher" id="hvchatLauncher" aria-label="Open chat">
+<button class="hvchat-launcher" id="hvchatLauncher" aria-label="Open Live Chat">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.2-.6L3 21l1.7-5.1A8.4 8.4 0 1 1 21 11.5z"/>
   </svg>
+  <span class="hvchat-launcher-text">Live Chat</span>
+  <span class="hvchat-launcher-dot" aria-hidden="true"></span>
 </button>
 
 <section class="hvchat-panel" id="hvchatPanel" aria-label="Chat with Vennela">
