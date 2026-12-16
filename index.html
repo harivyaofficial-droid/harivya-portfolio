@@ -671,6 +671,61 @@ header.scrolled{background:rgba(9,9,11,.9);box-shadow:0 18px 50px rgba(0,0,0,.45
 }
 </style>
 
+
+<style id="mobile-nav-glass-v2">
+@media(max-width:960px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:72px;
+    left:18px;
+    right:18px;
+    z-index:999;
+    flex-direction:column;
+    align-items:stretch;
+    padding:10px !important;
+    gap:5px !important;
+    background:linear-gradient(180deg,rgba(24,24,27,.98),rgba(14,14,16,.98)) !important;
+    border:1px solid rgba(214,178,94,.22) !important;
+    border-radius:16px !important;
+    box-shadow:0 24px 60px rgba(0,0,0,.55) !important;
+    backdrop-filter:blur(18px);
+    animation:navDrop .22s ease both;
+  }
+  .nav-links.open{display:flex !important;}
+  .menu-toggle[aria-expanded="true"]{color:var(--gold,#d6b25e)}
+}
+</style>
+
+
+<style id="premium-hero-type">
+h1{
+  font-size:clamp(34px,4.6vw,60px) !important;
+  line-height:1.07 !important;
+  letter-spacing:-.042em !important;
+  font-weight:650 !important;
+  text-wrap:balance;
+}
+.hero h1{
+  max-width:680px;
+  margin:0 0 22px;
+}
+.hero h1 .gold-word{
+  background:linear-gradient(100deg,#f4e2ac 0%,#d6b25e 48%,#b98c32 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+@media(max-width:640px){
+  h1{
+    font-size:clamp(31px,8.2vw,43px) !important;
+    line-height:1.09 !important;
+    letter-spacing:-.035em !important;
+  }
+  .hero h1{margin-bottom:18px}
+}
+</style>
+
 </head>
 <body>
 
@@ -832,7 +887,7 @@ header.scrolled{background:rgba(9,9,11,.9);box-shadow:0 18px 50px rgba(0,0,0,.45
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">Web • Automation • AI • Video</span>
-        <h1>Premium digital work that moves your business forward.</h1>
+        <h1>Premium digital work that <span class="gold-word">moves your business forward.</span></h1>
         <p class="lead">We design and develop high-performance websites, run digital promotions, build AI-powered automations, and create videos that convert.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#contact">Start a Project</a>
@@ -1075,29 +1130,39 @@ header.scrolled{background:rgba(9,9,11,.9);box-shadow:0 18px 50px rgba(0,0,0,.45
   </div>
 </footer>
 
-<script>
-  document.querySelector('.menu-toggle').addEventListener('click', function(){
-    var links = document.querySelector('.nav-links');
-    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
-    links.style.position = 'absolute';
-    links.style.top = '68px';
-    links.style.left = '18px';
-    links.style.right = '18px';
-    links.style.background = '#121214';
-    links.style.padding = '18px';
-    links.style.borderRadius = '14px';
-    links.style.flexDirection = 'column';
+<script id="mobile-nav-toggle-v2">
+(function(){
+  var btn = document.querySelector('.menu-toggle');
+  var nav = document.querySelector('.nav-links');
+  if (!btn || !nav) return;
+
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    btn.textContent = open ? '\u2715' : '\u2630';
+    btn.setAttribute('aria-expanded', String(open));
+  }
+
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    setOpen(!nav.classList.contains('open'));
   });
 
-  document.querySelectorAll('.nav-links a').forEach(function(link){
-    link.addEventListener('click', function(){
-      if (window.innerWidth <= 960) {
-        var links = document.querySelector('.nav-links');
-        links.style.display = 'none';
-      }
-    });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setOpen(false); });
   });
 
+  document.addEventListener('click', function(e){
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  window.addEventListener('resize', function(){
+    if (window.innerWidth > 960) setOpen(false);
+  });
+})();
 </script>
 <!-- Harivya Portfolio FAQ Chatbot v26 -->
 <style>
@@ -1677,10 +1742,6 @@ document.querySelectorAll('a[href^="#"]').forEach(function(link){
     e.preventDefault();
     var top = target.getBoundingClientRect().top + window.pageYOffset - 78;
     window.scrollTo({ top: top, behavior: 'smooth' });
-    if (window.innerWidth <= 960) {
-      var links = document.querySelector('.nav-links');
-      if (links) links.style.display = 'none';
-    }
   });
 });
 </script>
