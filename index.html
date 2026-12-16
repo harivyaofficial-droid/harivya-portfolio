@@ -167,13 +167,529 @@
     footer{padding-bottom:76px}
   }
 </style>
+
+<style id="contact-lines-style">
+.contact-lines{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:.92rem}
+.contact-lines a,.contact-lines span{color:inherit;text-decoration:none;opacity:.9}
+.contact-lines a:hover{opacity:1;text-decoration:underline}
+</style>
+
+<style id="work-about-style">
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:start}
+.about-grid p{margin-bottom:16px;max-width:640px}
+.about-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:18px}
+.about-card div{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.about-card div:last-child{border-bottom:0;padding-bottom:0}
+.about-card span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.about-card strong{font-size:14px;text-align:right}
+@media(max-width:960px){.about-grid{grid-template-columns:1fr}}
+</style>
+
+
+<style id="nav-buttons-style">
+.nav-links a{
+  position:relative;padding:9px 15px;border-radius:999px;border:1px solid transparent;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease;
+}
+.nav-links a:hover{
+  background:rgba(214,178,94,.10);border-color:rgba(214,178,94,.30);
+  color:#fff;transform:translateY(-1px);
+}
+.nav-links a.active{
+  background:var(--gold,#d6b25e);border-color:var(--gold,#d6b25e);
+  color:#111;font-weight:700;box-shadow:0 6px 18px rgba(214,178,94,.18);
+}
+@media(max-width:960px){
+  .nav-links a{padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.03)}
+  .nav-links a.active{background:var(--gold,#d6b25e);color:#111}
+}
+</style>
+
+
+<style id="nav-mobile-style">
+@media(max-width:960px){
+  .nav-links{
+    padding:10px !important;
+    gap:5px !important;
+    background:linear-gradient(180deg,rgba(24,24,27,.98),rgba(14,14,16,.98)) !important;
+    border:1px solid rgba(214,178,94,.22) !important;
+    border-radius:16px !important;
+    box-shadow:0 24px 60px rgba(0,0,0,.55) !important;
+    backdrop-filter:blur(18px);
+    animation:navDrop .22s ease both;
+  }
+  .nav-links a{
+    display:flex !important;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    padding:14px 16px !important;
+    border-radius:11px !important;
+    font-size:15px;
+    background:transparent;
+    border:1px solid transparent;
+  }
+  .nav-links a::after{
+    content:"→";
+    font-size:14px;
+    opacity:.45;
+    transition:transform .2s ease,opacity .2s ease;
+  }
+  .nav-links a:hover{
+    background:rgba(214,178,94,.10) !important;
+    border-color:rgba(214,178,94,.22) !important;
+  }
+  .nav-links a:hover::after{transform:translateX(3px);opacity:1}
+  .nav-links a.active{
+    background:linear-gradient(135deg,#d6b25e,#f0d99a) !important;
+    color:#111 !important;
+    border-color:transparent !important;
+  }
+  .nav-links a.active::after{opacity:1;color:#111}
+}
+@keyframes navDrop{
+  from{opacity:0;transform:translateY(-10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+</style>
+
+
+<style id="premium-motion-style">
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.service,.tech-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.service:hover,.tech-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(214,178,94,.42)!important;
+  box-shadow:0 22px 55px rgba(0,0,0,.35),0 0 0 1px rgba(214,178,94,.14),0 0 42px rgba(214,178,94,.10);
+}
+.stats-section{padding-top:10px!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:linear-gradient(135deg,rgba(214,178,94,.08),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.stat{text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat-num{display:block;font-size:34px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.02em}
+.stat-label{display:block;margin-top:8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+@media(max-width:640px){
+  .stats{grid-template-columns:1fr;padding:22px}
+  .stat{border-right:0;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .stat:last-child{border-bottom:0;padding-bottom:0}
+  .stat-num{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+
+
+<style id="premium-contact-form-style">
+.enquiry{padding:86px 0}
+.enquiry-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;align-items:start}
+.enquiry-copy h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:14px 0 16px}
+.enquiry-copy p{max-width:420px}
+.enquiry-points{list-style:none;margin-top:26px;display:grid;gap:12px}
+.enquiry-points li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.enquiry-points li::before{content:"✦";color:var(--gold);font-size:12px;margin-top:2px}
+.enquiry-card{
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid rgba(214,178,94,.22);border-radius:20px;padding:28px;
+  box-shadow:0 30px 80px rgba(0,0,0,.4);backdrop-filter:blur(14px);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:7px;margin-bottom:14px}
+.field label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.field input,.field select,.field textarea{
+  width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.13);
+  border-radius:11px;padding:13px 14px;color:#fff;font:inherit;font-size:14px;outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.field input::placeholder,.field textarea::placeholder{color:#77736b}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:rgba(214,178,94,.65);
+  box-shadow:0 0 0 3px rgba(214,178,94,.12);
+  background:rgba(0,0,0,.38);
+}
+.field textarea{min-height:112px;resize:vertical}
+.field select option{background:#151517;color:#fff}
+.enquiry-submit{
+  width:100%;margin-top:6px;padding:15px 20px;border:0;border-radius:12px;cursor:pointer;
+  background:linear-gradient(135deg,#d6b25e,#f0d99a);color:#111;font-weight:800;font-size:15px;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.enquiry-submit:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(214,178,94,.25)}
+.form-note{margin-top:12px;font-size:11px;color:var(--muted);text-align:center}
+.form-status{margin-top:12px;font-size:13px;color:var(--gold);text-align:center;min-height:18px}
+@media(max-width:960px){.enquiry-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.form-row{grid-template-columns:1fr}.enquiry-card{padding:20px}}
+</style>
+
+
+<style id="enquiry-force-visible">
+.enquiry{display:block!important}
+.enquiry-grid{display:grid!important}
+.enquiry-card{opacity:1!important;transform:none!important;visibility:visible!important}
+</style>
+
+
+<style id="hvchat-language-chips">
+.hvchat-langs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.hvchat-langs span{
+  font-size:10px;letter-spacing:.04em;padding:4px 9px;border-radius:999px;
+  border:1px solid rgba(214,178,94,.28);color:#d6b25e;background:rgba(214,178,94,.07);
+}
+</style>
+
+
+<style id="stat-language-names">
+.stat-sub{display:block;margin-top:5px;font-size:10px;letter-spacing:.06em;color:var(--gold);opacity:.85}
+</style>
+
+
+<style id="brand-logo-svg-style">
+.brand-logo{background:none!important;border:0!important;box-shadow:none!important;width:36px;height:36px;display:grid;place-items:center;padding:0}
+.brand-logo svg{display:block;filter:drop-shadow(0 4px 12px rgba(214,178,94,.22))}
+</style>
+
+
+<style id="premium-header-footer-style">
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(9,9,11,.74);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid rgba(214,178,94,.16);
+  transition:background .3s ease,box-shadow .3s ease;
+}
+header::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(214,178,94,.55),transparent);
+  opacity:.7;pointer-events:none;
+}
+header.scrolled{background:rgba(9,9,11,.9);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.nav{min-height:76px;gap:26px}
+.brand{gap:12px}
+.brand > span:last-child{font-size:19px;letter-spacing:-.01em;line-height:1}
+.brand small{margin-top:4px;font-size:9px;letter-spacing:.24em;color:#c9a95c}
+.nav-links{gap:6px}
+.nav-links a{
+  position:relative;padding:9px 12px;border-radius:9px;font-size:13.5px;font-weight:600;
+  color:#b9b5ad;transition:color .22s ease,background .22s ease;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:12px;right:12px;bottom:3px;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,#d6b25e,#f4e2ac);
+  transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.035)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a.active{color:#fff}
+.nav-cta{gap:10px}
+.nav-cta .btn{padding:10px 17px;font-size:12.5px}
+.nav-cta .btn-gold{box-shadow:0 8px 24px rgba(214,178,94,.2)}
+.nav-cta .btn-gold:hover{box-shadow:0 12px 32px rgba(214,178,94,.34)}
+
+.site-footer{
+  position:relative;margin-top:80px;padding:0;
+  border-top:1px solid rgba(214,178,94,.2);
+  background:
+    radial-gradient(700px 260px at 18% 0%,rgba(214,178,94,.1),transparent 70%),
+    linear-gradient(180deg,#0b0b0d,#08080a);
+  overflow:hidden;
+}
+.site-footer::before{
+  content:"HARIVYA";position:absolute;right:-20px;bottom:-30px;
+  font-size:150px;font-weight:900;letter-spacing:-.04em;line-height:1;
+  color:rgba(255,255,255,.022);pointer-events:none;user-select:none;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1.25fr;gap:38px;
+  padding:64px 0 48px;position:relative;
+}
+.footer-brand .brand{margin-bottom:16px}
+.footer-brand p{font-size:13px;line-height:1.7;color:#9b978f;max-width:290px}
+.footer-langs{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+.footer-langs span{
+  font-size:10px;letter-spacing:.06em;padding:4px 9px;border-radius:999px;
+  border:1px solid rgba(214,178,94,.22);color:#d6b25e;background:rgba(214,178,94,.055);
+}
+.footer-col h4{
+  margin:0 0 16px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:#d6b25e;font-weight:800;
+}
+.footer-col a,.footer-col p{
+  display:block;margin:0 0 10px;font-size:13px;color:#a9a59d;line-height:1.6;
+  text-decoration:none;transition:color .2s ease,transform .2s ease;
+}
+.footer-col a:hover{color:#fff;transform:translateX(3px)}
+.footer-bottom{
+  position:relative;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:20px 0 26px;border-top:1px solid rgba(255,255,255,.07);
+  font-size:11.5px;color:#77736c;
+}
+.footer-bottom a{color:#a9a59d;text-decoration:none}
+.footer-bottom a:hover{color:#d6b25e}
+@media(max-width:960px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .footer-brand{grid-column:1/-1}
+  .site-footer::before{font-size:100px}
+}
+@media(max-width:640px){
+  .footer-grid{grid-template-columns:1fr;padding:48px 0 34px}
+  .footer-bottom{flex-direction:column}
+}
+</style>
+
+
+<style id="hv-showcase-style">
+.hvshow{padding:26px 0 8px;position:relative}
+.hvshow-shell{
+  position:relative;border:1px solid rgba(214,178,94,.2);border-radius:22px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  box-shadow:0 30px 90px rgba(0,0,0,.5);
+}
+.hvshow-track{position:relative;min-height:420px}
+.hvshow-slide{
+  position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;
+  padding:38px 44px;opacity:0;visibility:hidden;transform:translateX(28px);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .55s;
+}
+.hvshow-slide.active{opacity:1;visibility:visible;transform:none;position:relative}
+.hvshow-slide::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px 300px at 78% 45%,var(--glow,rgba(214,178,94,.14)),transparent 70%);
+}
+.hvshow-copy{position:relative;z-index:2}
+.hvshow-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:#d6b25e;font-weight:800;margin-bottom:14px;
+}
+.hvshow-kicker::before{content:"";width:22px;height:1px;background:#d6b25e;opacity:.7}
+.hvshow-copy h2{font-size:clamp(26px,3.2vw,40px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.hvshow-copy p{margin:0 0 18px;max-width:390px;font-size:13.5px;line-height:1.7;color:#a9a59d}
+.hvshow-link{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+  color:#f0d99a;text-decoration:none;border-bottom:1px solid rgba(240,217,154,.35);padding-bottom:3px;
+}
+.hvshow-link:hover{color:#fff;border-color:#fff}
+
+.hvshow-art{position:relative;z-index:2;height:300px;display:flex;align-items:center;justify-content:center}
+.hvshow-art svg{max-width:100%;height:auto}
+
+.hvshow-controls{
+  position:absolute;left:44px;right:44px;bottom:22px;display:flex;align-items:center;justify-content:space-between;z-index:5;
+}
+.hvshow-dots{display:flex;gap:7px}
+.hvshow-dot{
+  width:22px;height:3px;border-radius:4px;background:rgba(255,255,255,.2);border:0;padding:0;cursor:pointer;
+  transition:background .25s ease,width .25s ease;
+}
+.hvshow-dot.active{background:#d6b25e;width:34px}
+.hvshow-arrows{display:flex;gap:8px}
+.hvshow-arrow{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#ddd;font-size:14px;
+  transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.hvshow-arrow:hover{background:rgba(214,178,94,.16);border-color:rgba(214,178,94,.5);color:#fff}
+
+.hv-art-browser{
+  width:100%;max-width:360px;border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.13);
+  background:#121216;box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+.hv-art-bar{display:flex;align-items:center;gap:5px;padding:9px 11px;background:#19191e;border-bottom:1px solid rgba(255,255,255,.07)}
+.hv-art-bar i{width:6px;height:6px;border-radius:50%;background:#3b3b42;display:block}
+.hv-art-bar i:first-child{background:#d6b25e}
+.hv-art-body{padding:14px;display:grid;gap:10px}
+.hv-art-hero{height:74px;border-radius:8px;background:linear-gradient(120deg,rgba(214,178,94,.35),rgba(214,178,94,.06))}
+.hv-art-line{height:6px;border-radius:4px;background:rgba(255,255,255,.13)}
+.hv-art-line.short{width:62%}
+.hv-art-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.hv-art-cards span{height:34px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06)}
+
+.hv-art-chat{width:100%;max-width:330px;display:grid;gap:10px}
+.hv-bubble{
+  padding:11px 14px;border-radius:14px;font-size:11.5px;line-height:1.5;max-width:86%;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#c9c5bd;
+}
+.hv-bubble.bot{background:rgba(214,178,94,.11);border-color:rgba(214,178,94,.3);color:#f0d99a;border-bottom-left-radius:4px}
+.hv-bubble.user{justify-self:end;background:rgba(255,255,255,.09);border-bottom-right-radius:4px}
+.hv-chat-dots{display:flex;gap:4px;padding:9px 12px;width:max-content;border-radius:12px;background:rgba(255,255,255,.05)}
+.hv-chat-dots i{width:5px;height:5px;border-radius:50%;background:#d6b25e;animation:hvblink 1.2s infinite}
+.hv-chat-dots i:nth-child(2){animation-delay:.2s}
+.hv-chat-dots i:nth-child(3){animation-delay:.4s}
+@keyframes hvblink{0%,100%{opacity:.25}50%{opacity:1}}
+
+.hv-art-video{
+  width:100%;max-width:350px;aspect-ratio:16/10;border-radius:13px;position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(135deg,#1a1a20,#0d0d11 60%,rgba(214,178,94,.16));
+}
+.hv-art-video::after{content:"";position:absolute;inset:0;background:radial-gradient(200px 140px at 30% 30%,rgba(214,178,94,.22),transparent 70%)}
+.hv-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(214,178,94,.92);color:#111;font-size:17px;z-index:2;
+  box-shadow:0 12px 34px rgba(214,178,94,.35);
+}
+.hv-timeline{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:flex;align-items:flex-end;gap:3px;height:26px}
+.hv-timeline i{flex:1;background:rgba(255,255,255,.3);border-radius:2px}
+.hv-timeline i:nth-child(3n){background:#d6b25e;opacity:.85}
+
+.hv-art-growth{width:100%;max-width:350px;display:grid;gap:18px}
+.hv-bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding:0 4px}
+.hv-bars span{
+  flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#f0d99a,#a98434);
+  transform-origin:bottom;animation:hvgrow 1s cubic-bezier(.2,.8,.2,1) both;
+}
+.hv-bars span:nth-child(1){height:38%;animation-delay:.05s;opacity:.5}
+.hv-bars span:nth-child(2){height:58%;animation-delay:.15s;opacity:.65}
+.hv-bars span:nth-child(3){height:74%;animation-delay:.25s;opacity:.8}
+.hv-bars span:nth-child(4){height:100%;animation-delay:.35s}
+@keyframes hvgrow{from{transform:scaleY(.1);opacity:0}}
+.hv-growth-tags{display:flex;gap:7px;flex-wrap:wrap}
+.hv-growth-tags span{font-size:9.5px;letter-spacing:.06em;padding:5px 9px;border-radius:999px;border:1px solid rgba(214,178,94,.25);color:#d6b25e}
+
+@media(max-width:900px){
+  .hvshow-track{min-height:640px}
+  .hvshow-slide{grid-template-columns:1fr;padding:30px 24px 74px;gap:18px}
+  .hvshow-art{height:230px;order:-1}
+  .hvshow-controls{left:24px;right:24px}
+}
+@media(max-width:640px){
+  .hvshow-track{min-height:690px}
+  .hvshow-copy h2{font-size:26px}
+  .hvshow-art{height:210px}
+}
+</style>
+
+
+<style id="hv-showcase-real-style">
+.hv-art-web{width:100%;max-width:370px;border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#111116;box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.hv-web-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#191920;border-bottom:1px solid rgba(255,255,255,.07)}
+.hv-web-bar i{width:6px;height:6px;border-radius:50%;background:#3b3b44}
+.hv-web-bar i:first-child{background:#d6b25e}
+.hv-web-url{margin-left:8px;height:11px;flex:1;border-radius:4px;background:rgba(255,255,255,.07)}
+.hv-web-nav{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05)}
+.hv-web-logo{width:13px;height:13px;border-radius:4px;background:linear-gradient(135deg,#f0d99a,#a98434)}
+.hv-web-nav span{height:4px;width:24px;border-radius:3px;background:rgba(255,255,255,.16)}
+.hv-web-nav span:nth-child(3){width:18px}
+.hv-web-nav span:nth-child(4){width:28px}
+.hv-web-cta{margin-left:auto;height:14px;width:38px;border-radius:4px;background:rgba(214,178,94,.55)}
+.hv-web-main{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;padding:13px}
+.hv-web-title{height:9px;width:80%;border-radius:4px;background:rgba(255,255,255,.35);margin-bottom:6px}
+.hv-web-title.two{width:58%;background:rgba(255,255,255,.2)}
+.hv-web-text{height:4px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:5px}
+.hv-web-text.short{width:70%}
+.hv-web-btn{height:16px;width:60px;border-radius:4px;background:linear-gradient(135deg,#d6b25e,#f0d99a);margin-top:10px}
+.hv-web-visual{border-radius:8px;background:linear-gradient(145deg,rgba(214,178,94,.42),rgba(214,178,94,.06));position:relative;min-height:86px;overflow:hidden}
+.hv-web-visual::after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;border:8px solid rgba(255,255,255,.12);right:-18px;bottom:-18px}
+.hv-web-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 13px 13px}
+.hv-web-cards span{height:30px;border-radius:6px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.06)}
+
+.hv-campaign{width:100%;max-width:360px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:#111116;padding:14px;box-shadow:0 24px 58px rgba(0,0,0,.5)}
+.hv-camp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hv-camp-head strong{font-size:10px;letter-spacing:.08em;color:#d8d4cc;font-weight:700}
+.hv-camp-live{font-size:8px;letter-spacing:.1em;color:#7ee2b0;border:1px solid rgba(126,226,176,.3);padding:3px 7px;border-radius:999px;background:rgba(126,226,176,.08)}
+.hv-camp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.hv-camp-stat{border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:7px;background:rgba(255,255,255,.025)}
+.hv-camp-stat small{display:block;font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;color:#8b877f;margin-bottom:4px}
+.hv-camp-stat b{display:block;font-size:11px;color:#f0d99a;font-weight:700}
+.hv-camp-chart{display:flex;align-items:flex-end;gap:5px;height:78px;padding:0 2px}
+.hv-camp-chart i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,rgba(214,178,94,.85),rgba(214,178,94,.16))}
+.hv-camp-chart i:nth-child(1){height:35%}.hv-camp-chart i:nth-child(2){height:52%}
+.hv-camp-chart i:nth-child(3){height:44%}.hv-camp-chart i:nth-child(4){height:68%}
+.hv-camp-chart i:nth-child(5){height:60%}.hv-camp-chart i:nth-child(6){height:82%}
+.hv-camp-chart i:nth-child(7){height:74%}.hv-camp-chart i:nth-child(8){height:96%}
+.hv-camp-legend{display:flex;gap:10px;margin-top:9px}
+.hv-camp-legend span{font-size:7px;letter-spacing:.06em;color:#8b877f;display:flex;align-items:center;gap:4px}
+.hv-camp-legend span::before{content:"";width:5px;height:5px;border-radius:2px;background:#d6b25e}
+.hv-camp-legend span:nth-child(2)::before{background:#6d7887}
+
+.hv-flow{width:100%;max-width:350px;display:grid;gap:12px;position:relative}
+.hv-flow-row{display:flex;align-items:center;gap:9px}
+.hv-node{flex:1;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);border-radius:9px;padding:9px 10px}
+.hv-node small{display:block;font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;color:#8b877f;margin-bottom:4px}
+.hv-node b{font-size:9.5px;color:#ddd8cf;font-weight:600}
+.hv-node.gold{border-color:rgba(214,178,94,.4);background:rgba(214,178,94,.09)}
+.hv-node.gold b{color:#f0d99a}
+.hv-flow-arrow{width:24px;display:grid;place-items:center;color:#d6b25e;font-size:12px}
+.hv-flow-branch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-left:28px;position:relative}
+.hv-flow-branch::before{content:"";position:absolute;left:12px;top:-8px;bottom:14px;width:1px;background:linear-gradient(180deg,rgba(214,178,94,.5),transparent)}
+.hv-flow-branch .hv-node{padding:8px}
+.hv-flow-pulse{display:inline-block;width:5px;height:5px;border-radius:50%;background:#7ee2b0;margin-right:4px;animation:hvblink 1.4s infinite}
+
+.hv-editor{width:100%;max-width:365px;border:1px solid rgba(255,255,255,.12);border-radius:11px;overflow:hidden;background:#101014;box-shadow:0 24px 56px rgba(0,0,0,.5)}
+.hv-edit-top{display:flex;gap:5px;padding:7px 9px;background:#191920;border-bottom:1px solid rgba(255,255,255,.06)}
+.hv-edit-top i{width:5px;height:5px;border-radius:50%;background:#3b3b44}
+.hv-edit-top i:first-child{background:#d6b25e}
+.hv-edit-screen{aspect-ratio:16/9;margin:9px;border-radius:7px;position:relative;overflow:hidden;background:linear-gradient(135deg,#22222a,#0e0e12 60%,rgba(214,178,94,.2))}
+.hv-edit-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(120px 80px at 60% 40%,rgba(214,178,94,.25),transparent 70%)}
+.hv-edit-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(214,178,94,.9);color:#111;font-size:11px}
+.hv-edit-tracks{padding:0 9px 10px;display:grid;gap:4px}
+.hv-track{display:flex;align-items:center;gap:5px}
+.hv-track small{width:20px;font-size:6px;letter-spacing:.06em;color:#77736c}
+.hv-track div{flex:1;height:9px;border-radius:3px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.hv-track div::after{content:"";position:absolute;inset:0;width:var(--w,70%);background:linear-gradient(90deg,rgba(214,178,94,.7),rgba(214,178,94,.2))}
+.hv-track.audio div::after{background:linear-gradient(90deg,rgba(120,180,255,.55),rgba(120,180,255,.12));width:var(--w,85%)}
+.hv-track.caption div::after{background:linear-gradient(90deg,rgba(126,226,176,.55),rgba(126,226,176,.1));width:var(--w,55%)}
+
+@media(max-width:900px){
+  .hvshow-track{min-height:610px}
+}
+</style>
+
+
+<style id="hv-whatsapp-float-style">
+.hv-wa{
+  position:fixed;left:24px;bottom:24px;z-index:9999;
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#2fe073,#1faa53);
+  color:#fff;text-decoration:none;
+  box-shadow:0 12px 30px rgba(31,170,83,.35),0 0 0 1px rgba(255,255,255,.12) inset;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.hv-wa:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 40px rgba(31,170,83,.5)}
+.hv-wa svg{width:28px;height:28px;display:block}
+.hv-wa::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(47,224,115,.45);animation:hvWaPulse 2.4s ease-out infinite;
+}
+@keyframes hvWaPulse{
+  0%{transform:scale(1);opacity:.8}
+  70%{transform:scale(1.55);opacity:0}
+  100%{opacity:0}
+}
+.hv-wa-tip{
+  position:absolute;left:68px;top:50%;transform:translateY(-50%) translateX(-6px);
+  background:#151518;color:#f0ede6;font-size:11.5px;font-weight:600;white-space:nowrap;
+  padding:8px 12px;border-radius:8px;border:1px solid rgba(214,178,94,.22);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+.hv-wa:hover .hv-wa-tip{opacity:1;transform:translateY(-50%) translateX(0)}
+@media(max-width:640px){
+  .hv-wa{left:16px;bottom:16px;width:52px;height:52px}
+  .hv-wa-tip{display:none}
+}
+</style>
+
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
     <a class="brand" href="#">
-      <span class="brand-mark">H</span>
+      <span class="brand-mark brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hvGold" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F4E2AC"/><stop offset=".45" stop-color="#D6B25E"/><stop offset="1" stop-color="#9C7A2E"/>
+            </linearGradient>
+          </defs>
+          <rect x="7" y="8" width="5" height="25" rx="2.5" fill="url(#hvGold)"/>
+          <rect x="28" y="5" width="5" height="28" rx="2.5" fill="url(#hvGold)"/>
+          <path d="M11.5 22L28.5 15" stroke="url(#hvGold)" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M33 6.2L34.2 8.8L36.8 10L34.2 11.2L33 13.8L31.8 11.2L29.2 10L31.8 8.8L33 6.2Z" fill="#F4E2AC"/>
+        </svg>
+      </span>
       <span>Harivya<small>DIGITAL SOLUTIONS</small></span>
     </a>
     <nav class="nav-links">
@@ -184,12 +700,132 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-ghost" href="tel:+910000000000">Call Now</a>
+      <a class="btn btn-ghost" href="tel:+917013653695">Call Now</a>
       <a class="btn btn-gold" href="#contact">Start a Project</a>
     </div>
     <button class="menu-toggle" aria-label="Open menu">☰</button>
   </div>
 </header>
+
+  <section class="hvshow" aria-label="What we build">
+    <div class="wrap">
+      <div class="hvshow-shell">
+        <div class="hvshow-track" id="hvShowTrack">
+
+          <article class="hvshow-slide active" style="--glow:rgba(214,178,94,.16)">
+            <div class="hvshow-copy">
+              <span class="hvshow-kicker">01 — Web Development</span>
+              <h2>Built clean. Built to load fast.</h2>
+              <p>Business websites, landing pages, and portfolios with responsive layouts, sharp typography, and enquiry-ready structure.</p>
+              <a class="hvshow-link" href="#services">Explore web development →</a>
+            </div>
+            <div class="hvshow-art">
+              <div class="hv-art-web">
+                <div class="hv-web-bar"><i></i><i></i><i></i><div class="hv-web-url"></div></div>
+                <div class="hv-web-nav"><div class="hv-web-logo"></div><span></span><span></span><span></span><div class="hv-web-cta"></div></div>
+                <div class="hv-web-main">
+                  <div>
+                    <div class="hv-web-title"></div>
+                    <div class="hv-web-title two"></div>
+                    <div class="hv-web-text"></div>
+                    <div class="hv-web-text short"></div>
+                    <div class="hv-web-btn"></div>
+                  </div>
+                  <div class="hv-web-visual"></div>
+                </div>
+                <div class="hv-web-cards"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="hvshow-slide" style="--glow:rgba(126,226,176,.1)">
+            <div class="hvshow-copy">
+              <span class="hvshow-kicker">02 — Digital Promotions</span>
+              <h2>Campaigns with a clear plan.</h2>
+              <p>Content, search visibility, and paid promotion planned around your audience — not random posting.</p>
+              <a class="hvshow-link" href="#services">Explore promotions →</a>
+            </div>
+            <div class="hvshow-art">
+              <div class="hv-campaign">
+                <div class="hv-camp-head"><strong>CAMPAIGN OVERVIEW</strong><span class="hv-camp-live">LIVE</span></div>
+                <div class="hv-camp-stats">
+                  <div class="hv-camp-stat"><small>Reach</small><b>Growth</b></div>
+                  <div class="hv-camp-stat"><small>Clicks</small><b>Tracked</b></div>
+                  <div class="hv-camp-stat"><small>Leads</small><b>Focused</b></div>
+                </div>
+                <div class="hv-camp-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="hv-camp-legend"><span>Organic</span><span>Paid</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="hvshow-slide" style="--glow:rgba(120,180,255,.1)">
+            <div class="hvshow-copy">
+              <span class="hvshow-kicker">03 — Automation</span>
+              <h2>Manual work, automated.</h2>
+              <p>Lead routing, follow-ups, reminders, and reports connected into one flow that runs without chasing.</p>
+              <a class="hvshow-link" href="#services">Explore automation →</a>
+            </div>
+            <div class="hvshow-art">
+              <div class="hv-flow">
+                <div class="hv-flow-row"><div class="hv-node"><small>Trigger</small><b>New enquiry received</b></div><div class="hv-flow-arrow">→</div></div>
+                <div class="hv-flow-branch">
+                  <div class="hv-node gold"><small>Action</small><b>WhatsApp reply</b></div>
+                  <div class="hv-node"><small>Action</small><b>Add to sheet</b></div>
+                </div>
+                <div class="hv-flow-row"><div class="hv-node"><small>Status</small><b><span class="hv-flow-pulse"></span> Flow running</b></div><div class="hv-flow-arrow">✓</div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="hvshow-slide" style="--glow:rgba(160,140,255,.12)">
+            <div class="hvshow-copy">
+              <span class="hvshow-kicker">04 — AI Automation</span>
+              <h2>Assistants that reply in your customer's language.</h2>
+              <p>Multilingual chatbots that answer common questions, qualify enquiries, and hand over the serious ones.</p>
+              <a class="hvshow-link" href="#services">Explore AI assistants →</a>
+            </div>
+            <div class="hvshow-art">
+              <div class="hv-art-chat">
+                <div class="hv-bubble user">Meeru em services istaru?</div>
+                <div class="hv-bubble bot">Websites, AI automation, promotions, and video editing. Meeru em build cheyali anukuntunnaru?</div>
+                <div class="hv-chat-dots"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="hvshow-slide" style="--glow:rgba(255,140,120,.1)">
+            <div class="hvshow-copy">
+              <span class="hvshow-kicker">05 — Video Editing</span>
+              <h2>Edits built for retention.</h2>
+              <p>Reels, YouTube videos, and brand content with clean pacing, captions, transitions, and sound polish.</p>
+              <a class="hvshow-link" href="#services">Explore video editing →</a>
+            </div>
+            <div class="hvshow-art">
+              <div class="hv-editor">
+                <div class="hv-edit-top"><i></i><i></i><i></i></div>
+                <div class="hv-edit-screen"><div class="hv-edit-play">▶</div></div>
+                <div class="hv-edit-tracks">
+                  <div class="hv-track"><small>VID</small><div style="--w:78%"></div></div>
+                  <div class="hv-track audio"><small>AUD</small><div style="--w:90%"></div></div>
+                  <div class="hv-track caption"><small>TXT</small><div style="--w:52%"></div></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <div class="hvshow-controls">
+          <div class="hvshow-dots" role="tablist" aria-label="Showcase slides"></div>
+          <div class="hvshow-arrows">
+            <button class="hvshow-arrow" id="hvPrev" aria-label="Previous slide">←</button>
+            <button class="hvshow-arrow" id="hvNext" aria-label="Next slide">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
 <main>
   <section class="hero">
@@ -214,6 +850,53 @@
         <div class="cap-row"><span>Video Editing</span><em>Reels + Ads</em></div>
         <div class="cap-note">Have a question? Use Live Chat or call us directly — we will guide you.</div>
       </aside>
+    </div>
+  </section>
+
+  
+  <section class="block stats-section">
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><strong class="stat-num" data-target="5">0</strong><span class="stat-label">Service Areas</span></div>
+        <div class="stat"><strong class="stat-num" data-target="3">0</strong><span class="stat-label">Languages Supported</span><span class="stat-sub">English · Telugu · Hindi</span></div>
+        <div class="stat"><strong class="stat-num" data-target="24" data-suffix="/7">0</strong><span class="stat-label">Chat Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="enquiry" id="start">
+    <div class="wrap enquiry-grid">
+      <div class="enquiry-copy">
+        <span class="eyebrow">Start a Project</span>
+        <h2>Tell us what you want to build.</h2>
+        <p>Share a few details and we will get back with the right approach, timeline, and next step.</p>
+        <ul class="enquiry-points">
+          <li>Websites, AI automation, promotions, and video</li>
+          <li>Clear scope before work begins</li>
+          <li>Direct WhatsApp response</li>
+        </ul>
+      </div>
+      <form class="enquiry-card" id="premiumEnquiry">
+        <div class="form-row">
+          <div class="field"><label for="eqName">Your Name</label><input id="eqName" name="name" type="text" placeholder="Full name" required></div>
+          <div class="field"><label for="eqPhone">Phone / WhatsApp</label><input id="eqPhone" name="phone" type="tel" placeholder="+91 ..." required></div>
+        </div>
+        <div class="field">
+          <label for="eqService">What do you need?</label>
+          <select id="eqService" name="service" required>
+            <option value="">Select a service</option>
+            <option>Business Website</option>
+            <option>AI Automation / Chatbot</option>
+            <option>Digital Promotion</option>
+            <option>Video Editing</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="eqMessage">Project Details</label><textarea id="eqMessage" name="message" placeholder="Briefly describe your business and what you need..." required></textarea></div>
+        <button class="enquiry-submit" type="submit">Send Enquiry on WhatsApp →</button>
+        <p class="form-note">No spam. Your details are used only to respond to this enquiry.</p>
+        <p class="form-status" id="eqStatus" role="status"></p>
+      </form>
     </div>
   </section>
 
@@ -275,16 +958,121 @@
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="cta" id="contact">
-      <div><h2>Ready to build something that looks premium and works hard?</h2><p>Tell us what you need — website, promotions, automation, AI, or video.</p></div>
-      <a class="btn btn-gold" href="mailto:hello@harivya.com">Start a Conversation</a>
+  
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Selected Work</span><h2>Digital work built to perform.</h2></div>
+        <p>Websites, campaigns, automations, and video — each project focused on a clear business result.</p>
+      </div>
+      <div class="services">
+        <article class="service">
+          <span class="num">01 / WEB</span>
+          <h3>Business Website</h3>
+          <p>A fast, responsive website that presents the brand clearly and turns visitors into enquiries.</p>
+          <ul><li>Responsive</li><li>SEO-ready</li><li>Fast loading</li></ul>
+        </article>
+        <article class="service">
+          <span class="num">02 / VIDEO</span>
+          <h3>Promotion Video</h3>
+          <p>Short-form promos and social creatives designed to hold attention and drive action.</p>
+          <ul><li>Reels</li><li>Ad creatives</li><li>Editing</li></ul>
+        </article>
+        <article class="service">
+          <span class="num">03 / AI</span>
+          <h3>AI Automation</h3>
+          <p>Chatbots, lead capture, and workflow automation that save time and respond instantly.</p>
+          <ul><li>Chatbots</li><li>WhatsApp flows</li><li>Workflows</li></ul>
+        </article>
+      </div>
     </div>
   </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">About</span><h2>Harivya Digital Solutions</h2></div>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>We are a digital solutions studio based in Secunderabad, helping businesses build a stronger online presence through websites, promotions, automation, AI, and video.</p>
+          <p>Our approach is simple: understand the business goal first, then build the smallest, sharpest digital system that delivers it. Every page, campaign, and automation is made to be useful — not just decorative.</p>
+        </div>
+        <div class="about-card">
+          <div><span>Based in</span><strong>Secunderabad, India</strong></div>
+          <div><span>Focus</span><strong>Web • AI • Video</strong></div>
+          <div><span>Working with</span><strong>Growing businesses</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="wrap">
+    <div class="cta" id="contact">
+      <div><h2>Ready to build something that looks premium and works hard?</h2><p>Tell us what you need — website, promotions, automation, AI, or video.</p></div>
+        <div class="contact-lines">
+          <a href="tel:+917013653695">📞 +91 70136 53695</a>
+          <a href="mailto:harivyaofficial@gmail.com">✉️ harivyaofficial@gmail.com</a>
+          <a href="https://wa.me/917013653695" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <span>📍 Chakripuram, Kusaiguda, ECIL, Secunderabad</span>
+        </div>
+      <a class="btn btn-gold" href="mailto:harivyaofficial@gmail.com">Start a Conversation</a>
+    </div>
+  </section>
+
+
+
 </main>
 
-<footer>
-  <div class="wrap">© 2026 Harivya Digital Solutions. Websites, automation, AI, and video.</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#">
+          <span class="brand-mark brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hvGoldFooter" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F4E2AC"/><stop offset=".45" stop-color="#D6B25E"/><stop offset="1" stop-color="#9C7A2E"/>
+                </linearGradient>
+              </defs>
+              <rect x="7" y="8" width="5" height="25" rx="2.5" fill="url(#hvGoldFooter)"/>
+              <rect x="28" y="5" width="5" height="28" rx="2.5" fill="url(#hvGoldFooter)"/>
+              <path d="M11.5 22L28.5 15" stroke="url(#hvGoldFooter)" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M33 6.2L34.2 8.8L36.8 10L34.2 11.2L33 13.8L31.8 11.2L29.2 10L31.8 8.8L33 6.2Z" fill="#F4E2AC"/>
+            </svg>
+          </span>
+          <span>Harivya<small>DIGITAL SOLUTIONS</small></span>
+        </a>
+        <p>Websites, AI automation, digital promotions, and video — built to make your business look sharp and work smarter.</p>
+        <div class="footer-langs"><span>English</span><span>తెలుగు</span><span>हिंदी</span></div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Business Websites</a>
+        <a href="#services">AI Automation</a>
+        <a href="#services">Digital Promotion</a>
+        <a href="#services">Video Editing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#tech">Technologies</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <a href="tel:+917013653695">+91 7013653695</a>
+        <a href="mailto:harivyaofficial@gmail.com">harivyaofficial@gmail.com</a>
+        <p>Chakripuram, Kusaiguda,<br>ECIL, Secundrabad</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Harivya Digital Solutions. All rights reserved.</span>
+      <span>Designed &amp; built by <a href="#contact">Harivya</a></span>
+    </div>
+  </div>
 </footer>
 
 <script>
@@ -300,6 +1088,16 @@
     links.style.borderRadius = '14px';
     links.style.flexDirection = 'column';
   });
+
+  document.querySelectorAll('.nav-links a').forEach(function(link){
+    link.addEventListener('click', function(){
+      if (window.innerWidth <= 960) {
+        var links = document.querySelector('.nav-links');
+        links.style.display = 'none';
+      }
+    });
+  });
+
 </script>
 <!-- Harivya Portfolio FAQ Chatbot v26 -->
 <style>
@@ -359,7 +1157,7 @@
     <button class="hvchat-chip" data-q="సేవలు ఏమిటి?">తెలుగు</button>
   </div>
   <form class="hvchat-form" id="hvchatForm">
-    <input class="hvchat-input" id="hvchatInput" type="text" placeholder="Ask in English, తెలుగు or हिंदी..." autocomplete="off" aria-label="Your message">
+          <input class="hvchat-input" id="hvchatInput" type="text" placeholder="Ask in English, తెలుగు or हिंदी..." autocomplete="off" aria-label="Your message">
     <button class="hvchat-send" type="submit" aria-label="Send message">&#8593;</button>
   </form>
 </section>
@@ -868,5 +1666,190 @@
   });
 })();
 </script>
+
+<script data-anchor-fix>
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+  link.addEventListener('click', function(e){
+    var id = this.getAttribute('href');
+    if (!id || id === '#') return;
+    var target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    var top = target.getBoundingClientRect().top + window.pageYOffset - 78;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    if (window.innerWidth <= 960) {
+      var links = document.querySelector('.nav-links');
+      if (links) links.style.display = 'none';
+    }
+  });
+});
+</script>
+
+
+<script id="nav-scroll-spy">
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var sections = links.map(function(l){ return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+  function setActive(){
+    var pos = window.scrollY + 140;
+    var current = sections[0];
+    sections.forEach(function(sec){ if (sec.offsetTop <= pos) current = sec; });
+    links.forEach(function(link){
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  window.addEventListener('resize', setActive);
+  setActive();
+})();
+</script>
+
+
+<script id="premium-motion-script">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    var targets = document.querySelectorAll('.block, .cta, .stats, .service, .tech-card');
+    targets.forEach(function(el, i){
+      el.classList.add('reveal');
+      el.style.transitionDelay = Math.min(i * 40, 220) + 'ms';
+    });
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function(el){ observer.observe(el); });
+  }
+
+  document.querySelectorAll('.stat-num').forEach(function(el){
+    var target = parseInt(el.getAttribute('data-target'), 10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = target + suffix; return; }
+    var started = false;
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting || started) return;
+        started = true;
+        var start = null;
+        function tick(ts){
+          if (!start) start = ts;
+          var progress = Math.min((ts - start) / 1100, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    obs.observe(el);
+  });
+})();
+</script>
+
+
+<script id="premium-enquiry-script">
+(function(){
+  var form = document.getElementById('premiumEnquiry');
+  if (!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('eqName').value.trim();
+    var phone = document.getElementById('eqPhone').value.trim();
+    var service = document.getElementById('eqService').value;
+    var message = document.getElementById('eqMessage').value.trim();
+    var status = document.getElementById('eqStatus');
+    if (!name || !phone || !service || !message) {
+      status.textContent = 'Please fill all fields.';
+      return;
+    }
+    var text = 'New enquiry from Harivya website
+
+Name: ' + name + '
+Phone: ' + phone + '
+Service: ' + service + '
+Details: ' + message;
+    var url = 'https://wa.me/917013653695?text=' + encodeURIComponent(text);
+    status.textContent = 'Opening WhatsApp...';
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>
+
+
+<script id="premium-header-script">
+(function(){
+  var header = document.querySelector('header');
+  if (header) {
+    var onScroll = function(){ header.classList.toggle('scrolled', window.scrollY > 12); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive:true});
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    sections.forEach(function(sec){ obs.observe(sec); });
+  }
+})();
+</script>
+
+
+
+
+
+<script id="hv-showcase-script-v2">
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.hvshow-slide'));
+  var dotWrap = document.querySelector('.hvshow-dots');
+  if (!slides.length || !dotWrap) return;
+  dotWrap.innerHTML = '';
+  var dots = slides.map(function(_, k){
+    var b = document.createElement('button');
+    b.className = 'hvshow-dot' + (k === 0 ? ' active' : '');
+    b.setAttribute('aria-label', 'Slide ' + (k + 1));
+    b.addEventListener('click', function(){ stop(); show(k); start(); });
+    dotWrap.appendChild(b);
+    return b;
+  });
+  var i = 0, timer;
+  function show(n){
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function(sl, k){ sl.classList.toggle('active', k === i); });
+    dots.forEach(function(d, k){ d.classList.toggle('active', k === i); });
+  }
+  function next(){ show(i + 1); }
+  function prev(){ show(i - 1); }
+  function start(){ timer = setInterval(next, 6000); }
+  function stop(){ clearInterval(timer); }
+  var nb = document.getElementById('hvNext'), pb = document.getElementById('hvPrev');
+  if (nb) nb.addEventListener('click', function(){ stop(); next(); start(); });
+  if (pb) pb.addEventListener('click', function(){ stop(); prev(); start(); });
+  var shell = document.querySelector('.hvshow-shell');
+  if (shell) {
+    shell.addEventListener('mouseenter', stop);
+    shell.addEventListener('mouseleave', start);
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+})();
+</script>
+
+
+<a class="hv-wa" href="https://wa.me/917013653695?text=Hi%20Vennela%21%20%F0%9F%91%8B%20I%20found%20the%20Harivya%20website%20and%20I%27d%20like%20to%20discuss%20a%20project.%20I%27m%20interested%20in%3A%20Website%20/%20AI%20Automation%20/%20Promotions%20/%20Video%20Editing.%20Please%20share%20the%20next%20steps." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M16.04 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.2 28.8l6.58-1.72a12.75 12.75 0 0 0 6.26 1.6h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.63-3.75-9.05a12.7 12.7 0 0 0-9.06-3.63zm0 23.38h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.57 10.57 0 0 1-1.62-5.6c0-5.86 4.77-10.63 10.63-10.63 2.84 0 5.5 1.11 7.51 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.57-10.63 10.57zm5.83-7.91c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+  </svg>
+  <span class="hv-wa-tip">Chat with Harivya</span>
+</a>
+
 </body>
 </html>
