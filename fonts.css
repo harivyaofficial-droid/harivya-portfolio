@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap');
+h1,h2,h3,.hero-title,.section-title{
+  font-family:"Fraunces",Georgia,"Times New Roman",serif;
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+
+/* Slightly reduced heading scale */
+h1,.hero-title{ font-size:clamp(34px,5vw,52px); }
+h2,.section-title{ font-size:clamp(26px,3.2vw,38px); }
+h3{ font-size:clamp(19px,2vw,24px); }

@@ -1,0 +1,89 @@
+/* Technologies page — grand cards with hover-reveal (reversible) */
+.tech-grid{ gap:22px; }
+
+.tech-card{
+  position:relative;
+  min-height:235px;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(214,178,94,.18);
+  background:#12100b;
+  padding:26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  isolation:isolate;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s,border-color .5s;
+}
+.tech-card::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background-size:cover;background-position:center;
+  transform:scale(1.03);
+  transition:transform .7s ease,filter .5s ease;
+}
+.tech-card::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(10,9,6,.20) 0%,rgba(10,9,6,.72) 65%,rgba(10,9,6,.94) 100%);
+  transition:background .5s;
+}
+.tech-card h3{
+  position:relative;z-index:2;margin:0;
+  font-size:clamp(20px,2vw,26px);color:#f4ead2;
+}
+.tech-card .chips{
+  position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;
+  opacity:0;transform:translateY(12px);max-height:0;overflow:hidden;
+  transition:opacity .45s ease,transform .45s ease,max-height .45s ease;
+}
+.tech-card .chips span{
+  font-size:12px;padding:5px 10px;border-radius:999px;white-space:nowrap;
+  background:rgba(214,178,94,.14);border:1px solid rgba(214,178,94,.35);color:#e7d6ad;
+}
+.tech-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(214,178,94,.55);
+  box-shadow:0 22px 50px rgba(0,0,0,.42),0 0 0 1px rgba(214,178,94,.15);
+}
+.tech-card:hover::before{transform:scale(1.12);filter:brightness(.82);}
+.tech-card:hover .chips{opacity:1;transform:translateY(0);max-height:240px;}
+
+/* related images per card */
+.tech-card:nth-child(1)::before{background-image:url('assets/web1.webp');}
+.tech-card:nth-child(2)::before{background-image:url('assets/web2.webp');}
+.tech-card:nth-child(3)::before{background-image:url('assets/web3.webp');}
+.tech-card:nth-child(4)::before{background-image:url('assets/socialmedia.webp');}
+.tech-card:nth-child(5)::before{background-image:url('assets/web5.webp');}
+.tech-card:nth-child(6)::before{background-image:url('assets/portfolio1.webp');}
+
+/* touch devices: no hover, so always show names */
+@media (hover:none){
+  .tech-card .chips{opacity:1;transform:none;max-height:none;}
+}
+
+/* --- centered content + modern hover --- */
+.tech-card{justify-content:center;align-items:center;text-align:center;}
+.tech-card .chips{justify-content:center;}
+
+.tech-card .chips span{opacity:0;transform:translateY(8px);
+  transition:opacity .4s ease,transform .4s ease,background .3s;}
+.tech-card:hover .chips span{opacity:1;transform:translateY(0);}
+.tech-card:hover .chips span:nth-child(1){transition-delay:.03s}
+.tech-card:hover .chips span:nth-child(2){transition-delay:.06s}
+.tech-card:hover .chips span:nth-child(3){transition-delay:.09s}
+.tech-card:hover .chips span:nth-child(4){transition-delay:.12s}
+.tech-card:hover .chips span:nth-child(5){transition-delay:.15s}
+.tech-card:hover .chips span:nth-child(6){transition-delay:.18s}
+.tech-card:hover .chips span:nth-child(7){transition-delay:.21s}
+
+.tech-card:hover h3{letter-spacing:.01em;color:#ffe9b0;}
+.tech-card:hover{box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(214,178,94,.35),0 0 30px rgba(214,178,94,.15);}
+
+/* --- hover: bigger title + brighter tech names --- */
+.tech-card h3{transition:transform .4s ease,color .4s ease;}
+.tech-card:hover h3{transform:scale(1.12);}
+
+.tech-card:hover .chips span{
+  background:rgba(214,178,94,.28);
+  border-color:rgba(235,202,128,.75);
+  color:#fff6dc;
+}
