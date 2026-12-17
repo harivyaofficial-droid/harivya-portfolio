@@ -77,13 +77,3 @@
 
 .tech-card:hover h3{letter-spacing:.01em;color:#ffe9b0;}
 .tech-card:hover{box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(214,178,94,.35),0 0 30px rgba(214,178,94,.15);}
-
-/* --- hover: bigger title + brighter tech names --- */
-.tech-card h3{transition:transform .4s ease,color .4s ease;}
-.tech-card:hover h3{transform:scale(1.12);}
-
-.tech-card:hover .chips span{
-  background:rgba(214,178,94,.28);
-  border-color:rgba(235,202,128,.75);
-  color:#fff6dc;
-}
