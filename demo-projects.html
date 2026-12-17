@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Projects | Harivya</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#070b14;color:#e5edf7;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1050px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .brand{font-weight:800;letter-spacing:-.5px;font-size:20px}
+  .navlinks{display:flex;gap:22px;font-size:14px;color:#a9b8cc}
+  .navlinks a{text-decoration:none}
+  .navlinks a:hover{color:#fff}
+  header{padding:80px 0 50px;text-align:center}
+  .eyebrow{font-size:12px;letter-spacing:3px;color:#38bdf8;font-weight:700;margin-bottom:16px}
+  h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-2px;margin-bottom:18px}
+  header p{max-width:620px;margin:0 auto;color:#9fb0c7;font-size:17px}
+  .projects{padding:20px 0 90px;display:grid;gap:18px}
+  details{background:linear-gradient(145deg,#0e1624,#0b1220);border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden}
+  details[open]{border-color:rgba(56,189,248,.45)}
+  summary{list-style:none;cursor:pointer;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  .left{display:flex;align-items:center;gap:18px}
+  .num{width:44px;height:44px;border-radius:12px;background:#102338;color:#38bdf8;display:grid;place-items:center;font-weight:800;flex:none}
+  .title{font-size:20px;font-weight:750}
+  .sub{font-size:14px;color:#8fa3bd;margin-top:3px}
+  .plus{font-size:28px;color:#38bdf8;transition:.2s}
+  details[open] .plus{transform:rotate(45deg)}
+  .content{padding:0 28px 28px 90px}
+  .content p{color:#aab9cc;max-width:730px;margin-bottom:18px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .tag{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(56,189,248,.1);color:#7dd3fc;border:1px solid rgba(56,189,248,.2)}
+  .btn{display:inline-block;background:#38bdf8;color:#06283d;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px;font-size:14px}
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:30px 0;color:#72839a;font-size:13px}
+  @media(max-width:640px){
+    .navlinks{display:none}
+    summary{padding:22px 20px}
+    .content{padding:0 20px 24px}
+    .num{width:38px;height:38px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">HARIVYA</div>
+    <div class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="demo-projects.html">Demo Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="eyebrow">INTERACTIVE SHOWCASE</div>
+    <h1>Demo Projects</h1>
+    <p>Explore live builds and experiments. Click any project to expand the details and open the demo.</p>
+  </header>
+
+  <main class="projects">
+    <details open>
+      <summary>
+        <div class="left">
+          <div class="num">01</div>
+          <div>
+            <div class="title">SmileCare Clinic Website</div>
+            <div class="sub">Healthcare website with lead automation</div>
+          </div>
+        </div>
+        <div class="plus">+</div>
+      </summary>
+      <div class="content">
+        <p>A conversion-focused clinic website with appointment booking connected to an n8n lead automation workflow. Built as a polished demo for real-world healthcare use.</p>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">n8n Automation</span>
+        </div>
+        <a class="btn" href="https://harivyaofficial-droid.github.io/smilecare-clinic-demo/" target="_blank" rel="noopener noreferrer">Open Live Demo →</a>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <div class="left">
+          <div class="num">02</div>
+          <div>
+            <div class="title">Next Demo Coming Soon</div>
+            <div class="sub">New project slot</div>
+          </div>
+        </div>
+        <div class="plus">+</div>
+      </summary>
+      <div class="content">
+        <p>This space is ready for the next client demo or internal build. Add a new project card here whenever the next demo is ready.</p>
+      </div>
+    </details>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">© 2026 Harivya. Demo Projects.</div>
+</footer>
+</body>
+</html>
