@@ -728,6 +728,94 @@ h1{
 
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="tech-premium.css">
+
+    <style>
+      /* luxury demo dropdown */
+      .demo-menu{position:relative;display:inline-flex;align-items:center}
+      .demo-menu > a{display:inline-flex;align-items:center;gap:7px}
+      .demo-caret{font-size:10px;color:#d4af37;transition:transform .25s ease}
+      .demo-menu:hover .demo-caret{transform:rotate(180deg)}
+      .demo-dropdown{
+        position:absolute;
+        top:calc(100% + 16px);
+        left:50%;
+        transform:translate(-50%,10px);
+        min-width:315px;
+        padding:10px;
+        background:linear-gradient(160deg,#151a22 0%,#0a0d12 100%);
+        border:1px solid rgba(212,175,55,.30);
+        border-radius:16px;
+        box-shadow:0 28px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+        backdrop-filter:blur(18px);
+        opacity:0;
+        visibility:hidden;
+        transition:opacity .2s ease,transform .2s ease,visibility .2s ease;
+        z-index:1000;
+      }
+      .demo-dropdown::before{
+        content:"";
+        position:absolute;
+        top:-7px;
+        left:50%;
+        width:12px;
+        height:12px;
+        transform:translateX(-50%) rotate(45deg);
+        background:#151a22;
+        border-left:1px solid rgba(212,175,55,.30);
+        border-top:1px solid rgba(212,175,55,.30);
+      }
+      .demo-menu:hover .demo-dropdown,
+      .demo-menu:focus-within .demo-dropdown{
+        opacity:1;
+        visibility:visible;
+        transform:translate(-50%,0);
+      }
+      .demo-dropdown a{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:20px;
+        padding:13px;
+        border-radius:12px;
+        border:1px solid transparent;
+        text-decoration:none;
+        color:#f6f3ea;
+        font-size:14px;
+        letter-spacing:.1px;
+        white-space:nowrap;
+        transition:background .2s ease,border-color .2s ease,color .2s ease;
+      }
+      .demo-dropdown a:hover{
+        background:linear-gradient(90deg,rgba(212,175,55,.16),rgba(212,175,55,.03));
+        border-color:rgba(212,175,55,.22);
+        color:#fff;
+      }
+      .demo-dropdown small{
+        display:block;
+        color:#8f97a5;
+        font-size:11px;
+        font-weight:500;
+        letter-spacing:.2px;
+        margin-top:3px;
+      }
+      .demo-pill{
+        font-size:9px;
+        font-weight:800;
+        letter-spacing:.9px;
+        text-transform:uppercase;
+        padding:4px 8px;
+        border-radius:999px;
+        background:rgba(212,175,55,.13);
+        border:1px solid rgba(212,175,55,.30);
+        color:#e8c96a;
+        white-space:nowrap;
+      }
+      .demo-pill.soon{
+        background:rgba(255,255,255,.04);
+        border-color:rgba(255,255,255,.10);
+        color:#8f97a5;
+      }
+    </style>
 </head>
 <body>
 
@@ -756,7 +844,19 @@ h1{
       <a href="work.html">Work</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
-          <a href="demo-projects.html">Demo Projects</a>
+          <div class="demo-menu">
+        <a href="demo-projects.html">Demo Projects <span class="demo-caret">▾</span></a>
+        <div class="demo-dropdown">
+          <a href="https://harivyaofficial-droid.github.io/smilecare-clinic-demo/" target="_blank" rel="noopener noreferrer">
+            <span>SmileCare Clinic<small>Healthcare website demo</small></span>
+            <span class="demo-pill">Live</span>
+          </a>
+          <a href="demo-projects.html">
+            <span>Future Demos<small>New projects coming soon</small></span>
+            <span class="demo-pill soon">Soon</span>
+          </a>
+        </div>
+      </div>
     </nav>
     <div class="nav-cta">
       </div>
