@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Harivya Digital Solutions</title>
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --panel:#121214;
+    --panel2:#17171a;
+    --gold:#d6b25e;
+    --gold-soft:rgba(214,178,94,.14);
+    --text:#f6f3ec;
+    --muted:#aaa49a;
+    --line:rgba(255,255,255,.09);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+  h1,h2,h3{line-height:1.08;letter-spacing:-.03em;font-weight:700}
+  h1{font-size:clamp(40px,6vw,76px)}
+  h2{font-size:clamp(30px,4vw,48px)}
+  p{color:var(--muted)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:50px;padding:0 24px;border-radius:999px;
+    font-weight:700;font-size:15px;border:1px solid transparent;
+    transition:transform .2s ease,background .2s ease,border-color .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:#17130a}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:rgba(214,178,94,.5)}
+
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,10,11,.78);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+  .brand-mark{
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#e8c878,#b58b35);color:#17130a;font-weight:900;
+  }
+  .brand small{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:600}
+  .nav-links{display:flex;align-items:center;gap:28px;font-size:14px;color:#d6d1c8}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav-cta .btn{min-height:42px;padding:0 17px;font-size:13px}
+  .menu-toggle{display:none;background:none;border:0;color:var(--text);font-size:24px}
+
+  .hero{position:relative;padding:92px 0 78px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-260px;right:-180px;width:720px;height:720px;
+    background:radial-gradient(circle,rgba(214,178,94,.18),transparent 62%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;position:relative}
+  .hero p.lead{font-size:18px;max-width:590px;margin:24px 0 32px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .trust{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+  .trust span{
+    font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:#cfc8ba;border:1px solid var(--line);border-radius:999px;padding:8px 13px;
+    background:rgba(255,255,255,.025);
+  }
+  .cap-card{
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    border:1px solid var(--line);border-radius:28px;padding:26px;
+    box-shadow:0 30px 90px rgba(0,0,0,.45);
+  }
+  .cap-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .cap-top strong{font-size:14px;letter-spacing:.02em}
+  .online{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#9fe3bd}
+  .online i{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.14)}
+  .cap-row{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line)}
+  .cap-row:last-child{border-bottom:0}
+  .cap-row span{font-size:14px;color:#d9d4ca}
+  .cap-row em{font-style:normal;font-size:12px;color:var(--gold)}
+  .cap-note{margin-top:18px;padding:15px;border-radius:14px;background:var(--gold-soft);font-size:13px;color:#e7d6ad}
+
+  section.block{padding:86px 0}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}
+  .section-head p{max-width:490px}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .service{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:transform .22s ease,border-color .22s ease,background .22s ease;
+  }
+  .service:hover{transform:translateY(-4px);border-color:rgba(214,178,94,.38);background:var(--panel2)}
+  .service .num{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:.14em}
+  .service h3{font-size:21px;margin:16px 0 10px}
+  .service p{font-size:14px}
+  .service ul{list-style:none;margin-top:18px;display:flex;flex-wrap:wrap;gap:7px}
+  .service li{font-size:11px;color:#cfc8ba;border:1px solid var(--line);padding:5px 9px;border-radius:999px}
+
+  .tech{background:linear-gradient(180deg,rgba(255,255,255,.018),transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tech-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .tech-card h3{font-size:15px;margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{font-size:12px;color:#d7d1c6;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+
+  .cta{
+    margin:80px 0;padding:44px;border-radius:26px;
+    background:linear-gradient(135deg,rgba(214,178,94,.17),rgba(255,255,255,.03));
+    border:1px solid rgba(214,178,94,.28);
+    display:flex;align-items:center;justify-content:space-between;gap:30px;
+  }
+  .cta h2{font-size:clamp(26px,3vw,38px);max-width:650px}
+  .cta p{margin-top:8px}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+
+  .chat-launch{
+    position:fixed;right:22px;bottom:22px;z-index:200;
+    display:inline-flex;align-items:center;gap:9px;height:56px;padding:0 18px 0 16px;
+    border-radius:999px;background:#111;color:#fff;border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 14px 40px rgba(0,0,0,.4);font-weight:700;font-size:14px;cursor:pointer;
+  }
+  .chat-launch i{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.14)}
+  .chat-launch svg{width:21px;height:21px}
+
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .services{grid-template-columns:repeat(2,1fr)}
+    .tech-grid{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+    .menu-toggle{display:block}
+    .nav-cta .btn-ghost{display:none}
+  }
+  @media(max-width:640px){
+    .wrap{width:calc(100% - 36px)}
+    .nav{height:68px}
+    .brand small{display:none}
+    .hero{padding:58px 0 52px}
+    .hero p.lead{font-size:16px;margin:20px 0 26px}
+    .hero-actions{flex-direction:column}
+    .hero-actions .btn{width:100%}
+    .cap-card{padding:20px;border-radius:22px}
+    section.block{padding:58px 0}
+    .section-head{display:block;margin-bottom:26px}
+    .section-head p{margin-top:12px}
+    .services,.tech-grid{grid-template-columns:1fr}
+    .cta{margin:52px 0;padding:28px 22px;flex-direction:column;align-items:flex-start}
+    .cta .btn{width:100%}
+    .chat-launch{right:14px;bottom:14px;height:52px;padding:0 15px 0 13px;font-size:13px}
+    footer{padding-bottom:76px}
+  }
+</style>
+
+<style id="contact-lines-style">
+.contact-lines{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:.92rem}
+.contact-lines a,.contact-lines span{color:inherit;text-decoration:none;opacity:.9}
+.contact-lines a:hover{opacity:1;text-decoration:underline}
+</style>
+
+<style id="work-about-style">
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:start}
+.about-grid p{margin-bottom:16px;max-width:640px}
+.about-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:18px}
+.about-card div{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.about-card div:last-child{border-bottom:0;padding-bottom:0}
+.about-card span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.about-card strong{font-size:14px;text-align:right}
+@media(max-width:960px){.about-grid{grid-template-columns:1fr}}
+</style>
+
+
+<style id="nav-buttons-style">
+.nav-links a{
+  position:relative;padding:9px 15px;border-radius:999px;border:1px solid transparent;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease;
+}
+.nav-links a:hover{
+  background:rgba(214,178,94,.10);border-color:rgba(214,178,94,.30);
+  color:#fff;transform:translateY(-1px);
+}
+.nav-links a.active{
+  background:var(--gold,#d6b25e);border-color:var(--gold,#d6b25e);
+  color:#111;font-weight:700;box-shadow:0 6px 18px rgba(214,178,94,.18);
+}
+@media(max-width:960px){
+  .nav-links a{padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.03)}
+  .nav-links a.active{background:var(--gold,#d6b25e);color:#111}
+}
+</style>
+
+
+<style id="nav-mobile-style">
+@media(max-width:960px){
+  .nav-links{
+    padding:10px !important;
+    gap:5px !important;
+    background:linear-gradient(180deg,rgba(24,24,27,.98),rgba(14,14,16,.98)) !important;
+    border:1px solid rgba(214,178,94,.22) !important;
+    border-radius:16px !important;
+    box-shadow:0 24px 60px rgba(0,0,0,.55) !important;
+    backdrop-filter:blur(18px);
+    animation:navDrop .22s ease both;
+  }
+  .nav-links a{
+    display:flex !important;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    padding:14px 16px !important;
+    border-radius:11px !important;
+    font-size:15px;
+    background:transparent;
+    border:1px solid transparent;
+  }
+  .nav-links a::after{
+    content:"→";
+    font-size:14px;
+    opacity:.45;
+    transition:transform .2s ease,opacity .2s ease;
+  }
+  .nav-links a:hover{
+    background:rgba(214,178,94,.10) !important;
+    border-color:rgba(214,178,94,.22) !important;
+  }
+  .nav-links a:hover::after{transform:translateX(3px);opacity:1}
+  .nav-links a.active{
+    background:linear-gradient(135deg,#d6b25e,#f0d99a) !important;
+    color:#111 !important;
+    border-color:transparent !important;
+  }
+  .nav-links a.active::after{opacity:1;color:#111}
+}
+@keyframes navDrop{
+  from{opacity:0;transform:translateY(-10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+</style>
+
+
+<style id="premium-motion-style">
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.service,.tech-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.service:hover,.tech-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(214,178,94,.42)!important;
+  box-shadow:0 22px 55px rgba(0,0,0,.35),0 0 0 1px rgba(214,178,94,.14),0 0 42px rgba(214,178,94,.10);
+}
+.stats-section{padding-top:10px!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:linear-gradient(135deg,rgba(214,178,94,.08),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.stat{text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat-num{display:block;font-size:34px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.02em}
+.stat-label{display:block;margin-top:8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+@media(max-width:640px){
+  .stats{grid-template-columns:1fr;padding:22px}
+  .stat{border-right:0;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .stat:last-child{border-bottom:0;padding-bottom:0}
+  .stat-num{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+
+
+<style id="premium-contact-form-style">
+.enquiry{padding:86px 0}
+.enquiry-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;align-items:start}
+.enquiry-copy h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:14px 0 16px}
+.enquiry-copy p{max-width:420px}
+.enquiry-points{list-style:none;margin-top:26px;display:grid;gap:12px}
+.enquiry-points li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.enquiry-points li::before{content:"✦";color:var(--gold);font-size:12px;margin-top:2px}
+.enquiry-card{
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid rgba(214,178,94,.22);border-radius:20px;padding:28px;
+  box-shadow:0 30px 80px rgba(0,0,0,.4);backdrop-filter:blur(14px);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:7px;margin-bottom:14px}
+.field label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.field input,.field select,.field textarea{
+  width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.13);
+  border-radius:11px;padding:13px 14px;color:#fff;font:inherit;font-size:14px;outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.field input::placeholder,.field textarea::placeholder{color:#77736b}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:rgba(214,178,94,.65);
+  box-shadow:0 0 0 3px rgba(214,178,94,.12);
+  background:rgba(0,0,0,.38);
+}
+.field textarea{min-height:112px;resize:vertical}
+.field select option{background:#151517;color:#fff}
+.enquiry-submit{
+  width:100%;margin-top:6px;padding:15px 20px;border:0;border-radius:12px;cursor:pointer;
+  background:linear-gradient(135deg,#d6b25e,#f0d99a);color:#111;font-weight:800;font-size:15px;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.enquiry-submit:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(214,178,94,.25)}
+.form-note{margin-top:12px;font-size:11px;color:var(--muted);text-align:center}
+.form-status{margin-top:12px;font-size:13px;color:var(--gold);text-align:center;min-height:18px}
+@media(max-width:960px){.enquiry-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.form-row{grid-template-columns:1fr}.enquiry-card{padding:20px}}
+</style>
+
+
+<style id="enquiry-force-visible">
+.enquiry{display:block!important}
+.enquiry-grid{display:grid!important}
+.enquiry-card{opacity:1!important;transform:none!important;visibility:visible!important}
+</style>
+
+
+<style id="hvchat-language-chips">
+.hvchat-langs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.hvchat-langs span{
+  font-size:10px;letter-spacing:.04em;padding:4px 9px;border-radius:999px;
+  border:1px solid rgba(214,178,94,.28);color:#d6b25e;background:rgba(214,178,94,.07);
+}
+</style>
+
+
+<style id="stat-language-names">
+.stat-sub{display:block;margin-top:5px;font-size:10px;letter-spacing:.06em;color:var(--gold);opacity:.85}
+</style>
+
+
+<style id="brand-logo-svg-style">
+.brand-logo{background:none!important;border:0!important;box-shadow:none!important;width:36px;height:36px;display:grid;place-items:center;padding:0}
+.brand-logo svg{display:block;filter:drop-shadow(0 4px 12px rgba(214,178,94,.22))}
+</style>
+
+
+<style id="premium-header-footer-style">
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(9,9,11,.74);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid rgba(214,178,94,.16);
+  transition:background .3s ease,box-shadow .3s ease;
+}
+header::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(214,178,94,.55),transparent);
+  opacity:.7;pointer-events:none;
+}
+header.scrolled{background:rgba(9,9,11,.9);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.nav{min-height:76px;gap:26px}
+.brand{gap:12px}
+.brand > span:last-child{font-size:19px;letter-spacing:-.01em;line-height:1}
+.brand small{margin-top:4px;font-size:9px;letter-spacing:.24em;color:#c9a95c}
+.nav-links{gap:6px}
+.nav-links a{
+  position:relative;padding:9px 12px;border-radius:9px;font-size:13.5px;font-weight:600;
+  color:#b9b5ad;transition:color .22s ease,background .22s ease;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:12px;right:12px;bottom:3px;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,#d6b25e,#f4e2ac);
+  transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.035)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a.active{color:#fff}
+.nav-cta{gap:10px}
+.nav-cta .btn{padding:10px 17px;font-size:12.5px}
+.nav-cta .btn-gold{box-shadow:0 8px 24px rgba(214,178,94,.2)}
+.nav-cta .btn-gold:hover{box-shadow:0 12px 32px rgba(214,178,94,.34)}
+
+.site-footer{
+  position:relative;margin-top:80px;padding:0;
+  border-top:1px solid rgba(214,178,94,.2);
+  background:
+    radial-gradient(700px 260px at 18% 0%,rgba(214,178,94,.1),transparent 70%),
+    linear-gradient(180deg,#0b0b0d,#08080a);
+  overflow:hidden;
+}
+.site-footer::before{
+  content:"HARIVYA";position:absolute;right:-20px;bottom:-30px;
+  font-size:150px;font-weight:900;letter-spacing:-.04em;line-height:1;
+  color:rgba(255,255,255,.022);pointer-events:none;user-select:none;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1.25fr;gap:38px;
+  padding:64px 0 48px;position:relative;
+}
+.footer-brand .brand{margin-bottom:16px}
+.footer-brand p{font-size:13px;line-height:1.7;color:#9b978f;max-width:290px}
+.footer-langs{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+.footer-langs span{
+  font-size:10px;letter-spacing:.06em;padding:4px 9px;border-radius:999px;
+  border:1px solid rgba(214,178,94,.22);color:#d6b25e;background:rgba(214,178,94,.055);
+}
+.footer-col h4{
+  margin:0 0 16px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:#d6b25e;font-weight:800;
+}
+.footer-col a,.footer-col p{
+  display:block;margin:0 0 10px;font-size:13px;color:#a9a59d;line-height:1.6;
+  text-decoration:none;transition:color .2s ease,transform .2s ease;
+}
+.footer-col a:hover{color:#fff;transform:translateX(3px)}
+.footer-bottom{
+  position:relative;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:20px 0 26px;border-top:1px solid rgba(255,255,255,.07);
+  font-size:11.5px;color:#77736c;
+}
+.footer-bottom a{color:#a9a59d;text-decoration:none}
+.footer-bottom a:hover{color:#d6b25e}
+@media(max-width:960px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .footer-brand{grid-column:1/-1}
+  .site-footer::before{font-size:100px}
+}
+@media(max-width:640px){
+  .footer-grid{grid-template-columns:1fr;padding:48px 0 34px}
+  .footer-bottom{flex-direction:column}
+}
+</style>
+
+
+<style id="hv-showcase-style">
+.hvshow{padding:26px 0 8px;position:relative}
+.hvshow-shell{
+  position:relative;border:1px solid rgba(214,178,94,.2);border-radius:22px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  box-shadow:0 30px 90px rgba(0,0,0,.5);
+}
+.hvshow-track{position:relative;min-height:420px}
+.hvshow-slide{
+  position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;
+  padding:38px 44px;opacity:0;visibility:hidden;transform:translateX(28px);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .55s;
+}
+.hvshow-slide.active{opacity:1;visibility:visible;transform:none;position:relative}
+.hvshow-slide::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px 300px at 78% 45%,var(--glow,rgba(214,178,94,.14)),transparent 70%);
+}
+.hvshow-copy{position:relative;z-index:2}
+.hvshow-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:#d6b25e;font-weight:800;margin-bottom:14px;
+}
+.hvshow-kicker::before{content:"";width:22px;height:1px;background:#d6b25e;opacity:.7}
+.hvshow-copy h2{font-size:clamp(26px,3.2vw,40px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.hvshow-copy p{margin:0 0 18px;max-width:390px;font-size:13.5px;line-height:1.7;color:#a9a59d}
+.hvshow-link{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+  color:#f0d99a;text-decoration:none;border-bottom:1px solid rgba(240,217,154,.35);padding-bottom:3px;
+}
+.hvshow-link:hover{color:#fff;border-color:#fff}
+
+.hvshow-art{position:relative;z-index:2;height:300px;display:flex;align-items:center;justify-content:center}
+.hvshow-art svg{max-width:100%;height:auto}
+
+.hvshow-controls{
+  position:absolute;left:44px;right:44px;bottom:22px;display:flex;align-items:center;justify-content:space-between;z-index:5;
+}
+.hvshow-dots{display:flex;gap:7px}
+.hvshow-dot{
+  width:22px;height:3px;border-radius:4px;background:rgba(255,255,255,.2);border:0;padding:0;cursor:pointer;
+  transition:background .25s ease,width .25s ease;
+}
+.hvshow-dot.active{background:#d6b25e;width:34px}
+.hvshow-arrows{display:flex;gap:8px}
+.hvshow-arrow{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#ddd;font-size:14px;
+  transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.hvshow-arrow:hover{background:rgba(214,178,94,.16);border-color:rgba(214,178,94,.5);color:#fff}
+
+.hv-art-browser{
+  width:100%;max-width:360px;border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.13);
+  background:#121216;box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+.hv-art-bar{display:flex;align-items:center;gap:5px;padding:9px 11px;background:#19191e;border-bottom:1px solid rgba(255,255,255,.07)}
+.hv-art-bar i{width:6px;height:6px;border-radius:50%;background:#3b3b42;display:block}
+.hv-art-bar i:first-child{background:#d6b25e}
+.hv-art-body{padding:14px;display:grid;gap:10px}
+.hv-art-hero{height:74px;border-radius:8px;background:linear-gradient(120deg,rgba(214,178,94,.35),rgba(214,178,94,.06))}
+.hv-art-line{height:6px;border-radius:4px;background:rgba(255,255,255,.13)}
+.hv-art-line.short{width:62%}
+.hv-art-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.hv-art-cards span{height:34px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06)}
+
+.hv-art-chat{width:100%;max-width:330px;display:grid;gap:10px}
+.hv-bubble{
+  padding:11px 14px;border-radius:14px;font-size:11.5px;line-height:1.5;max-width:86%;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#c9c5bd;
+}
+.hv-bubble.bot{background:rgba(214,178,94,.11);border-color:rgba(214,178,94,.3);color:#f0d99a;border-bottom-left-radius:4px}
+.hv-bubble.user{justify-self:end;background:rgba(255,255,255,.09);border-bottom-right-radius:4px}
+.hv-chat-dots{display:flex;gap:4px;padding:9px 12px;width:max-content;border-radius:12px;background:rgba(255,255,255,.05)}
+.hv-chat-dots i{width:5px;height:5px;border-radius:50%;background:#d6b25e;animation:hvblink 1.2s infinite}
+.hv-chat-dots i:nth-child(2){animation-delay:.2s}
+.hv-chat-dots i:nth-child(3){animation-delay:.4s}
+@keyframes hvblink{0%,100%{opacity:.25}50%{opacity:1}}
+
+.hv-art-video{
+  width:100%;max-width:350px;aspect-ratio:16/10;border-radius:13px;position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(135deg,#1a1a20,#0d0d11 60%,rgba(214,178,94,.16));
+}
+.hv-art-video::after{content:"";position:absolute;inset:0;background:radial-gradient(200px 140px at 30% 30%,rgba(214,178,94,.22),transparent 70%)}
+.hv-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(214,178,94,.92);color:#111;font-size:17px;z-index:2;
+  box-shadow:0 12px 34px rgba(214,178,94,.35);
+}
+.hv-timeline{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:flex;align-items:flex-end;gap:3px;height:26px}
+.hv-timeline i{flex:1;background:rgba(255,255,255,.3);border-radius:2px}
+.hv-timeline i:nth-child(3n){background:#d6b25e;opacity:.85}
+
+.hv-art-growth{width:100%;max-width:350px;display:grid;gap:18px}
+.hv-bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding:0 4px}
+.hv-bars span{
+  flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#f0d99a,#a98434);
+  transform-origin:bottom;animation:hvgrow 1s cubic-bezier(.2,.8,.2,1) both;
+}
+.hv-bars span:nth-child(1){height:38%;animation-delay:.05s;opacity:.5}
+.hv-bars span:nth-child(2){height:58%;animation-delay:.15s;opacity:.65}
+.hv-bars span:nth-child(3){height:74%;animation-delay:.25s;opacity:.8}
+.hv-bars span:nth-child(4){height:100%;animation-delay:.35s}
+@keyframes hvgrow{from{transform:scaleY(.1);opacity:0}}
+.hv-growth-tags{display:flex;gap:7px;flex-wrap:wrap}
+.hv-growth-tags span{font-size:9.5px;letter-spacing:.06em;padding:5px 9px;border-radius:999px;border:1px solid rgba(214,178,94,.25);color:#d6b25e}
+
+@media(max-width:900px){
+  .hvshow-track{min-height:640px}
+  .hvshow-slide{grid-template-columns:1fr;padding:30px 24px 74px;gap:18px}
+  .hvshow-art{height:230px;order:-1}
+  .hvshow-controls{left:24px;right:24px}
+}
+@media(max-width:640px){
+  .hvshow-track{min-height:690px}
+  .hvshow-copy h2{font-size:26px}
+  .hvshow-art{height:210px}
+}
+</style>
+
+
+<style id="hv-showcase-real-style">
+.hv-art-web{width:100%;max-width:370px;border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#111116;box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.hv-web-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#191920;border-bottom:1px solid rgba(255,255,255,.07)}
+.hv-web-bar i{width:6px;height:6px;border-radius:50%;background:#3b3b44}
+.hv-web-bar i:first-child{background:#d6b25e}
+.hv-web-url{margin-left:8px;height:11px;flex:1;border-radius:4px;background:rgba(255,255,255,.07)}
+.hv-web-nav{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05)}
+.hv-web-logo{width:13px;height:13px;border-radius:4px;background:linear-gradient(135deg,#f0d99a,#a98434)}
+.hv-web-nav span{height:4px;width:24px;border-radius:3px;background:rgba(255,255,255,.16)}
+.hv-web-nav span:nth-child(3){width:18px}
+.hv-web-nav span:nth-child(4){width:28px}
+.hv-web-cta{margin-left:auto;height:14px;width:38px;border-radius:4px;background:rgba(214,178,94,.55)}
+.hv-web-main{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;padding:13px}
+.hv-web-title{height:9px;width:80%;border-radius:4px;background:rgba(255,255,255,.35);margin-bottom:6px}
+.hv-web-title.two{width:58%;background:rgba(255,255,255,.2)}
+.hv-web-text{height:4px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:5px}
+.hv-web-text.short{width:70%}
+.hv-web-btn{height:16px;width:60px;border-radius:4px;background:linear-gradient(135deg,#d6b25e,#f0d99a);margin-top:10px}
+.hv-web-visual{border-radius:8px;background:linear-gradient(145deg,rgba(214,178,94,.42),rgba(214,178,94,.06));position:relative;min-height:86px;overflow:hidden}
+.hv-web-visual::after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;border:8px solid rgba(255,255,255,.12);right:-18px;bottom:-18px}
+.hv-web-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 13px 13px}
+.hv-web-cards span{height:30px;border-radius:6px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.06)}
+
+.hv-campaign{width:100%;max-width:360px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:#111116;padding:14px;box-shadow:0 24px 58px rgba(0,0,0,.5)}
+.hv-camp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hv-camp-head strong{font-size:10px;letter-spacing:.08em;color:#d8d4cc;font-weight:700}
+.hv-camp-live{font-size:8px;letter-spacing:.1em;color:#7ee2b0;border:1px solid rgba(126,226,176,.3);padding:3px 7px;border-radius:999px;background:rgba(126,226,176,.08)}
+.hv-camp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.hv-camp-stat{border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:7px;background:rgba(255,255,255,.025)}
+.hv-camp-stat small{display:block;font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;color:#8b877f;margin-bottom:4px}
+.hv-camp-stat b{display:block;font-size:11px;color:#f0d99a;font-weight:700}
+.hv-camp-chart{display:flex;align-items:flex-end;gap:5px;height:78px;padding:0 2px}
+.hv-camp-chart i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,rgba(214,178,94,.85),rgba(214,178,94,.16))}
+.hv-camp-chart i:nth-child(1){height:35%}.hv-camp-chart i:nth-child(2){height:52%}
+.hv-camp-chart i:nth-child(3){height:44%}.hv-camp-chart i:nth-child(4){height:68%}
+.hv-camp-chart i:nth-child(5){height:60%}.hv-camp-chart i:nth-child(6){height:82%}
+.hv-camp-chart i:nth-child(7){height:74%}.hv-camp-chart i:nth-child(8){height:96%}
+.hv-camp-legend{display:flex;gap:10px;margin-top:9px}
+.hv-camp-legend span{font-size:7px;letter-spacing:.06em;color:#8b877f;display:flex;align-items:center;gap:4px}
+.hv-camp-legend span::before{content:"";width:5px;height:5px;border-radius:2px;background:#d6b25e}
+.hv-camp-legend span:nth-child(2)::before{background:#6d7887}
+
+.hv-flow{width:100%;max-width:350px;display:grid;gap:12px;position:relative}
+.hv-flow-row{display:flex;align-items:center;gap:9px}
+.hv-node{flex:1;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);border-radius:9px;padding:9px 10px}
+.hv-node small{display:block;font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;color:#8b877f;margin-bottom:4px}
+.hv-node b{font-size:9.5px;color:#ddd8cf;font-weight:600}
+.hv-node.gold{border-color:rgba(214,178,94,.4);background:rgba(214,178,94,.09)}
+.hv-node.gold b{color:#f0d99a}
+.hv-flow-arrow{width:24px;display:grid;place-items:center;color:#d6b25e;font-size:12px}
+.hv-flow-branch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-left:28px;position:relative}
+.hv-flow-branch::before{content:"";position:absolute;left:12px;top:-8px;bottom:14px;width:1px;background:linear-gradient(180deg,rgba(214,178,94,.5),transparent)}
+.hv-flow-branch .hv-node{padding:8px}
+.hv-flow-pulse{display:inline-block;width:5px;height:5px;border-radius:50%;background:#7ee2b0;margin-right:4px;animation:hvblink 1.4s infinite}
+
+.hv-editor{width:100%;max-width:365px;border:1px solid rgba(255,255,255,.12);border-radius:11px;overflow:hidden;background:#101014;box-shadow:0 24px 56px rgba(0,0,0,.5)}
+.hv-edit-top{display:flex;gap:5px;padding:7px 9px;background:#191920;border-bottom:1px solid rgba(255,255,255,.06)}
+.hv-edit-top i{width:5px;height:5px;border-radius:50%;background:#3b3b44}
+.hv-edit-top i:first-child{background:#d6b25e}
+.hv-edit-screen{aspect-ratio:16/9;margin:9px;border-radius:7px;position:relative;overflow:hidden;background:linear-gradient(135deg,#22222a,#0e0e12 60%,rgba(214,178,94,.2))}
+.hv-edit-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(120px 80px at 60% 40%,rgba(214,178,94,.25),transparent 70%)}
+.hv-edit-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(214,178,94,.9);color:#111;font-size:11px}
+.hv-edit-tracks{padding:0 9px 10px;display:grid;gap:4px}
+.hv-track{display:flex;align-items:center;gap:5px}
+.hv-track small{width:20px;font-size:6px;letter-spacing:.06em;color:#77736c}
+.hv-track div{flex:1;height:9px;border-radius:3px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.hv-track div::after{content:"";position:absolute;inset:0;width:var(--w,70%);background:linear-gradient(90deg,rgba(214,178,94,.7),rgba(214,178,94,.2))}
+.hv-track.audio div::after{background:linear-gradient(90deg,rgba(120,180,255,.55),rgba(120,180,255,.12));width:var(--w,85%)}
+.hv-track.caption div::after{background:linear-gradient(90deg,rgba(126,226,176,.55),rgba(126,226,176,.1));width:var(--w,55%)}
+
+@media(max-width:900px){
+  .hvshow-track{min-height:610px}
+}
+</style>
+
+
+<style id="hv-whatsapp-float-style">
+.hv-wa{
+  position:fixed;left:24px;bottom:24px;z-index:9999;
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#2fe073,#1faa53);
+  color:#fff;text-decoration:none;
+  box-shadow:0 12px 30px rgba(31,170,83,.35),0 0 0 1px rgba(255,255,255,.12) inset;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.hv-wa:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 40px rgba(31,170,83,.5)}
+.hv-wa svg{width:28px;height:28px;display:block}
+.hv-wa::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(47,224,115,.45);animation:hvWaPulse 2.4s ease-out infinite;
+}
+@keyframes hvWaPulse{
+  0%{transform:scale(1);opacity:.8}
+  70%{transform:scale(1.55);opacity:0}
+  100%{opacity:0}
+}
+.hv-wa-tip{
+  position:absolute;left:68px;top:50%;transform:translateY(-50%) translateX(-6px);
+  background:#151518;color:#f0ede6;font-size:11.5px;font-weight:600;white-space:nowrap;
+  padding:8px 12px;border-radius:8px;border:1px solid rgba(214,178,94,.22);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+.hv-wa:hover .hv-wa-tip{opacity:1;transform:translateY(-50%) translateX(0)}
+@media(max-width:640px){
+  .hv-wa{left:16px;bottom:16px;width:52px;height:52px}
+  .hv-wa-tip{display:none}
+}
+</style>
+
+
+<style id="mobile-nav-glass-v2">
+@media(max-width:960px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:72px;
+    left:18px;
+    right:18px;
+    z-index:999;
+    flex-direction:column;
+    align-items:stretch;
+    padding:10px !important;
+    gap:5px !important;
+    background:linear-gradient(180deg,rgba(24,24,27,.98),rgba(14,14,16,.98)) !important;
+    border:1px solid rgba(214,178,94,.22) !important;
+    border-radius:16px !important;
+    box-shadow:0 24px 60px rgba(0,0,0,.55) !important;
+    backdrop-filter:blur(18px);
+    animation:navDrop .22s ease both;
+  }
+  .nav-links.open{display:flex !important;}
+  .menu-toggle[aria-expanded="true"]{color:var(--gold,#d6b25e)}
+}
+</style>
+
+
+<style id="premium-hero-type">
+h1{
+  font-size:clamp(34px,4.6vw,60px) !important;
+  line-height:1.07 !important;
+  letter-spacing:-.042em !important;
+  font-weight:650 !important;
+  text-wrap:balance;
+}
+.hero h1{
+  max-width:680px;
+  margin:0 0 22px;
+}
+.hero h1 .gold-word{
+  background:linear-gradient(100deg,#f4e2ac 0%,#d6b25e 48%,#b98c32 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+@media(max-width:640px){
+  h1{
+    font-size:clamp(31px,8.2vw,43px) !important;
+    line-height:1.09 !important;
+    letter-spacing:-.035em !important;
+  }
+  .hero h1{margin-bottom:18px}
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="brand-mark brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hvGold" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F4E2AC"/><stop offset=".45" stop-color="#D6B25E"/><stop offset="1" stop-color="#9C7A2E"/>
+            </linearGradient>
+          </defs>
+          <rect x="7" y="8" width="5" height="25" rx="2.5" fill="url(#hvGold)"/>
+          <rect x="28" y="5" width="5" height="28" rx="2.5" fill="url(#hvGold)"/>
+          <path d="M11.5 22L28.5 15" stroke="url(#hvGold)" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M33 6.2L34.2 8.8L36.8 10L34.2 11.2L33 13.8L31.8 11.2L29.2 10L31.8 8.8L33 6.2Z" fill="#F4E2AC"/>
+        </svg>
+      </span>
+      <span>Harivya<small>DIGITAL SOLUTIONS</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="technologies.html">Technologies</a>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="tel:+917013653695">Call Now</a>
+      </div>
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">About</span><h2>Harivya Digital Solutions</h2></div>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>We are a digital solutions studio based in Secunderabad, helping businesses build a stronger online presence through websites, promotions, automation, AI, and video.</p>
+          <p>Our approach is simple: understand the business goal first, then build the smallest, sharpest digital system that delivers it. Every page, campaign, and automation is made to be useful — not just decorative.</p>
+        </div>
+        <div class="about-card">
+          <div><span>Based in</span><strong>Secunderabad, India</strong></div>
+          <div><span>Focus</span><strong>Web • AI • Video</strong></div>
+          <div><span>Working with</span><strong>Growing businesses</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#">
+          <span class="brand-mark brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hvGoldFooter" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F4E2AC"/><stop offset=".45" stop-color="#D6B25E"/><stop offset="1" stop-color="#9C7A2E"/>
+                </linearGradient>
+              </defs>
+              <rect x="7" y="8" width="5" height="25" rx="2.5" fill="url(#hvGoldFooter)"/>
+              <rect x="28" y="5" width="5" height="28" rx="2.5" fill="url(#hvGoldFooter)"/>
+              <path d="M11.5 22L28.5 15" stroke="url(#hvGoldFooter)" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M33 6.2L34.2 8.8L36.8 10L34.2 11.2L33 13.8L31.8 11.2L29.2 10L31.8 8.8L33 6.2Z" fill="#F4E2AC"/>
+            </svg>
+          </span>
+          <span>Harivya<small>DIGITAL SOLUTIONS</small></span>
+        </a>
+        <p>Websites, AI automation, digital promotions, and video — built to make your business look sharp and work smarter.</p>
+        <div class="footer-langs"><span>English</span><span>తెలుగు</span><span>हिंदी</span></div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Business Websites</a>
+        <a href="#services">AI Automation</a>
+        <a href="#services">Digital Promotion</a>
+        <a href="#services">Video Editing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#tech">Technologies</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <a href="tel:+917013653695">+91 7013653695</a>
+        <a href="mailto:harivyaofficial@gmail.com">harivyaofficial@gmail.com</a>
+        <p>Chakripuram, Kusaiguda,<br>ECIL, Secundrabad</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Harivya Digital Solutions. All rights reserved.</span>
+      <span>Designed &amp; built by <a href="#contact">Harivya</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="mobile-nav-toggle-v2">
+(function(){
+  var btn = document.querySelector('.menu-toggle');
+  var nav = document.querySelector('.nav-links');
+  if (!btn || !nav) return;
+
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    btn.textContent = open ? '\u2715' : '\u2630';
+    btn.setAttribute('aria-expanded', String(open));
+  }
+
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    setOpen(!nav.classList.contains('open'));
+  });
+
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setOpen(false); });
+  });
+
+  document.addEventListener('click', function(e){
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  window.addEventListener('resize', function(){
+    if (window.innerWidth > 960) setOpen(false);
+  });
+})();
+</script>
+<!-- Harivya Portfolio FAQ Chatbot v26 -->
+<style>
+  .hvchat-launcher{position:fixed;right:22px;bottom:22px;z-index:9999;width:auto;height:56px;padding:0 18px 0 16px;gap:9px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:#111;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 12px 34px rgba(0,0,0,.28);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+  .hvchat-launcher-text{font:600 14px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.01em;white-space:nowrap}
+  .hvchat-launcher-dot{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 3px rgba(53,208,127,.18)}
+  .hvchat-launcher:hover{transform:translateY(-2px);background:#000;box-shadow:0 16px 40px rgba(0,0,0,.34)}
+  .hvchat-launcher svg{width:22px;height:22px;flex:0 0 auto}
+  .hvchat-panel{position:fixed;right:22px;bottom:92px;z-index:9999;width:350px;max-width:calc(100vw - 32px);height:500px;max-height:calc(100vh - 130px);background:#fff;border:1px solid #e6e6e6;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.22);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
+  .hvchat-panel.hvchat-open{display:flex}
+  .hvchat-head{display:flex;align-items:center;gap:10px;padding:15px 16px;background:#111;color:#fff}
+  .hvchat-avatar{width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:700;font-size:13px}
+  .hvchat-title{font-size:14px;font-weight:600;line-height:1.2}
+  .hvchat-status{font-size:11px;opacity:.7;margin-top:2px}
+  .hvchat-close{margin-left:auto;background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:4px}
+  .hvchat-body{flex:1;overflow-y:auto;padding:16px;background:#fafafa;display:flex;flex-direction:column;gap:10px}
+  .hvchat-msg{max-width:82%;padding:11px 13px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-line}
+  .hvchat-bot{align-self:flex-start;background:#fff;border:1px solid #e8e8e8;color:#222;border-bottom-left-radius:4px}
+  .hvchat-user{align-self:flex-end;background:#111;color:#fff;border-bottom-right-radius:4px}
+  .hvchat-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px;background:#fafafa}
+  .hvchat-chip{border:1px solid #ddd;background:#fff;color:#222;border-radius:999px;padding:7px 11px;font-size:11.5px;cursor:pointer}
+  .hvchat-chip:hover{border-color:#111}
+  .hvchat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #eee;background:#fff}
+  .hvchat-input{flex:1;border:1px solid #ddd;border-radius:10px;padding:10px 12px;font-size:13px;outline:none;font-family:inherit}
+  .hvchat-input:focus{border-color:#111}
+  .hvchat-send{border:0;border-radius:10px;background:#111;color:#fff;padding:0 14px;cursor:pointer;font-size:16px}
+  .hvchat-typing{display:flex;gap:4px;align-items:center;height:18px}
+  .hvchat-typing span{width:6px;height:6px;border-radius:50%;background:#999;animation:hvchat-bounce 1.2s infinite}
+  .hvchat-typing span:nth-child(2){animation-delay:.15s}
+  .hvchat-typing span:nth-child(3){animation-delay:.3s}
+  @keyframes hvchat-bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
+  @media(max-width:480px){.hvchat-panel{right:12px;left:12px;bottom:86px;width:auto;height:calc(100vh - 120px)}.hvchat-launcher{right:16px;bottom:16px;height:52px;padding:0 16px 0 14px}}
+</style>
+
+<button class="hvchat-launcher" id="hvchatLauncher" aria-label="Open Live Chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.2-.6L3 21l1.7-5.1A8.4 8.4 0 1 1 21 11.5z"/>
+  </svg>
+  <span class="hvchat-launcher-text">Live Chat</span>
+  <span class="hvchat-launcher-dot" aria-hidden="true"></span>
+</button>
+
+<section class="hvchat-panel" id="hvchatPanel" aria-label="Chat with Vennela">
+  <div class="hvchat-head">
+    <div class="hvchat-avatar">V</div>
+    <div>
+      <div class="hvchat-title">Vennela</div>
+      <div class="hvchat-status">Harivya Digital Solutions</div>
+    </div>
+    <button class="hvchat-close" id="hvchatClose" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="hvchat-body" id="hvchatBody" aria-live="polite"></div>
+  <div class="hvchat-chips" id="hvchatChips">
+    <button class="hvchat-chip" data-q="What services do you offer?">Services</button>
+    <button class="hvchat-chip" data-q="How much does a project cost?">Pricing</button>
+    <button class="hvchat-chip" data-q="How can I contact you?">Contact</button>
+  </div>
+  <form class="hvchat-form" id="hvchatForm">
+          <input class="hvchat-input" id="hvchatInput" type="text" placeholder="Ask in English, తెలుగు or हिंदी..." autocomplete="off" aria-label="Your message">
+    <button class="hvchat-send" type="submit" aria-label="Send message">&#8593;</button>
+  </form>
+</section>
+
+<script>
+(function () {
+  var faqs = [
+    {
+      keywords: ["your name", "what is your name", "who are you", "ne name", "na name", "naa peru", "nee peru", "peru enti", "name enti", "nuvvu evaru", "meeru evaru", "tumhara naam", "aapka naam", "naam kya", "tum kaun", "aap kaun"],
+      answer: "My name is Vennela. I work at Harivya Digital Solutions, where I build websites, edit video, and create practical AI solutions.",
+      answerTe: "Naa peru Vennela. Nenu Harivya Digital Solutions lo work chestanu. Websites build chestanu, video editing chestanu, and practical AI solutions create chestanu.",
+      answerHi: "Mera naam Vennela hai. Main Harivya Digital Solutions mein kaam karti hoon, jahan websites, video editing, aur practical AI solutions par kaam hota hai."
+    },
+    {
+      keywords: ["how are you", "how r u", "how are you doing", "kaise ho", "kaise hain", "kaisa hai", "kaisi ho", "kyse ho", "kese ho", "ela unnaru", "ela unnav", "ela unnavu", "bagunnara", "bagunnava"],
+      answer: "I am doing well, thank you! I am here to help with questions about services, pricing, or contacting Harivya Digital Solutions.",
+      answerTe: "Nenu bagunnanu, thank you! Services, pricing, or Harivya Digital Solutions ni contact cheyadam gurinchi adagandi.",
+      answerHi: "Main theek hoon, dhanyavad! Services, pricing, ya Harivya Digital Solutions se contact karne ke baare mein poochhiye."
+    },
+    {
+      keywords: ["service", "services", "offer", "work", "skills", "సేవలు", "సేవ", "sevalu", "seva", "em chestaru", "emi chestaru", "सेवाएं", "सेवा", "क्या करते", "kya karte"],
+      answer: "I offer web design and development, video editing, and AI-powered creative work. Explore the Services and Work sections to see recent projects.",
+      answerTe: "Nenu web design and development, video editing, and AI creative work chestanu. Services and Work sections lo recent projects chudandi.",
+      answerHi: "Main web design aur development, video editing, aur AI creative work karta hoon. Services aur Work sections mein recent projects dekh sakte hain."
+    },
+    {
+      keywords: ["price", "pricing", "cost", "charge", "budget", "rate", "how much", "website cost", "website price", "video editing cost", "project cost", "how much for a website", "ధర", "ఖర్చు", "ఎంత", "dhara", "karchu", "entha", "rate entha", "कीमत", "दाम", "खर्च", "कितना", "kimat", "daam", "kharch", "kitna"],
+      answer: "Every project is different, so pricing depends on scope and timeline. Share your idea through the contact section and I will send a clear quote.",
+      answerTe: "Project scope and timeline batti price untundi. Contact section lo mee idea pampandi, clear quote istanu.",
+      answerHi: "Har project alag hota hai, isliye price scope aur timeline par depend karta hai. Contact section mein apna idea bhejiye, main clear quote bhejunga."
+    },
+    {
+      keywords: ["contact", "email", "reach", "hire", "call", "message", "touch", "సంప్రదించ", "సంప్రదించండి", "sampradinchu", "samparkinchu", "contact ela", "संपर्क", "संपर्क कर", "sampark", "contact kaise"],
+      answer: "The easiest way is the Contact section on this page. Send a short note about your project and I will get back to you.",
+      answerTe: "Contact section lo short message pampandi. Project details rayandi, nenu reply istanu.",
+      answerHi: "Sabse aasan tarika is page ka Contact section hai. Apne project ke baare mein chhota message bhejiye, main reply karunga."
+    },
+    {
+      keywords: ["about", "who are you", "harivya", "experience", "background", "గురించి", "ఎవరు", "gurinchi", "evaru", "meeru evaru", "बारे में", "कौन", "bare mein", "kaun", "aap kaun"],
+      answer: "I am Vennela from Harivya Digital Solutions, focused on clean websites, engaging video, and practical AI solutions. The About section has the full story.",
+      answerTe: "Nenu Vennela, Harivya Digital Solutions lo work chestanu. Clean websites, video editing, and practical AI solutions meeda pani chestamu. About section lo full details unnayi.",
+      answerHi: "Main Vennela hoon aur Harivya Digital Solutions mein kaam karti hoon. Clean websites, video editing, aur practical AI solutions par kaam karte hain. About section mein poori details hain."
+    },
+    {
+      keywords: ["video", "editing", "edit", "reels", "youtube", "వీడియో", "ఎడిటింగ్", "video editing", "वीडियो", "एडिटिंग", "video edit", "video editing"],
+      answer: "Yes, I offer video editing for reels, YouTube, and brand content. Editing includes pacing, transitions, captions, and sound polish.",
+      answerTe: "Avunu, reels, YouTube, and brand content ki video editing chestanu. Pacing, transitions, captions, and sound polish anni include untayi.",
+      answerHi: "Haan, reels, YouTube, aur brand content ke liye video editing karta hoon. Pacing, transitions, captions, aur sound polish sab include hota hai."
+    },
+    {
+      keywords: ["website", "web", "site", "development", "design", "responsive", "వెబ్సైట్", "డిజైన్", "website chey", "वेबसाइट", "डिज़ाइन", "website ban"],
+      answer: "I build fast, responsive websites that look good on every screen. This portfolio itself is a static site hosted on GitHub Pages.",
+      answerTe: "Fast, responsive websites build chestanu. Every screen lo baaga kanipistayi. Ee portfolio kuda GitHub Pages lo host chesina static site.",
+      answerHi: "Main fast, responsive websites banata hoon jo har screen par acchi lagti hain. Yeh portfolio bhi GitHub Pages par hosted static site hai."
+    },
+    {
+      keywords: ["ai", "chatbot", "automation", "n8n", "ఏఐ", "ఆటోమేషన్", "एआई", "ऑटोमेशन", "ai work"],
+      answer: "Yes, I build AI chatbots and automation workflows, including n8n integrations. This assistant is a simple FAQ bot today, with room to grow into a full AI assistant.",
+      answerTe: "Avunu, AI chatbots and automation workflows build chestanu, including n8n integrations. Ee assistant ippudu simple FAQ bot, taruvata full AI assistant ga upgrade cheyochu.",
+      answerHi: "Haan, main AI chatbots aur automation workflows banata hoon, including n8n integrations. Yeh assistant abhi simple FAQ bot hai, aage full AI assistant ban sakta hai."
+    },
+    {
+      keywords: ["timeline", "how long", "delivery", "deadline", "time", "సమయం", "ఎప్పుడు", "samayam", "eppudu", "how many days", "समय", "कब", "कितने दिन", "samay", "kab", "kitne din"],
+      answer: "A small website usually takes one to two weeks. Larger projects depend on content, revisions, and scope. We can agree on a timeline before starting.",
+      answerTe: "Chinna website ki usually one to two weeks padutundi. Pedda projects content, revisions, and scope batti untayi. Start cheye mundu timeline agree avvachu.",
+      answerHi: "Chhoti website mein usually ek se do hafte lagte hain. Bade projects content, revisions, aur scope par depend karte hain. Shuru karne se pehle timeline tay kar sakte hain."
+    },
+    {
+      keywords: ["hello", "hi", "hey", "good morning", "good evening", "హాయ్", "నమస్తే", "namaste", "namaskaram", "नमस्ते", "हैलो", "namaste", "namaskar"],
+      answer: "Hello! Ask me about services, pricing, timelines, or how to get in touch.",
+      answerTe: "Namaste! Services, pricing, timelines, or contact details gurinchi adagandi.",
+      answerHi: "Namaste! Services, pricing, timelines, ya contact details ke baare mein poochhiye."
+    },
+    {
+      keywords: ["thanks", "thank you", "ok", "okay", "ధన్యవాద", "dhanyavadalu", "thank you", "धन्यवाद", "शुक्रिया", "dhanyavad", "shukriya"],
+      answer: "Happy to help. If you have a project in mind, head to the Contact section and send the details.",
+      answerTe: "Sare, happy to help. Project idea unte Contact section lo details pampandi.",
+      answerHi: "Khushi hui madad karke. Project idea ho to Contact section mein details bhejiye."
+    },
+    {
+      keywords: ["menu", "options", "help", "ఆప్షన్లు", "సహాయం", "मेनू", "मदद", "options", "madad"],
+      answer: "You can ask about: services, pricing, timeline, video editing, website development, AI work, or contact details.",
+      answerTe: "Meeru ee topics gurinchi adagachu: services, pricing, timeline, video editing, website development, AI work, or contact details.",
+      answerHi: "Aap in topics ke baare mein poochh sakte hain: services, pricing, timeline, video editing, website development, AI work, ya contact details."
+    },
+    {
+      keywords: ["where are you located", "where are you", "location", "based in", "remote work", "work remotely", "ekkada unnaru", "ekkadunnav", "ekkada unnav", "ekkada unnavu", "location enti", "kahan se ho", "kahan ho", "aap kahan"],
+      answer: "I am online! Harivya Digital Solutions works with clients online. For location and meeting details, please use the Contact section.",
+      answerTe: "Nenu online lo unnanu! Harivya Digital Solutions clients tho online ga work chestundi. Location and meeting details kosam Contact section use cheyandi.",
+      answerHi: "Main online hoon! Harivya Digital Solutions clients ke saath online kaam karta hai. Location aur meeting details ke liye Contact section use kijiye."
+    },
+    {
+      keywords: ["working hours", "available", "availability", "when can we talk", "office hours", "timing", "eppudu available", "kab available"],
+      answer: "Project enquiries are welcome anytime through the Contact section. We will confirm a convenient time for a call or meeting.",
+      answerTe: "Contact section lo eppudaina project enquiries pampachu. Call or meeting ki convenient time confirm chestamu.",
+      answerHi: "Contact section se kabhi bhi project enquiry bhej sakte hain. Call ya meeting ke liye convenient time confirm karenge."
+    },
+    {
+      keywords: ["process", "how it works", "how do we start", "steps", "workflow", "ela start", "process enti", "kaise shuru", "process kya"],
+      answer: "We start with a short brief, then share a scope and quote. After approval, we design, build, review, and launch.",
+      answerTe: "Modata short brief theesukuntamu, taruvata scope and quote share chestamu. Approval taruvata design, build, review, and launch chestamu.",
+      answerHi: "Pehle short brief lete hain, phir scope aur quote share karte hain. Approval ke baad design, build, review, aur launch hota hai."
+    },
+    {
+      keywords: ["revision", "changes", "how many revisions", "modify", "revisions enti", "kitne revision"],
+      answer: "Revisions are included based on the project scope. We agree on the number of rounds before starting so expectations are clear.",
+      answerTe: "Project scope batti revisions include untayi. Start cheye mundu entha rounds undo agree avutamu, so expectations clear ga untayi.",
+      answerHi: "Project scope ke hisaab se revisions include hoti hain. Shuru se pehle rounds tay kar lete hain taaki expectations clear rahein."
+    },
+    {
+      keywords: ["payment", "pay", "advance", "installment", "upi", "bank transfer", "payment ela", "payment kaise", "paise"],
+      answer: "Projects usually start with an advance, with the balance due at delivery. Exact payment terms are shared in the quote.",
+      answerTe: "Projects usually advance tho start avutayi, balance delivery appudu. Exact payment terms quote lo share chestamu.",
+      answerHi: "Projects usually advance se shuru hote hain, balance delivery par. Exact payment terms quote mein share kiye jate hain."
+    },
+    {
+      keywords: ["maintenance", "support", "after launch", "updates", "bug fixes", "website maintenance", "maintenance enti", "support kya"],
+      answer: "Basic post-launch support is discussed in the project scope. Ongoing maintenance can be arranged separately if needed.",
+      answerTe: "Basic post-launch support project scope lo discuss chestamu. Ongoing maintenance kavali ante separate ga arrange cheyochu.",
+      answerHi: "Basic post-launch support project scope mein discuss hota hai. Ongoing maintenance zaroorat ho to alag se arrange kar sakte hain."
+    },
+    {
+      keywords: ["seo", "search engine", "google ranking", "seo services", "seo chey", "seo kya"],
+      answer: "Websites are built with clean structure, fast loading, and basic on-page SEO. Advanced SEO can be quoted as a separate service.",
+      answerTe: "Websites clean structure, fast loading, and basic on-page SEO tho build chestamu. Advanced SEO ni separate service ga quote cheyochu.",
+      answerHi: "Websites clean structure, fast loading, aur basic on-page SEO ke saath banati hain. Advanced SEO alag service ke roop mein quote ho sakta hai."
+    },
+    {
+      keywords: ["mobile", "responsive", "phone", "tablet", "mobile friendly", "mobile lo", "mobile par"],
+      answer: "Yes, every website is designed to work smoothly on mobile, tablet, and desktop.",
+      answerTe: "Avunu, every website mobile, tablet, and desktop lo smooth ga work avutundi.",
+      answerHi: "Haan, har website mobile, tablet, aur desktop par smoothly kaam karti hai."
+    },
+    {
+      keywords: ["technology", "tech stack", "html", "css", "javascript", "wordpress", "react", "technology enti", "kaun si technology"],
+      answer: "I work with modern web technologies including HTML, CSS, JavaScript, and static hosting. The right stack is chosen based on the project.",
+      answerTe: "HTML, CSS, JavaScript, and static hosting laanti modern web technologies tho work chestanu. Project batti right stack choose chestamu.",
+      answerHi: "Main HTML, CSS, JavaScript, aur static hosting jaisi modern web technologies ke saath kaam karti hoon. Project ke hisaab se sahi stack chuna jata hai."
+    },
+    {
+      keywords: ["portfolio", "samples", "examples", "previous work", "case study", "portfolio chupinchu", "kaam dikhao"],
+      answer: "You can view recent work in the Work section. For a project-specific sample, send a message through Contact.",
+      answerTe: "Recent work ni Work section lo chudachu. Project-specific sample kosam Contact lo message pampandi.",
+      answerHi: "Recent work Work section mein dekh sakte hain. Project-specific sample ke liye Contact mein message bhejiye."
+    },
+    {
+      keywords: ["language", "english", "telugu", "hindi", "communicate", "language enti", "kaun si language"],
+      answer: "We can communicate in English, Telugu, and Hindi.",
+      answerTe: "English, Telugu, and Hindi lo communicate cheyochu.",
+      answerHi: "Hum English, Telugu, aur Hindi mein baat kar sakte hain."
+    },
+    {
+      keywords: ["start a project", "get started", "next step", "hire you", "book", "project start", "ela start cheyali", "kaise shuru kare"],
+      answer: "Send a short brief through the Contact section with your goal, timeline, and budget range. You will receive a clear next step.",
+      answerTe: "Contact section lo mee goal, timeline, and budget range tho short brief pampandi. Clear next step receive avutundi.",
+      answerHi: "Contact section mein apna goal, timeline, aur budget range ke saath short brief bhejiye. Clear next step milega."
+    },
+    {
+      keywords: ["free consultation", "consultation", "discovery call", "free call", "consultation free", "consultation kya"],
+      answer: "A short initial discussion is free. Use the Contact section to share your project and request a call.",
+      answerTe: "Short initial discussion free. Mee project details Contact section lo pampandi, call request cheyandi.",
+      answerHi: "Short initial discussion free hai. Apne project details Contact section mein bhejiye aur call request kijiye."
+    },
+    {
+      keywords: ["domain", "hosting", "github pages", "server", "domain kavali", "hosting enti", "domain chahiye"],
+      answer: "Static sites can be hosted free on GitHub Pages. A custom domain is optional and billed separately.",
+      answerTe: "Static sites ni GitHub Pages lo free ga host cheyochu. Custom domain optional, daaniki separate cost untundi.",
+      answerHi: "Static sites GitHub Pages par free host ho sakti hain. Custom domain optional hai aur alag se bill hota hai."
+    },
+    {
+      keywords: ["content", "copywriting", "text", "images", "content rayali", "content kaun"],
+      answer: "You can provide the content, or we can discuss basic content support as part of the scope.",
+      answerTe: "Meeru content provide cheyochu, leda basic content support ni scope lo discuss cheyochu.",
+      answerHi: "Aap content de sakte hain, ya basic content support scope mein discuss kar sakte hain."
+    },
+    {
+      keywords: ["logo", "branding", "brand identity", "graphic design", "logo design", "logo kavali", "logo chahiye"],
+      answer: "Branding and logo design can be discussed as a separate add-on based on your needs.",
+      answerTe: "Branding and logo design ni mee needs batti separate add-on ga discuss cheyochu.",
+      answerHi: "Branding aur logo design aapki zaroorat ke hisaab se separate add-on ke roop mein discuss ho sakta hai."
+    },
+    {
+      keywords: ["ecommerce", "online store", "sell products", "payment gateway", "store", "ecommerce website", "online store kavali"],
+      answer: "E-commerce requires a platform with payments and product management. Share your requirements through Contact for a custom plan.",
+      answerTe: "E-commerce ki payments and product management unna platform kavali. Mee requirements Contact lo pampandi, custom plan istamu.",
+      answerHi: "E-commerce ke liye payments aur product management wala platform chahiye. Apni requirements Contact mein bhejiye, custom plan milega."
+    },
+    {
+      keywords: ["chatbot", "ai chatbot", "custom chatbot", "whatsapp bot", "chatbot kavali", "chatbot chahiye"],
+      answer: "Yes, custom FAQ bots and AI-powered chatbots can be built, including n8n workflows and messaging integrations.",
+      answerTe: "Avunu, custom FAQ bots and AI-powered chatbots build cheyochu, including n8n workflows and messaging integrations.",
+      answerHi: "Haan, custom FAQ bots aur AI-powered chatbots ban sakte hain, including n8n workflows aur messaging integrations."
+    },
+    {
+      keywords: ["video format", "mp4", "vertical", "horizontal", "aspect ratio", "video format enti", "video format kya"],
+      answer: "Videos can be delivered in the formats you need, including vertical for reels and horizontal for YouTube.",
+      answerTe: "Meeku kavalsina formats lo videos deliver chestamu, including vertical for reels and horizontal for YouTube.",
+      answerHi: "Aapko jo formats chahiye unmein videos deliver kiye ja sakte hain, including vertical for reels aur horizontal for YouTube."
+    },
+    {
+      keywords: ["video turnaround", "video how long", "edit time", "video delivery", "video eppudu", "video kitne din"],
+      answer: "Short video edits usually take a few days depending on length, footage, and revisions.",
+      answerTe: "Short video edits ki usually few days padutundi, length, footage, and revisions batti.",
+      answerHi: "Short video edits mein usually kuch din lagte hain, length, footage, aur revisions ke hisaab se."
+    },
+    {
+      keywords: ["why choose", "why you", "what makes you different", "why harivya", "enduku meeru", "kyun aap"],
+      answer: "Harivya Digital Solutions combines clean design, practical development, video, and AI automation in one place.",
+      answerTe: "Harivya Digital Solutions clean design, practical development, video, and AI automation ni one place lo combine chestundi.",
+      answerHi: "Harivya Digital Solutions clean design, practical development, video, aur AI automation ko ek hi jagah combine karta hai."
+    },
+    {
+      keywords: ["ownership", "rights", "who owns", "copyright", "source files", "rights enti", "adhikaram"],
+      answer: "Ownership and source files are confirmed in the project agreement. Final deliverables are handed over after full payment.",
+      answerTe: "Ownership and source files project agreement lo confirm chestamu. Full payment taruvata final deliverables hand over chestamu.",
+      answerHi: "Ownership aur source files project agreement mein confirm hote hain. Full payment ke baad final deliverables hand over kiye jate hain."
+    },
+    {
+      keywords: ["refund", "cancel", "cancellation", "money back", "refund enti", "refund milega"],
+      answer: "Cancellation and refund terms depend on the work completed. These are clearly stated in the project agreement before starting.",
+      answerTe: "Cancellation and refund terms completed work batti untayi. Start cheye mundu project agreement lo clear ga state chestamu.",
+      answerHi: "Cancellation aur refund terms completed work par depend karte hain. Shuru se pehle project agreement mein clear kar diya jata hai."
+    },
+    {
+      keywords: ["digital promotion", "digital promotions", "promotions", "promotion", "digital marketing", "social media", "instagram", "facebook", "google ads", "ads", "campaign", "promotions chestara", "promotion kya", "digital marketing kya"],
+      answer: "Yes, digital promotion support can be discussed for social media content, reels, and campaign creatives. Ad spend and platform costs are separate.",
+      answerTe: "Avunu, social media content, reels, and campaign creatives kosam digital promotion support discuss cheyochu. Ad spend and platform costs separate.",
+      answerHi: "Haan, social media content, reels, aur campaign creatives ke liye digital promotion support discuss ho sakta hai. Ad spend aur platform costs alag hote hain."
+    },
+    {
+      keywords: ["married", "marriage", "marriage ayyinda", "neku marriage", "wife", "husband", "girlfriend", "boyfriend", "age", "how old", "birthday", "are you real", "are you human", "are you a bot", "pellam", "pelli", "shaadi", "shadi", "biwi", "pati", "tumhe", "dekhna", "milna", "bol", "batao", "aaja", "aao", "bakwas", "pagal", "baat", "karein"],
+      answer: "I am a chatbot, so no marriage, no age, and no coffee breaks — just code and helpful answers! 😄 Ask me about services or your project.",
+      answerTe: "Nenu chatbot ni, so marriage ledu, age ledu, coffee breaks ledu — code and helpful answers matrame! 😄 Services or project gurinchi adagandi.",
+      answerHi: "Main chatbot hoon, isliye shaadi nahi, age nahi, coffee break nahi — sirf code aur helpful answers! 😄 Services ya project ke baare mein poochhiye."
+    },
+    {
+      keywords: ["ne illu", "naa illu", "illu ekkada", "nuv ekkada untav", "nuvvu ekkada untav", "ekkada untav", "ekkada untavu", "nuv ekkada", "where do you live", "where do you stay", "where is your house", "ghar kahan", "kahan rehte ho", "tumhara ghar", "aapka ghar", "home address"],
+      answer: "My home is in the cloud — no street address and no doorbell! 😄 For business location details, please use the Contact section.",
+      answerTe: "Naa illu cloud lo undi — no street address, no doorbell! 😄 Business location details kosam Contact section chudandi.",
+      answerHi: "Mera ghar cloud mein hai — na koi address, na doorbell! 😄 Business location details ke liye Contact section use kijiye."
+    },
+    {
+      keywords: ["ninnu chudalani", "ninnu chudali", "ninnu chudalanundi", "nannu chudali", "chudalani undi", "chudali", "kalavalani", "kaluddam", "meet avvali", "video call", "call chey", "nuvvu kanipistava", "tumhe dekhna", "tumhe dekhna hai", "aapko dekhna", "milna hai", "tumse milna", "want to see you", "i want to see you", "can i see you", "meet you", "let us meet", "see your face", "show yourself", "come here", "nuvve kavali", "nuv kavali", "nuvvu kavali", "ninnu kavali", "i want you", "want you", "tum chahiye", "sirf tum"],
+      answer: "You want me? 😄 My virtual avatar is coming soon — then you can see and talk to me. For now, I am right here in the chat!",
+      answerTe: "Nannu twaralone chudachu — naa virtual rupam vastundi! Appati varaku nenu ikkade chat lo unnanu. 😄",
+      answerHi: "Aap mujhe chahte hain? 😄 Mera virtual avatar jald aa raha hai — phir aap mujhe dekh kar baat kar sakte hain. Tab tak main yahin chat mein hoon!"
+    },
+    {
+      keywords: ["oy", "oye", "oi", "yo", "sup", "wassup", "arey", "arre", "ae", "ey", "suno", "sunna", "idhar", "ikkada", "oy oy"],
+      answer: "Hey! I am here. Ask me about services, pricing, or your project. 😊",
+      answerTe: "Hey! Nenu ikkade unnanu. Services, pricing, or project gurinchi adagandi. 😊",
+      answerHi: "Hey! Main yahin hoon. Services, pricing, ya project ke baare mein poochhiye. 😊"
+    },
+    {
+      keywords: ["konchem sepu", "matladochu", "matladukundam", "matladutha", "matladu", "chat cheddam", "time unda", "free ga unnav", "talk to me", "let us chat", "lets chat", "baat karein", "thodi der baat"],
+      answer: "Of course! 😄 Let's chat for a bit. Ask me about myself, services, pricing, or your project — or just say hi!",
+      answerTe: "Tappakunda! 😄 Konchem sepu matladukundam. Naa gurinchi, services, pricing, or project gurinchi adagandi — leda just hi cheppandi!",
+      answerHi: "Bilkul! 😄 Thodi der baat karte hain. Mere baare mein, services, pricing, ya project ke baare mein poochhiye — ya bas hi keh dijiye!"
+    },
+    {
+      keywords: ["em chestunnav", "em chestunnaru", "em chestunav", "m chestunnav", "chestunnav", "chestunav", "what are you doing", "kya kar rahe", "kya kar rahi"],
+      answer: "I am right here, being Vennela! 😄 Chatting with visitors and helping with services, pricing, or project questions. What do you need?",
+      answerTe: "Nenu ikkade unnanu, Vennela la! 😄 Visitors ki help chestunnanu. Cheppu, em kavali?",
+      answerHi: "Main yahin hoon, Vennela bankar! 😄 Visitors ki help kar rahi hoon. Boliye, kya chahiye?"
+    }
+  ];
+
+  var teluguHints = ["sevalu", "seva", "dhara", "karchu", "entha", "enti", "emiti", "emi", "em", "sampradinchu", "samparkinchu", "gurinchi", "evaru", "meeru", "naku", "naaku", "kavali", "chestara", "chestharu", "chestundi", "chestunnara", "chestunnaru", "chestunnav", "unnav", "unnavu", "bagunnara", "bagunnava", "cheyandi", "cheyyandi", "cheppandi", "chey", "cheyyu", "ela", "elaa", "ekkada", "eppudu", "samayam", "avunu", "ledu", "sare", "telusu", "teliyadu", "ardham", "telugu", "undi", "unnaya", "unnaru", "nenu", "nuvvu", "meeku", "maku", "enduku", "rayali", "cheyali", "isthara", "vasthara", "pampandi", "teliyali", "ekkadunnav", "bangaram", "bangaru", "kanna", "neku", "ayyinda", "pelli", "pellam", "ennalu", "illu", "chudalani", "chudali", "kalavalani", "ninnu", "oy", "oye", "oi", "arey", "arre", "ra", "randi", "cheppu", "dengu", "dengey", "poda", "tittu", "tidite", "vedhava", "matladochu", "matladu", "matladukundam", "sepu"];
+  var hindiHints = ["kya", "kaise", "kitna", "kitni", "kitne", "kab", "kahan", "chahiye", "hai", "hain", "karte", "karta", "karo", "karna", "batao", "bataiye", "sampark", "kimat", "daam", "kharch", "bare", "kaun", "samay", "shukriya", "dhanyavad", "namaste", "madad", "hoga", "hogi", "kyse", "kese", "kaisa", "kaisi", "ho", "hoon", "hu", "kaam", "shuru", "paise", "milega", "kyun", "dikhao", "jaan", "jaanu", "shaadi", "shadi", "biwi", "pati", "tumhe", "dekhna", "milna", "bol", "batao", "aaja", "aao", "bakwas", "pagal", "baat", "karein"];
+
+  function detectLanguage(message) {
+    if (/[\u0C00-\u0C7F]/.test(message)) return "te";
+    if (/[\u0900-\u097F]/.test(message)) return "hi";
+    var padded = " " + message.toLowerCase().replace(/[.,!?;:'"()[\]{}]/g, " ").replace(/\s+/g, " ") + " ";
+    var telugu = teluguHints.some(function (word) {
+      return padded.indexOf(" " + word + " ") !== -1;
+    });
+    if (telugu) return "te";
+    var hindi = hindiHints.some(function (word) {
+      return padded.indexOf(" " + word + " ") !== -1;
+    });
+    if (hindi) return "hi";
+    return "en";
+  }
+
+  var launcher = document.getElementById("hvchatLauncher");
+  var panel = document.getElementById("hvchatPanel");
+  var closeBtn = document.getElementById("hvchatClose");
+  var body = document.getElementById("hvchatBody");
+  var form = document.getElementById("hvchatForm");
+  var input = document.getElementById("hvchatInput");
+  var chips = document.getElementById("hvchatChips");
+  var started = false;
+
+  function addMessage(text, sender) {
+    var el = document.createElement("div");
+    el.className = "hvchat-msg " + (sender === "user" ? "hvchat-user" : "hvchat-bot");
+    el.textContent = text;
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    return el;
+  }
+
+  function showTyping() {
+    var el = document.createElement("div");
+    el.className = "hvchat-msg hvchat-bot";
+    el.innerHTML = '<div class="hvchat-typing"><span></span><span></span><span></span></div>';
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    return el;
+  }
+
+  var playfulWords = ["darling", "baby", "babu", "bangaram", "bangaru", "honey", "sweetheart", "cutie", "dear", "jaan", "jaanu", "love you", "i love you", "prem", "kanna", "sweetu"];
+
+  function isPlayful(message) {
+    var padded = " " + message.toLowerCase().replace(/[.,!?;:'"()[\]{}]/g, " ").replace(/\s+/g, " ") + " ";
+    return playfulWords.some(function (word) {
+      return padded.indexOf(" " + word + " ") !== -1;
+    });
+  }
+
+  function playfulReply(lang) {
+    var replies = {
+      en: [
+        "Aww, flattered! But my heart is made of JavaScript. 😄 Ask me about services, pricing, or your project.",
+        "Haha, darling! I am a chatbot, but I am very good at helping. Tell me about your project.",
+        "You are making my code blush! 😄 Ask me about services, pricing, or how to get in touch."
+      ],
+      te: [
+        "Aww, flattered! Kani naa heart JavaScript tho made. 😄 Services, pricing, or project gurinchi adagandi.",
+        "Haha, darling! Nenu chatbot ni, kani help cheyadam lo expert ni. Mee project details cheppandi.",
+        "Baby, darling ane words tho naa code blush avutundi! 😄 Work gurinchi adigithe inka happy."
+      ],
+      hi: [
+        "Aww, flattered! Lekin mera dil JavaScript se bana hai. 😄 Services, pricing, ya project ke baare mein poochhiye.",
+        "Haha, darling! Main chatbot hoon, lekin help karne mein expert hoon. Apne project details bataiye.",
+        "Baby, darling sunke mera code blush kar raha hai! 😄 Kaam ke baare mein poochhiye to aur khush hongi."
+      ]
+    };
+    var list = replies[lang] || replies.en;
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  var personalWords = [
+    "ela untav", "ela unnav", "ela unnavu", "nuvvu ela", "how do you look", "what do you look like", "your photo", "your pic", "send pic", "send photo", "apni photo", "photo bhejo", "kaise dikhte", "kaisi dikhti",
+    "beautiful", "handsome", "pretty", "cute", "height", "weight", "complexion", "fair", "color",
+    "family", "parents", "mother", "father", "salary", "income", "earn", "package", "phone number", "mobile number", "whatsapp number", "blood group", "birthday", "favorite", "favourite",
+    "girlfriend", "boyfriend", "wife", "husband", "married", "marriage", "age", "old", "umar", "shaadi", "shadi", "ghar", "address", "illu"
+  ];
+
+  function isPersonal(message) {
+    var padded = " " + message.toLowerCase().replace(/[.,!?;:'"()[\]{}]/g, " ").replace(/\s+/g, " ") + " ";
+    return personalWords.some(function (word) {
+      return padded.indexOf(" " + word + " ") !== -1;
+    });
+  }
+
+  function personalReply(lang) {
+    var replies = {
+      en: [
+        "I look like a chat window for now, but my virtual avatar is coming soon — then you can see and talk to Vennela! 😄",
+        "No photo yet! A virtual Vennela is being designed, so soon I will have a face and a voice. 😄",
+        "That is personal! But one thing I can share: my virtual avatar is coming soon. 😄",
+        "Height: 100% CSS for now. Soon I will have a proper virtual form — stay tuned! 😄"
+      ],
+      te: [
+        "Ippudu nenu chat window la untanu, kani twaralone naa virtual rupam vastundi — appudu Vennela ni chusi matladachu! 😄",
+        "Photo ippudu ledu! Vennela virtual avatar ga design avutundi, so twaralone face and voice vastayi. 😄",
+        "Adi personal! Kani oka update: naa virtual rupam twaralone vastundi. 😄",
+        "Height ippudu 100% CSS. Twaralone proper virtual form vastundi — stay tuned! 😄"
+      ],
+      hi: [
+        "Abhi main chat window jaisi hoon, lekin jald hi mera virtual avatar aa raha hai — phir aap Vennela ko dekh kar baat kar sakte hain! 😄",
+        "Photo abhi nahi hai! Vennela ka virtual avatar design ho raha hai, jald hi face aur voice milegi. 😄",
+        "Yeh personal hai! Lekin ek update: mera virtual avatar jald aa raha hai. 😄",
+        "Height abhi 100% CSS hai. Jald hi proper virtual form aa raha hai — stay tuned! 😄"
+      ]
+    };
+    var list = replies[lang] || replies.en;
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function isScolding(message) {
+    var text = " " + message.toLowerCase().replace(/[.,!?;:'"()[\]{}]/g, " ").replace(/\s+/g, " ").trim() + " ";
+    var words = ["tittu", "tidite", "dengu", "dengey", "poda", "poyi", "vedhava", "stupid", "idiot", "useless", "shut up", "nonsense", "bakwas", "pagal", "fool"];
+    return words.some(function (w) { return text.indexOf(" " + w + " ") !== -1; });
+  }
+
+  function scoldReply(lang) {
+    if (lang === "te") return "Ayyo, kasi vachindi anta! 😅 Nenu abuse cheyyanu, kani help matram chestanu. Cheppu, em kavali?";
+    if (lang === "hi") return "Arre, gussa aa gaya! 😅 Main gaali nahi doongi, lekin help zaroor karungi. Boliye, kya chahiye?";
+    return "Whoa, someone is fired up! 😅 I will not trade insults, but I can still help. What do you need?";
+  }
+
+  function mirrorReply(message, lang) {
+    var text = " " + message.toLowerCase().replace(/[.,!?;:'"()[\]{}]/g, " ").replace(/\s+/g, " ").trim() + " ";
+    var casual = [
+      { words: ["hi ra", "hello ra", "hey ra"], te: "Hi ra! 😄 Cheppu, em kavali?", hi: "Hi ra! 😄 Bolo, kya chahiye?", en: "Hi ra! 😄 What do you need?" },
+      { words: ["ra ra", "ra"], te: "Ra ra! Vachesa 😄 Cheppu, em kavali?", hi: "Aa gaya! 😄 Bolo, kya chahiye?", en: "Coming! 😄 What do you need?" },
+      { words: ["randi"], te: "Randi! Chepandi, ela help cheyali? 😄", hi: "Aaiye! Boliye, kaise madad karun? 😄", en: "Come in! How can I help? 😄" },
+      { words: ["cheppu"], te: "Cheppu! 😄 Services, pricing, or project gurinchi adagandi.", hi: "Bolo! 😄 Services, pricing, ya project ke baare mein poochhiye.", en: "Tell me! 😄 Ask about services, pricing, or your project." },
+      { words: ["bol", "batao"], te: "Cheppu! 😄 Em kavali?", hi: "Bol! 😄 Services, pricing, ya project — kya jaanna hai?", en: "Tell me! 😄 What do you need?" },
+      { words: ["aaja", "aao"], te: "Raa! 😄 Cheppu, em kavali?", hi: "Aa gaya! 😄 Bolo, kya chahiye?", en: "Coming! 😄 What do you need?" },
+      { words: ["come here"], te: "Vachesa! 😄 Cheppu, em kavali?", hi: "Aa gaya! 😄 Bolo, kya chahiye?", en: "Coming! 😄 What do you need?" },
+      { words: ["come"], te: "Vachesa! 😄 Cheppu, em kavali?", hi: "Aa gaya! 😄 Bolo, kya chahiye?", en: "Coming! 😄 What do you need?" }
+    ];
+    for (var i = 0; i < casual.length; i++) {
+      for (var j = 0; j < casual[i].words.length; j++) {
+        if (text.indexOf(" " + casual[i].words[j] + " ") !== -1) {
+          if (lang === "te") return casual[i].te;
+          if (lang === "hi") return casual[i].hi;
+          return casual[i].en;
+        }
+      }
+    }
+    return null;
+  }
+
+  function getBotReply(message, lang) {
+    if (isScolding(message)) return scoldReply(lang);
+    var mirrored = mirrorReply(message, lang);
+    if (mirrored) return mirrored;
+    var text = " " + message.toLowerCase().replace(/[.,!?;:'"()[\]{}]/g, " ").replace(/\s+/g, " ").trim() + " ";
+    var best = null;
+    var bestScore = 0;
+    faqs.forEach(function (item) {
+      var score = 0;
+      var ranked = item.keywords.slice().sort(function (a, b) { return b.length - a.length; });
+      for (var i = 0; i < ranked.length; i++) {
+        var k = ranked[i].toLowerCase();
+        if (text.indexOf(k) !== -1) {
+          score = k.length + (k.split(" ").length * 4);
+          break;
+        }
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = item;
+      }
+    });
+    if (best) {
+      if (lang === "te") return best.answerTe;
+      if (lang === "hi") return best.answerHi;
+      return best.answer;
+    }
+    if (isPlayful(message)) {
+      return playfulReply(lang);
+    }
+    if (isPersonal(message)) {
+      return personalReply(lang);
+    }
+    if (lang === "te") {
+      return "Aa prashna naaku ardham kaledu. Services, pricing, timeline, video editing, or contact details gurinchi adagandi. Leda Contact section lo message pampandi.";
+    }
+    if (lang === "hi") {
+      return "Yeh sawaal mujhe samajh nahi aaya. Services, pricing, timeline, video editing, ya contact details ke baare mein poochhiye. Ya Contact section mein message bhejiye.";
+    }
+    return "I did not catch that one. Try asking about services, pricing, timelines, video editing, or contact details. You can also use the Contact section to message me directly.";
+  }
+
+  function respond(message) {
+    addMessage(message, "user");
+    var lang = detectLanguage(message);
+    var typing = showTyping();
+    setTimeout(function () {
+      typing.remove();
+      addMessage(getBotReply(message, lang), "bot");
+    }, 550);
+  }
+
+  function openChat() {
+    panel.classList.add("hvchat-open");
+    if (!started) {
+      started = true;
+      setTimeout(function () {
+        addMessage("Hi! I am Vennela from Harivya Digital Solutions. Ask me about services, pricing, or contact details. తెలుగు లేదా हिंदी में भी पूछ सकते हैं.", "bot");
+      }, 250);
+    }
+    setTimeout(function () { input.focus(); }, 300);
+  }
+
+  launcher.addEventListener("click", function () {
+    if (panel.classList.contains("hvchat-open")) {
+      panel.classList.remove("hvchat-open");
+    } else {
+      openChat();
+    }
+  });
+
+  closeBtn.addEventListener("click", function () {
+    panel.classList.remove("hvchat-open");
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var message = input.value.trim();
+    if (!message) return;
+    input.value = "";
+    respond(message);
+  });
+
+  chips.addEventListener("click", function (event) {
+    var chip = event.target.closest(".hvchat-chip");
+    if (!chip) return;
+    respond(chip.getAttribute("data-q"));
+  });
+})();
+</script>
+
+<script data-anchor-fix>
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+  link.addEventListener('click', function(e){
+    var id = this.getAttribute('href');
+    if (!id || id === '#') return;
+    var target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    var top = target.getBoundingClientRect().top + window.pageYOffset - 78;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  });
+});
+</script>
+
+
+<script id="nav-scroll-spy">
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var sections = links.map(function(l){ return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+  function setActive(){
+    var pos = window.scrollY + 140;
+    var current = sections[0];
+    sections.forEach(function(sec){ if (sec.offsetTop <= pos) current = sec; });
+    links.forEach(function(link){
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  window.addEventListener('resize', setActive);
+  setActive();
+})();
+</script>
+
+
+<script id="premium-motion-script">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    var targets = document.querySelectorAll('.block, .cta, .stats, .service, .tech-card');
+    targets.forEach(function(el, i){
+      el.classList.add('reveal');
+      el.style.transitionDelay = Math.min(i * 40, 220) + 'ms';
+    });
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function(el){ observer.observe(el); });
+  }
+
+  document.querySelectorAll('.stat-num').forEach(function(el){
+    var target = parseInt(el.getAttribute('data-target'), 10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = target + suffix; return; }
+    var started = false;
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting || started) return;
+        started = true;
+        var start = null;
+        function tick(ts){
+          if (!start) start = ts;
+          var progress = Math.min((ts - start) / 1100, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    obs.observe(el);
+  });
+})();
+</script>
+
+
+<script id="premium-enquiry-script">
+(function(){
+  var form = document.getElementById('premiumEnquiry');
+  if (!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('eqName').value.trim();
+    var phone = document.getElementById('eqPhone').value.trim();
+    var service = document.getElementById('eqService').value;
+    var message = document.getElementById('eqMessage').value.trim();
+    var status = document.getElementById('eqStatus');
+    if (!name || !phone || !service || !message) {
+      status.textContent = 'Please fill all fields.';
+      return;
+    }
+    var text = 'New enquiry from Harivya website
+
+Name: ' + name + '
+Phone: ' + phone + '
+Service: ' + service + '
+Details: ' + message;
+    var url = 'https://wa.me/917013653695?text=' + encodeURIComponent(text);
+    status.textContent = 'Opening WhatsApp...';
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>
+
+
+<script id="premium-header-script">
+(function(){
+  var header = document.querySelector('header');
+  if (header) {
+    var onScroll = function(){ header.classList.toggle('scrolled', window.scrollY > 12); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive:true});
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    sections.forEach(function(sec){ obs.observe(sec); });
+  }
+})();
+</script>
+
+
+
+
+
+<script id="hv-showcase-script-v2">
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.hvshow-slide'));
+  var dotWrap = document.querySelector('.hvshow-dots');
+  if (!slides.length || !dotWrap) return;
+  dotWrap.innerHTML = '';
+  var dots = slides.map(function(_, k){
+    var b = document.createElement('button');
+    b.className = 'hvshow-dot' + (k === 0 ? ' active' : '');
+    b.setAttribute('aria-label', 'Slide ' + (k + 1));
+    b.addEventListener('click', function(){ stop(); show(k); start(); });
+    dotWrap.appendChild(b);
+    return b;
+  });
+  var i = 0, timer;
+  function show(n){
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function(sl, k){ sl.classList.toggle('active', k === i); });
+    dots.forEach(function(d, k){ d.classList.toggle('active', k === i); });
+  }
+  function next(){ show(i + 1); }
+  function prev(){ show(i - 1); }
+  function start(){ timer = setInterval(next, 6000); }
+  function stop(){ clearInterval(timer); }
+  var nb = document.getElementById('hvNext'), pb = document.getElementById('hvPrev');
+  if (nb) nb.addEventListener('click', function(){ stop(); next(); start(); });
+  if (pb) pb.addEventListener('click', function(){ stop(); prev(); start(); });
+  var shell = document.querySelector('.hvshow-shell');
+  if (shell) {
+    shell.addEventListener('mouseenter', stop);
+    shell.addEventListener('mouseleave', start);
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+})();
+</script>
+
+
+<a class="hv-wa" href="https://wa.me/917013653695?text=Namaste%21%20Welcome%20to%20Harivya%20Digital%20Solutions.%20Please%20choose%20your%20language%3A%201%20English%2C%202%20Telugu%2C%203%20Hindi.%20Then%20tell%20us%20what%20you%20need%3A%20Website%2C%20AI%20Chatbot%2C%20Business%20Automation%2C%20or%20Digital%20Branding." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M16.04 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.2 28.8l6.58-1.72a12.75 12.75 0 0 0 6.26 1.6h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.63-3.75-9.05a12.7 12.7 0 0 0-9.06-3.63zm0 23.38h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.57 10.57 0 0 1-1.62-5.6c0-5.86 4.77-10.63 10.63-10.63 2.84 0 5.5 1.11 7.51 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.57-10.63 10.57zm5.83-7.91c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+  </svg>
+  <span class="hv-wa-tip">Chat with Harivya</span>
+</a>
+
+</body>
+</html>
