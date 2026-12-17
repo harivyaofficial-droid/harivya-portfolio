@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harivya | AI Websites & Automation for Local Businesses</title>
+  <meta name="description" content="Websites, WhatsApp AI agents, automation and video editing for businesses in Hyderabad.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="#">Harivya</a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a class="btn small" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Hyderabad · Web · AI · Automation · Video</p>
+      <h1>AI-powered websites and automation that bring you more enquiries.</h1>
+      <p class="lead">I build business websites, WhatsApp AI assistants and lead automation for local businesses, with video content to promote them.</p>
+      <div class="actions">
+        <a class="btn" href="#work">See demos</a>
+        <a class="btn ghost" href="#contact">Get a free mockup</a>
+      </div>
+    </div>
+  </section>
+  <!-- About Section -->
+<section id="about" class="section about-section">
+  <div class="container">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Building practical AI-powered web experiences</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm Hari, a freelance web developer and automation builder behind
+          Vennela AI. I help small businesses and creators turn manual work
+          into simple, reliable digital systems.
+        </p>
+        <p>
+          My work combines clean websites, workflow automation, and AI
+          assistants that save time and make everyday operations smoother.
+        </p>
+        <a href="#contact" class="btn btn-primary">Let's work together</a>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <span class="highlight-number">Web</span>
+          <p>Fast, responsive websites built for real business needs.</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-number">AI</span>
+          <p>Chatbots and assistants that handle repetitive conversations.</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-number">Auto</span>
+          <p>n8n workflows that connect tools and remove manual steps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="section services-section">
+  <div class="container">
+    <p class="section-label">Services</p>
+    <h2 class="section-title">What I can build for you</h2>
+    <div class="services-grid">
+      <article class="service-card">
+        <h3>Website Development</h3>
+        <p>
+          Clean, mobile-friendly websites for portfolios, clinics, and small
+          businesses — designed to load fast and convert visitors.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <h3>AI Chatbot Setup</h3>
+        <p>
+          Custom chatbots that answer common questions, qualify leads, and
+          hand off important conversations to you.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <h3>Workflow Automation</h3>
+        <p>
+          n8n automations for email follow-ups, lead capture, reminders, and
+          connecting the tools you already use.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <h3>Landing Pages</h3>
+        <p>
+          Focused one-page sites for launches, offers, and service businesses
+          that need a clear call to action.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+  <section id="work" class="section">
+    <div class="container">
+      <h2>Demo work</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>SmileCare Dental Clinic</h3>
+          <p class="tag">Website + chat assistant</p>
+          <p>Clinic website with services, doctors, appointment form and an enquiry chat assistant.</p>
+          <a class="link" href="https://harivyaofficial-droid.github.io/smilecare-clinic-demo/" target="_blank" rel="noopener">View live demo</a>
+        </article>
+        <article class="card">
+          <h3>Lead Automation</h3>
+          <p class="tag">n8n workflow</p>
+          <p>Enquiry form, n8n webhook and instant personalized auto-reply for every lead.</p>
+          <video class="demo-video" controls muted playsinline preload="metadata">
+            <source src="https://harivyaofficial-droid.github.io/smilecare-clinic-demo/demo-lead-automation.mp4" type="video/mp4">
+          </video>
+          <a class="link" href="https://harivyaofficial-droid.github.io/smilecare-clinic-demo/" target="_blank" rel="noopener">View live demo</a>
+        </article>
+        <article class="card">
+          <h3>Video Showreel</h3>
+          <p class="tag">Wedding · Birthday · Promo</p>
+          <p>Wedding highlights, birthday edits, invitation videos and promo reels.</p>
+          <span class="soon">Coming soon</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section alt">
+    <div class="container">
+      <h2>Services</h2>
+      <div class="grid four">
+        <div class="card"><h3>Business Websites</h3><p>Fast, mobile-friendly sites with enquiry forms and WhatsApp buttons.</p></div>
+        <div class="card"><h3>AI Chat Agents</h3><p>Assistants that answer FAQs and capture leads 24/7.</p></div>
+        <div class="card"><h3>Automation</h3><p>Lead capture, reminders, follow-ups and reports.</p></div>
+        <div class="card"><h3>Video Editing</h3><p>Weddings, birthdays, invitations and promotional videos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="container">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Discuss</strong> your business and goals in a short call.</li>
+        <li><strong>Agree</strong> scope, price and timeline in writing.</li>
+        <li><strong>Build</strong> with daily progress updates.</li>
+        <li><strong>Launch</strong> and support with a monthly care plan.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="section alt">
+    <div class="container narrow center">
+      <h2>Let's talk</h2>
+      <p>Send a message and I will share a free mockup for your business.</p>
+      <a class="btn" href="https://wa.me/917013653695?text=Hi%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <p class="small">Email: harivyaofficial@gmail.com</p>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container">© 2026 Harivya · Hyderabad, India</div></footer>
+
+<section id="demos" style="padding:70px 20px;font-family:system-ui,-apple-system,sans-serif;max-width:1050px;margin:0 auto;">
+  <h2 style="text-align:center;font-size:2rem;margin:0 0 8px;">Live Demos</h2>
+  <p style="text-align:center;color:#666;margin:0 0 44px;">Real, working samples built by Harivya Digital Solutions</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;">
+    <div style="border:1px solid #e5e7eb;border-radius:14px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.05);">
+      <div style="font-size:1.25rem;font-weight:700;margin-bottom:8px;">SmileCare Clinic Website</div>
+      <p style="color:#555;font-size:.95rem;line-height:1.5;">Responsive dental clinic site with appointment form and an AI-style chatbot.</p>
+      <a href="https://harivyaofficial-droid.github.io/smilecare-clinic-demo/" target="_blank" style="display:inline-block;margin-top:12px;background:#2563eb;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;">View Live Site &rarr;</a>
+    </div>
+    <div style="border:1px solid #e5e7eb;border-radius:14px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.05);">
+      <div style="font-size:1.25rem;font-weight:700;margin-bottom:8px;">AI Chatbot Lead Form</div>
+      <p style="color:#555;font-size:.95rem;line-height:1.5;">Website form that captures a lead and instantly generates a smart, personalised reply using n8n + AI.</p>
+      <span style="display:inline-block;margin-top:12px;background:#f3f4f6;color:#374151;padding:9px 16px;border-radius:8px;font-weight:600;font-size:.9rem;">Live demo on request</span>
+    </div>
+    <div style="border:1px solid #e5e7eb;border-radius:14px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.05);">
+      <div style="font-size:1.25rem;font-weight:700;margin-bottom:8px;">Email Auto-Responder</div>
+      <p style="color:#555;font-size:.95rem;line-height:1.5;">Lead triggers an automatic, personalised confirmation email via n8n + Gmail SMTP &mdash; delivered in seconds.</p>
+      <span style="display:inline-block;margin-top:12px;background:#f3f4f6;color:#374151;padding:9px 16px;border-radius:8px;font-weight:600;font-size:.9rem;">Live demo on request</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
