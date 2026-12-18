@@ -1,26 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SVK Constructions | Digital Platform Demo</title>
+<title>SVK Constructions | Building Hyderabad's Future</title>
 <style>
-:root{--navy:#0a1c33;--navy2:#12294a;--gold:#c8a24a;--gold2:#e0c176;--cream:#f7f4ee;--ink:#16202e;--muted:#5c6b7a;--line:rgba(200,162,74,.25)}
+:root{--navy:#0a1c33;--gold:#c8a24a;--gold2:#e0c176;--cream:#f7f4ee;--ink:#16202e;--muted:#5c6b7a;--line:rgba(200,162,74,.25)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
 a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
 .ribbon{background:var(--gold);color:#1a1205;text-align:center;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:6px;text-transform:uppercase}
-.dembar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line);padding:10px 0;overflow-x:auto}
-.dembar .wrap{display:flex;gap:6px;align-items:center}
-.dembar span{font-size:11px;color:var(--gold2);letter-spacing:1px;text-transform:uppercase;margin-right:6px;white-space:nowrap}
-.dembar button{background:transparent;border:1px solid rgba(200,162,74,.4);color:#cdd6e2;padding:6px 12px;border-radius:20px;font-size:12px;cursor:pointer;white-space:nowrap}
-.dembar button.active{background:var(--gold);color:#1a1205;font-weight:700;border-color:var(--gold)}
-nav{background:rgba(10,28,51,.98);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+nav{position:sticky;top:0;z-index:50;background:rgba(10,28,51,.98);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px}
 .logo{width:36px;height:36px;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;border-radius:8px;font-weight:900;font-size:14px}
 .brand small{display:block;font-size:8px;letter-spacing:2px;color:var(--gold2)}
 .links{display:flex;gap:22px;font-size:14px;color:#cdd6e2}.links a:hover{color:var(--gold)}
-.btn{display:inline-block;background:var(--gold);color:#1a1205;padding:11px 20px;border-radius:6px;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.btn{display:inline-block;background:var(--gold);color:#1a1205;padding:12px 22px;border-radius:6px;font-weight:700;font-size:14px;border:0;cursor:pointer}
 .btn:hover{background:var(--gold2)}.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold)}
-.hero{color:#fff;background:linear-gradient(105deg,rgba(10,28,51,.96),rgba(10,28,51,.5)),url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1900&q=80') center/cover;padding:60px 0}
+.hero{color:#fff;background:linear-gradient(105deg,rgba(10,28,51,.96),rgba(10,28,51,.5)),url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1900&q=80') center/cover;padding:64px 0}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
 .eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
 .hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.07;margin:12px 0 16px}.hero h1 span{color:var(--gold2)}
@@ -44,109 +39,42 @@ section{padding:66px 0}.sec-head{max-width:640px;margin-bottom:36px}.sec-head h2
 .proj .tag{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold2);font-weight:700}.proj h3{font-size:19px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .step{background:#fff;border-radius:14px;padding:22px;border:1px solid #e7e2d8}.step .n{font-size:30px;font-weight:900;color:rgba(200,162,74,.35)}
+.platform-cta{background:var(--navy);color:#fff;border-radius:18px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.platform-cta h2{font-size:26px}.platform-cta p{color:#c3cddb;font-size:15px;margin-top:6px}
 footer{background:var(--navy);color:#aeb9c8;padding:40px 0 20px;text-align:center;font-size:12px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:10px;border-left:4px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.4);transition:.4s;z-index:300;font-size:14px}
 .toast.show{transform:translateX(-50%) translateY(0)}
-/* generic demo view */
-.view{display:none}.view.active{display:block}
-.dv-head{background:var(--navy);color:#fff;padding:44px 0}
-.dv-head .eyebrow{color:var(--gold)}.dv-head h1{font-size:clamp(28px,4.5vw,44px);margin:6px 0}.dv-head p{color:#c3cddb;max-width:600px}
-.dv-body{padding:40px 0}
-.nextbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:34px;flex-wrap:wrap}
-/* admin */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
-.kpi{background:#0f2238;border:1px solid rgba(200,162,74,.18);border-radius:12px;padding:18px}
-.kpi span{font-size:12px;color:#8fa1b7;text-transform:uppercase;letter-spacing:1px}.kpi b{display:block;font-size:28px;color:var(--gold2)}
-.panel{background:#0f2238;border:1px solid rgba(200,162,74,.18);border-radius:14px;padding:22px;margin-bottom:20px;color:#e7edf5}
-.panel h3{color:#fff;margin-bottom:14px;font-size:17px;display:flex;justify-content:space-between}
-.panel h3 small{font-size:11px;color:#8fa1b7;background:#152e4a;padding:4px 10px;border-radius:20px;font-weight:500}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;color:#8fa1b7;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:10px;border-bottom:1px solid rgba(200,162,74,.2)}
-td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
-td select{background:#0a1626;color:#e7edf5;border:1px solid #2a4a6e;border-radius:6px;padding:5px;font-size:12px}
-.pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase}
-.pill.NEW{background:#243a55;color:#9cc3ff}.pill.CONTACTED{background:#2b3a24;color:#b6e08a}.pill.QUALIFIED{background:#3a3320;color:var(--gold2)}.pill.WON{background:#143a2c;color:#6fe0b0}
-.darksection{background:#0a1626;padding:40px 0;color:#e7edf5;min-height:80vh}
-.note{font-size:11px;color:#8fa1b7;margin-top:12px;font-style:italic}
-.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.pcol{background:#0a1626;border:1px solid rgba(200,162,74,.15);border-radius:10px;padding:14px}.pcol b{display:block;color:var(--gold2);font-size:24px}.pcol span{font-size:12px;color:#8fa1b7}
-.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.node{background:#152e4a;border:1px solid rgba(200,162,74,.3);border-radius:8px;padding:10px 14px;font-size:13px}
-.arrow{color:var(--gold);font-weight:700}
-.aicard{background:#0f2238;border:1px solid rgba(200,162,74,.18);border-radius:12px;padding:18px}
-.aicard .ic{font-size:22px;margin-bottom:8px}.aicard h4{color:#fff;font-size:15px}.aicard p{color:#aeb9c8;font-size:13px}
-.bv{background:#fff;border:1px solid #e7e2d8;border-radius:14px;padding:24px}
-.bv .big{font-size:32px;font-weight:900;color:#a8842f}
-.bv h4{margin:4px 0}.bv p{color:var(--muted);font-size:14px}
 @media(max-width:720px){
- .wrap{width:94%!important}.links{display:none!important}nav .wrap{height:auto;padding:12px 0;gap:10px;flex-wrap:wrap}
- .hero .wrap{grid-template-columns:1fr!important;gap:26px}.hero{padding:40px 0}
- .hero h1{font-size:clamp(26px,7vw,36px)}section,.dv-body{padding:44px 0}
- .grid,.g3,.kpis{grid-template-columns:1fr!important}.trust .wrap{grid-template-columns:1fr 1fr!important}
- .row{grid-template-columns:1fr!important}.pipeline{grid-template-columns:1fr 1fr!important}
- .panel{overflow-x:auto}table{font-size:11px}img{max-width:100%}
+ .wrap{width:94%}.links{display:none}nav .wrap{height:auto;padding:12px 0;gap:10px;flex-wrap:wrap}
+ .hero .wrap{grid-template-columns:1fr;gap:26px}.hero{padding:40px 0}
+ .hero h1{font-size:clamp(26px,7vw,36px)}section{padding:44px 0}
+ .grid,.g3{grid-template-columns:1fr}.trust .wrap{grid-template-columns:1fr 1fr}
+ .row{grid-template-columns:1fr}img{max-width:100%}
+ .platform-cta{padding:26px}.platform-cta h2{font-size:22px}
 }
-</style><style id="mobile-fix">
-@media (max-width:720px){
- html,body{overflow-x:hidden}
- .wrap{width:94%!important}
- nav .wrap{height:auto!important;padding:12px 0!important;gap:10px!important;flex-wrap:wrap}
- .brand{font-size:17px!important}
- .links{display:none!important}
- nav .btn{padding:9px 14px!important;font-size:13px!important}
- .hero{min-height:auto!important;padding:46px 0!important}
- .hero .wrap{grid-template-columns:1fr!important;gap:26px!important}
- .hero h1{font-size:clamp(26px,7.5vw,36px)!important}
- .hero p,.hero p.lead{font-size:16px!important}
- section{padding:50px 0!important}
- h2,.sec-head h2{font-size:clamp(23px,6vw,30px)!important}
- .grid,.grid.g3{grid-template-columns:1fr!important;gap:14px!important}
- .trust .wrap{grid-template-columns:1fr 1fr!important;gap:14px!important}
- .contact,.contact .wrap{grid-template-columns:1fr!important;gap:26px!important}
- .row,.form-card .row{grid-template-columns:1fr!important}
- .form-card{padding:18px!important}
- .proj{min-height:200px!important}
- .panel{overflow-x:auto!important}
- table{font-size:11px!important}
- .pipeline{grid-template-columns:1fr 1fr!important}
- img,svg,textarea,input,select{max-width:100%!important}
- .quote blockquote{font-size:19px!important}
-}
-</style>
-</head><body>
-<div class="ribbon">Interactive Client Demo &middot; Sample Data &middot; Harivya Digital Solutions</div>
-<div class="dembar"><div class="wrap">
-<span>Demo:</span>
-<button class="active" onclick="go(1)">1 Website</button>
-<button onclick="go(2)">2 Enquiry</button>
-<button onclick="go(3)">3 CRM</button>
-<button onclick="go(4)">4 Leads</button>
-<button onclick="go(5)">5 Automation</button>
-<button onclick="go(6)">6 AI</button>
-<button onclick="go(7)">7 Architecture</button>
-<button onclick="go(8)">8 Value</button>
-</div></div>
-
-<!-- DEMO 1 WEBSITE -->
-<div id="v1" class="view active">
+</style></head><body>
+<div class="ribbon">Interactive Demo &middot; Sample Data &middot; Harivya Digital Solutions</div>
 <nav><div class="wrap"><a class="brand" href="#"><span class="logo">SVK</span><span>SVK Constructions<small>BUILD &middot; DESIGN &middot; DELIVER</small></span></a>
-<div class="links"><a href="#" onclick="go(1);return false">Services</a><a href="#" onclick="go(1);return false">Projects</a><a href="#" onclick="go(1);return false">About</a><a href="#" onclick="go(2);return false">Contact</a></div>
-<button class="btn ghost" onclick="go(3)">Admin CRM &rarr;</button></div></nav>
+<div class="links"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+<a class="btn ghost" href="platform.html">Digital Platform &rarr;</a></div></nav>
+
 <header class="hero"><div class="wrap">
 <div><div class="eyebrow">Hyderabad &middot; Residential &amp; Commercial</div>
 <h1>Building Hyderabad's future, <span>one landmark at a time.</span></h1>
 <p class="lead">Premium residential and commercial construction, delivered on time with transparent pricing and quality you can trust.</p>
-<a class="btn" href="#" onclick="go(2);return false">Get a Free Quote</a>
+<a class="btn" href="#contact">Get a Free Quote</a>
 <div class="badges"><div><b>RERA</b><span>Compliant</span></div><div><b>On-time</b><span>Delivery</span></div><div><b>100%</b><span>Quality checks</span></div></div></div>
-<div class="form-card"><h3>Request a Quote</h3><p class="small">We will call you back.</p>
+<div class="form-card" id="contact"><h3>Request a Quote</h3><p class="small">We will call you back.</p>
 <form onsubmit="submitEnquiry(event)"><div class="row"><div><label>Name</label><input required name="name" placeholder="Full name"></div><div><label>Phone</label><input required name="phone" placeholder="Mobile"></div></div>
 <label>Project type</label><select name="type"><option>Villa / House</option><option>Apartment</option><option>Commercial</option><option>Renovation</option></select>
 <div class="row"><div><label>Location</label><input name="location" placeholder="Area"></div><div><label>Budget</label><select name="budget"><option>Below 50L</option><option>50L-1Cr</option><option>1Cr-2Cr</option><option>Above 2Cr</option></select></div></div>
-<div class="consent"><input type="checkbox" required><span>I agree to be contacted. (Demo — data stays in your browser.)</span></div>
+<div class="consent"><input type="checkbox" required><span>I agree to be contacted. (Demo — stored in your browser only.)</span></div>
 <button class="btn" type="submit">Submit Enquiry</button></form></div>
 </div></header>
+
 <div class="trust"><div class="wrap"><div><b>120+</b><span>Projects (sample)</span></div><div><b>15+</b><span>Years experience</span></div><div><b>100%</b><span>Quality checks</span></div><div><b>4.8/5</b><span>Client rating</span></div></div></div>
-<section><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:#a8842f">What we build</div><h2>Construction services, end to end.</h2></div>
+
+<section id="services"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:#a8842f">What we build</div><h2>Construction services, end to end.</h2></div>
 <div class="grid g3">
 <div class="card"><div class="ic">&#127968;</div><h3>Residential</h3><p>Houses and duplexes built to your plan.</p></div>
 <div class="card"><div class="ic">&#127976;</div><h3>Villas</h3><p>Premium villas with quality finishes.</p></div>
@@ -155,177 +83,31 @@ td select{background:#0a1626;color:#e7edf5;border:1px solid #2a4a6e;border-radiu
 <div class="card"><div class="ic">&#128296;</div><h3>Renovation</h3><p>Modernise your existing space.</p></div>
 <div class="card"><div class="ic">&#128207;</div><h3>Engineering</h3><p>Structural design and supervision.</p></div>
 </div></div></section>
-<section style="background:#fff"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:#a8842f">Portfolio</div><h2>Featured projects.</h2><p>Sample projects for demonstration.</p></div>
+
+<section id="projects" style="background:#fff"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:#a8842f">Portfolio</div><h2>Featured projects.</h2><p>Sample projects for demonstration.</p></div>
 <div class="grid g3">
 <div class="proj" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80')"><div><div class="tag">Sample &middot; Villa</div><h3>The Deccan Villa</h3></div></div>
 <div class="proj" style="background-image:url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80')"><div><div class="tag">Sample &middot; Apartment</div><h3>SVK Heights</h3></div></div>
 <div class="proj" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80')"><div><div class="tag">Sample &middot; Commercial</div><h3>Cyber Court</h3></div></div>
 </div></div></section>
-<section><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:#a8842f">Process</div><h2>Four clear steps.</h2></div>
+
+<section id="process"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:#a8842f">Process</div><h2>Four clear steps.</h2></div>
 <div class="steps"><div class="step"><div class="n">01</div><h4>Consult</h4><p>Plot, budget and vision.</p></div><div class="step"><div class="n">02</div><h4>Design</h4><p>Plans and transparent estimates.</p></div><div class="step"><div class="n">03</div><h4>Build</h4><p>Quality checks at every stage.</p></div><div class="step"><div class="n">04</div><h4>Handover</h4><p>On-time, finished space.</p></div></div></div></section>
-<div class="nextbar wrap"><span></span><button class="btn" onclick="go(2)">Next: Customer Enquiry &rarr;</button></div>
-<footer style="margin-top:40px">SVK Constructions &middot; Interactive demo &middot; Sample data only</footer>
-</div>
 
-<!-- DEMO 2 ENQUIRY -->
-<div id="v2" class="view">
-<div class="dv-head"><div class="wrap"><div class="eyebrow">Demo 2</div><h1>Customer Enquiry</h1><p>A simple, mobile-friendly form captures a qualified lead in under a minute.</p></div></div>
-<div class="dv-body"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:36px">
-<div class="form-card" style="box-shadow:0 18px 40px rgba(10,28,51,.12)"><h3>Request a Quote</h3><p class="small">All fields validated. Submit to create a CRM lead.</p>
-<form onsubmit="submitEnquiry(event)"><div class="row"><div><label>Full name</label><input required name="name" placeholder="Your name"></div><div><label>Phone</label><input required name="phone" placeholder="Mobile"></div></div>
-<div class="row"><div><label>Email</label><input type="email" name="email" placeholder="you@email.com"></div><div><label>Location</label><input name="location" placeholder="Area in Hyderabad"></div></div>
-<label>Construction type</label><select name="type"><option>Villa / Independent house</option><option>Apartment</option><option>Commercial building</option><option>Renovation</option></select>
-<div class="row"><div><label>Budget range</label><select name="budget"><option>Below 50L</option><option>50L - 1Cr</option><option>1Cr - 2Cr</option><option>Above 2Cr</option></select></div><div><label>Start date</label><input name="start" placeholder="e.g. Mar 2027"></div></div>
-<label>Requirement</label><textarea rows="2" name="msg" placeholder="Plot size, floors, timeline..."></textarea>
-<div class="consent"><input type="checkbox" required><span>I consent to be contacted about this enquiry.</span></div>
-<button class="btn" type="submit">Submit Enquiry</button></form></div>
-<div><div class="card" style="margin-bottom:16px"><h3>What happens next</h3><p>1. Enquiry validated and saved.<br>2. Admin notified instantly.<br>3. Staff calls within one business day.<br>4. Lead moves to CRM with a follow-up date.</p></div>
-<div class="card"><h3>Smart safeguards</h3><p>Required fields, phone format checks, spam prevention and duplicate detection are part of the production build.</p></div></div>
-</div>
-<div class="nextbar wrap"><button class="btn ghost" onclick="go(1)">&larr; Back</button><button class="btn" onclick="go(3)">Next: Admin CRM &rarr;</button></div></div></div>
-</div>
+<section><div class="wrap"><div class="platform-cta">
+<div><h2>See the Digital Business Platform</h2><p>Explore the CRM, lead management, automation and AI concept behind the website.</p></div>
+<a class="btn" href="platform.html">Open Platform Demo &rarr;</a>
+</div></div></section>
 
-<!-- DEMO 3 CRM -->
-<div id="v3" class="view">
-<div class="darksection"><div class="wrap">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
-<div><div class="eyebrow" style="color:var(--gold)">Demo 3</div><h2 style="color:#fff">Admin CRM Dashboard</h2></div>
-<button class="btn" onclick="go(1)">&larr; Website</button></div>
-<div class="kpis">
-<div class="kpi"><span>Total enquiries</span><b id="kTotal">0</b></div>
-<div class="kpi"><span>New leads</span><b id="kNew">0</b></div>
-<div class="kpi"><span>Qualified</span><b id="kQual">0</b></div>
-<div class="kpi"><span>Won projects</span><b id="kWon">0</b></div>
-<div class="kpi"><span>Follow-ups due</span><b id="kFollow">0</b></div>
-</div>
-<div class="panel"><h3>All Leads <small>Sample data</small></h3>
-<table><thead><tr><th>Lead ID</th><th>Customer</th><th>Type</th><th>Location</th><th>Budget</th><th>Status</th></tr></thead><tbody id="leadBody"></tbody></table>
-<p class="note">Records are in-browser sample data. In production these live in Supabase/PostgreSQL.</p></div>
-<div class="nextbar"><span></span><button class="btn" onclick="go(4)">Next: Lead Management &rarr;</button></div>
-</div></div></div>
-
-<!-- DEMO 4 LEADS -->
-<div id="v4" class="view">
-<div class="darksection"><div class="wrap">
-<div class="eyebrow" style="color:var(--gold)">Demo 4</div><h2 style="color:#fff;margin-bottom:20px">Lead Management &amp; Pipeline</h2>
-<div class="panel"><h3>Pipeline Stages</h3>
-<div class="pipeline"><div class="pcol"><b id="pNew">0</b><span>NEW</span></div><div class="pcol"><b id="pContacted">0</b><span>CONTACTED</span></div><div class="pcol"><b id="pQual">0</b><span>QUALIFIED</span></div><div class="pcol"><b id="pWon">0</b><span>WON</span></div></div>
-<p class="note">NEW &rarr; CONTACTED &rarr; QUALIFIED &rarr; SITE VISIT &rarr; QUOTATION &rarr; WON / LOST. Change status in Demo 3 and watch this update.</p></div>
-<div class="panel"><h3>Follow-up Queue</h3>
-<table><thead><tr><th>Lead</th><th>Status</th><th>Next action</th><th>Follow-up</th></tr></thead><tbody id="followBody"></tbody></table>
-<p class="note">Assigned staff, notes and reminders are part of the full CRM build.</p></div>
-<div class="nextbar"><button class="btn ghost" onclick="go(3)">&larr; Back</button><button class="btn" onclick="go(5)">Next: Automation &rarr;</button></div>
-</div></div></div>
-
-<!-- DEMO 5 AUTOMATION -->
-<div id="v5" class="view">
-<div class="darksection"><div class="wrap">
-<div class="eyebrow" style="color:var(--gold)">Demo 5</div><h2 style="color:#fff;margin-bottom:6px">n8n Workflow Automation</h2>
-<p style="color:#aeb9c8;margin-bottom:22px">Designed workflows that run behind the CRM. Clearly labelled as proposed — not active in this demo.</p>
-<div class="panel"><h3>New Enquiry Flow <small>Proposed</small></h3>
-<div class="flow"><div class="node">Website Form</div><div class="arrow">&rarr;</div><div class="node">Backend Validation</div><div class="arrow">&rarr;</div><div class="node">Supabase Record</div><div class="arrow">&rarr;</div><div class="node">Admin Notification</div><div class="arrow">&rarr;</div><div class="node">Follow-up Task</div></div>
-<p class="note">Error handling, retry policies and human approval are included before sending any message.</p></div>
-<div class="grid g3">
-<div class="aicard"><div class="ic">&#128276;</div><h4>Follow-up Reminder</h4><p>Overdue follow-ups trigger a staff reminder automatically.</p></div>
-<div class="aicard"><div class="ic">&#128197;</div><h4>Site Visit</h4><p>Visit request updates CRM and schedules a confirmation.</p></div>
-<div class="aicard"><div class="ic">&#128196;</div><h4>Quotation</h4><p>Status change logs to CRM and notifies the team.</p></div>
-</div>
-<div class="nextbar"><button class="btn ghost" onclick="go(4)">&larr; Back</button><button class="btn" onclick="go(6)">Next: AI Assistants &rarr;</button></div>
-</div></div></div>
-
-<!-- DEMO 6 AI -->
-<div id="v6" class="view">
-<div class="darksection"><div class="wrap">
-<div class="eyebrow" style="color:var(--gold)">Demo 6</div><h2 style="color:#fff;margin-bottom:6px">Future AI Assistants</h2>
-<p style="color:#aeb9c8;margin-bottom:22px">Six planned assistants. None make binding quotations or engineering decisions without human review. Not built in this demo.</p>
-<div class="grid g3">
-<div class="aicard"><div class="ic">&#127919;</div><h4>Lead Qualification</h4><p>Scores incoming leads and suggests priority.</p></div>
-<div class="aicard"><div class="ic">&#128172;</div><h4>Customer Support</h4><p>Answers approved common questions.</p></div>
-<div class="aicard"><div class="ic">&#128200;</div><h4>Sales Follow-up</h4><p>Suggests follow-up actions and reminders.</p></div>
-<div class="aicard"><div class="ic">&#128207;</div><h4>Estimation Assistant</h4><p>Preliminary estimates from approved pricing.</p></div>
-<div class="aicard"><div class="ic">&#128197;</div><h4>Visit Scheduling</h4><p>Assists with site visit scheduling.</p></div>
-<div class="aicard"><div class="ic">&#128227;</div><h4>Marketing &amp; SEO</h4><p>Content and marketing planning help.</p></div>
-</div>
-<div class="nextbar"><button class="btn ghost" onclick="go(5)">&larr; Back</button><button class="btn" onclick="go(7)">Next: Architecture &rarr;</button></div>
-</div></div></div>
-
-<!-- DEMO 7 ARCHITECTURE -->
-<div id="v7" class="view">
-<div class="darksection"><div class="wrap">
-<div class="eyebrow" style="color:var(--gold)">Demo 7</div><h2 style="color:#fff;margin-bottom:6px">System Architecture</h2>
-<p style="color:#aeb9c8;margin-bottom:22px">How the website, database, CRM and automation connect.</p>
-<div class="panel"><h3>Data Flow</h3>
-<div class="flow"><div class="node">Customer Browser</div><div class="arrow">&rarr;</div><div class="node">SVK Website</div><div class="arrow">&rarr;</div><div class="node">Enquiry API</div><div class="arrow">&rarr;</div><div class="node">Supabase DB</div><div class="arrow">&rarr;</div><div class="node">Admin CRM</div><div class="arrow">&rarr;</div><div class="node">n8n Automation</div></div></div>
-<div class="panel"><h3>Proposed Stack <small>To finalise</small></h3>
-<div class="flow"><div class="node">React + TS</div><div class="node">Supabase</div><div class="node">PostgreSQL</div><div class="node">n8n</div><div class="node">FastAPI</div><div class="node">Ollama (future)</div><div class="node">GitHub</div></div>
-<p class="note">Customer data protected with authentication and role permissions. AI runs only on authorised CRM data.</p></div>
-<div class="nextbar"><button class="btn ghost" onclick="go(6)">&larr; Back</button><button class="btn" onclick="go(8)">Next: Business Value &rarr;</button></div>
-</div></div></div>
-
-<!-- DEMO 8 VALUE -->
-<div id="v8" class="view">
-<div class="dv-head"><div class="wrap"><div class="eyebrow">Demo 8</div><h1>Business Value</h1><p>How this platform supports SVK's growth — without promising numbers we cannot measure.</p></div></div>
-<div class="dv-body"><div class="wrap">
-<div class="grid g3">
-<div class="bv"><div class="big">&#128222;</div><h4>Never lose an enquiry</h4><p>Every website enquiry becomes a tracked lead automatically.</p></div>
-<div class="bv"><div class="big">&#128065;</div><h4>Full lead visibility</h4><p>See every lead, its stage and next action in one place.</p></div>
-<div class="bv"><div class="big">&#9200;</div><h4>Consistent follow-ups</h4><p>Reminders keep the team on top of every prospect.</p></div>
-<div class="bv"><div class="big">&#127760;</div><h4>Professional credibility</h4><p>A premium website builds trust before the first call.</p></div>
-<div class="bv"><div class="big">&#9881;</div><h4>Operational efficiency</h4><p>Automation handles routine coordination tasks.</p></div>
-<div class="bv"><div class="big">&#128640;</div><h4>Ready to scale</h4><p>AI assistants can be added later on the same foundation.</p></div>
-</div>
-<div class="panel" style="background:#0f2238;color:#e7edf5;margin-top:22px"><h3>Demo complete</h3><p style="color:#aeb9c8;font-size:14px">This is a client demonstration with sample data. Production scope, pricing and timeline are confirmed separately. Built by Harivya Digital Solutions.</p></div>
-<div class="nextbar"><button class="btn ghost" onclick="go(7)">&larr; Back</button><button class="btn" onclick="go(1)">Restart Demo &#8635;</button></div>
-</div></div></div>
-
-<div class="toast" id="toast">Enquiry received! See it in Demo 3 (CRM).</div>
-
+<footer>SVK Constructions &middot; Interactive demo &middot; Sample data only &middot; Built by Harivya Digital Solutions</footer>
+<div class="toast" id="toast">Enquiry saved! Open the Digital Platform to see it in the CRM.</div>
 <script>
-var leads=[
- {id:'SVK-1001',name:'Ramesh Kumar',type:'Villa',location:'Kondapur',budget:'50L-1Cr',status:'NEW'},
- {id:'SVK-1002',name:'Priya Reddy',type:'Apartment',location:'Pragathi Nagar',budget:'1Cr-2Cr',status:'CONTACTED'},
- {id:'SVK-1003',name:'Arjun Rao',type:'Commercial',location:'Gachibowli',budget:'Above 2Cr',status:'QUALIFIED'},
- {id:'SVK-1004',name:'Sneha Gupta',type:'Renovation',location:'Madhapur',budget:'Below 50L',status:'WON'}
-];
-var seq=1004;
-function go(n){
- document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
- document.getElementById('v'+n).classList.add('active');
- document.querySelectorAll('.dembar button').forEach(function(b,i){b.classList.toggle('active',i===n-1)});
- window.scrollTo(0,0);
-}
-function render(){
- var tb=document.getElementById('leadBody');tb.innerHTML='';
- var fb=document.getElementById('followBody');fb.innerHTML='';
- leads.forEach(function(l){
-  var tr=document.createElement('tr');
-  tr.innerHTML='<td>'+l.id+'</td><td><b style="color:#fff">'+l.name+'</b></td><td>'+l.type+'</td><td>'+l.location+'</td><td>'+l.budget+'</td>'+
-   '<td><select onchange="setStatus(\''+l.id+'\',this.value)">'+['NEW','CONTACTED','QUALIFIED','SITE VISIT','QUOTATION','WON','LOST'].map(function(s){return '<option'+(s===l.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td>';
-  tb.appendChild(tr);
-  var fr=document.createElement('tr');
-  fr.innerHTML='<td>'+l.name+'</td><td><span class="pill '+(l.status==='SITE VISIT'?'NEW':l.status)+'">'+l.status+'</span></td><td>'+(l.status==='NEW'?'Call':l.status==='CONTACTED'?'Follow up':l.status==='QUALIFIED'?'Schedule visit':l.status==='WON'?'Onboard':'—')+'</td><td>'+(['NEW','CONTACTED','QUALIFIED'].indexOf(l.status)>=0?'Soon':'—')+'</td>';
-  fb.appendChild(fr);
- });
- var nw=leads.filter(function(l){return l.status==='NEW'}).length,
-  qu=leads.filter(function(l){return l.status==='QUALIFIED'}).length,
-  wo=leads.filter(function(l){return l.status==='WON'}).length;
- document.getElementById('kTotal').textContent=leads.length;
- document.getElementById('kNew').textContent=nw;
- document.getElementById('kQual').textContent=qu;
- document.getElementById('kWon').textContent=wo;
- document.getElementById('kFollow').textContent=leads.filter(function(l){return ['NEW','CONTACTED'].indexOf(l.status)>=0}).length;
- document.getElementById('pNew').textContent=nw;
- document.getElementById('pContacted').textContent=leads.filter(function(l){return l.status==='CONTACTED'}).length;
- document.getElementById('pQual').textContent=qu;
- document.getElementById('pWon').textContent=wo;
-}
-function setStatus(id,val){leads.forEach(function(l){if(l.id===id)l.status=val});render()}
 function submitEnquiry(e){
- e.preventDefault();var d=new FormData(e.target);seq++;
- leads.unshift({id:'SVK-'+seq,name:d.get('name')||'New enquiry',type:d.get('type')||'General',location:d.get('location')||'-',budget:d.get('budget')||'-',status:'NEW'});
- render();e.target.reset();
- var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3500);
+ e.preventDefault();var d=new FormData(e.target);
+ var arr=[];try{arr=JSON.parse(localStorage.getItem('svk_leads')||'[]')}catch(x){}
+ arr.unshift({id:'SVK-'+(1005+arr.length),name:d.get('name')||'New enquiry',type:d.get('type')||'General',location:d.get('location')||'-',budget:d.get('budget')||'-',status:'NEW'});
+ try{localStorage.setItem('svk_leads',JSON.stringify(arr))}catch(x){}
+ e.target.reset();var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show')},4000);
 }
-render();
 </script>
 </body></html>

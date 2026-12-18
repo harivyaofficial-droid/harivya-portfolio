@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVK Constructions | Digital Platform Demo</title>
+<style>
+:root{--navy:#0a1c33;--gold:#c8a24a;--gold2:#e0c176;--line:rgba(200,162,74,.25)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0a1626;color:#e7edf5;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,94%);margin:auto}
+.ribbon{background:var(--gold);color:#1a1205;text-align:center;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:6px;text-transform:uppercase}
+.topbar{background:var(--navy);border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;z-index:60}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:18px}
+.logo{width:34px;height:34px;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;border-radius:8px;font-weight:900;font-size:13px}
+.brand small{display:block;font-size:8px;letter-spacing:2px;color:var(--gold2)}
+.btn{display:inline-block;background:var(--gold);color:#1a1205;padding:11px 20px;border-radius:6px;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.btn:hover{background:var(--gold2)}
+.dembar{display:flex;gap:6px;overflow-x:auto;padding:12px 0;background:#08111e;border-bottom:1px solid var(--line)}
+.dembar .wrap{display:flex;gap:6px;align-items:center}
+.dembar button{background:transparent;border:1px solid rgba(200,162,74,.4);color:#cdd6e2;padding:6px 12px;border-radius:20px;font-size:12px;cursor:pointer;white-space:nowrap}
+.dembar button.active{background:var(--gold);color:#1a1205;font-weight:700;border-color:var(--gold)}
+.view{display:none;padding:36px 0;min-height:70vh}.view.active{display:block}
+h2{font-size:clamp(24px,4vw,36px);margin-bottom:6px}
+.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700;margin-bottom:6px}
+.lead{color:#aeb9c8;margin-bottom:22px;max-width:620px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:#0f2238;border:1px solid rgba(200,162,74,.18);border-radius:12px;padding:18px}
+.kpi span{font-size:12px;color:#8fa1b7;text-transform:uppercase;letter-spacing:1px}.kpi b{display:block;font-size:28px;color:var(--gold2)}
+.panel{background:#0f2238;border:1px solid rgba(200,162,74,.18);border-radius:14px;padding:22px;margin-bottom:20px}
+.panel h3{color:#fff;margin-bottom:14px;font-size:17px;display:flex;justify-content:space-between}
+.panel h3 small{font-size:11px;color:#8fa1b7;background:#152e4a;padding:4px 10px;border-radius:20px;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:#8fa1b7;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:10px;border-bottom:1px solid rgba(200,162,74,.2)}
+td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+td select{background:#0a1626;color:#e7edf5;border:1px solid #2a4a6e;border-radius:6px;padding:5px;font-size:12px}
+.pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+.pill.NEW{background:#243a55;color:#9cc3ff}.pill.CONTACTED{background:#2b3a24;color:#b6e08a}.pill.QUALIFIED{background:#3a3320;color:var(--gold2)}.pill.WON{background:#143a2c;color:#6fe0b0}
+.note{font-size:11px;color:#8fa1b7;margin-top:12px;font-style:italic}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pcol{background:#0a1626;border:1px solid rgba(200,162,74,.15);border-radius:10px;padding:14px}.pcol b{display:block;color:var(--gold2);font-size:24px}.pcol span{font-size:12px;color:#8fa1b7}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.node{background:#152e4a;border:1px solid rgba(200,162,74,.3);border-radius:8px;padding:10px 14px;font-size:13px}
+.arrow{color:var(--gold);font-weight:700}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.aicard{background:#0f2238;border:1px solid rgba(200,162,74,.18);border-radius:12px;padding:18px}
+.aicard .ic{font-size:22px;margin-bottom:8px}.aicard h4{color:#fff;font-size:15px}.aicard p{color:#aeb9c8;font-size:13px}
+.bv{background:#0f2238;border:1px solid rgba(200,162,74,.18);border-radius:14px;padding:24px}
+.bv .big{font-size:30px;font-weight:900;color:var(--gold2)}.bv h4{margin:4px 0;color:#fff}.bv p{color:#aeb9c8;font-size:14px}
+footer{text-align:center;padding:26px;color:#8fa1b7;font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:720px){
+ .wrap{width:94%}.grid,.g3,.kpis{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 1fr}
+ .panel{overflow-x:auto}table{font-size:11px}img{max-width:100%}
+ .brand{font-size:16px}
+}
+</style></head><body>
+<div class="ribbon">SVK Digital Business Platform &middot; Demo &middot; Sample Data</div>
+<div class="topbar"><div class="wrap">
+<div class="brand"><span class="logo">SVK</span><span>Digital Platform<small>CRM &middot; AUTOMATION &middot; AI</small></span></div>
+<a class="btn" href="index.html">&larr; Back to Website</a>
+</div></div>
+<div class="dembar"><div class="wrap">
+<button class="active" onclick="go(1)">CRM Dashboard</button>
+<button onclick="go(2)">Leads</button>
+<button onclick="go(3)">Automation</button>
+<button onclick="go(4)">AI Assistants</button>
+<button onclick="go(5)">Architecture</button>
+<button onclick="go(6)">Business Value</button>
+</div></div>
+
+<div id="v1" class="view active"><div class="wrap">
+<div class="eyebrow">Admin CRM</div><h2>Dashboard</h2><p class="lead">Every enquiry captured from the website, in one place.</p>
+<div class="kpis">
+<div class="kpi"><span>Total enquiries</span><b id="kTotal">0</b></div>
+<div class="kpi"><span>New leads</span><b id="kNew">0</b></div>
+<div class="kpi"><span>Qualified</span><b id="kQual">0</b></div>
+<div class="kpi"><span>Won projects</span><b id="kWon">0</b></div>
+<div class="kpi"><span>Follow-ups due</span><b id="kFollow">0</b></div>
+</div>
+<div class="panel"><h3>All Leads <small>Sample + your enquiries</small></h3>
+<table><thead><tr><th>Lead ID</th><th>Customer</th><th>Type</th><th>Location</th><th>Budget</th><th>Status</th></tr></thead><tbody id="leadBody"></tbody></table>
+<p class="note">Enquiries submitted on the website appear here. All data stays in your browser.</p></div>
+</div></div>
+
+<div id="v2" class="view"><div class="wrap">
+<div class="eyebrow">Lead Management</div><h2>Pipeline &amp; Follow-ups</h2><p class="lead">Move leads through the pipeline and keep follow-ups on track.</p>
+<div class="panel"><h3>Pipeline Stages</h3><div class="pipeline">
+<div class="pcol"><b id="pNew">0</b><span>NEW</span></div><div class="pcol"><b id="pContacted">0</b><span>CONTACTED</span></div>
+<div class="pcol"><b id="pQual">0</b><span>QUALIFIED</span></div><div class="pcol"><b id="pWon">0</b><span>WON</span></div></div>
+<p class="note">NEW &rarr; CONTACTED &rarr; QUALIFIED &rarr; SITE VISIT &rarr; QUOTATION &rarr; WON / LOST.</p></div>
+<div class="panel"><h3>Follow-up Queue</h3>
+<table><thead><tr><th>Lead</th><th>Status</th><th>Next action</th><th>Follow-up</th></tr></thead><tbody id="followBody"></tbody></table></div>
+</div></div>
+
+<div id="v3" class="view"><div class="wrap">
+<div class="eyebrow">Automation</div><h2>n8n Workflow Concept</h2><p class="lead">Designed workflows behind the CRM. Proposed, not active in this demo.</p>
+<div class="panel"><h3>New Enquiry Flow <small>Proposed</small></h3>
+<div class="flow"><div class="node">Website Form</div><div class="arrow">&rarr;</div><div class="node">Validation</div><div class="arrow">&rarr;</div><div class="node">Supabase</div><div class="arrow">&rarr;</div><div class="node">Admin Alert</div><div class="arrow">&rarr;</div><div class="node">Follow-up Task</div></div></div>
+<div class="grid g3">
+<div class="aicard"><div class="ic">&#128276;</div><h4>Follow-up Reminder</h4><p>Overdue follow-ups trigger a staff reminder.</p></div>
+<div class="aicard"><div class="ic">&#128197;</div><h4>Site Visit</h4><p>Visit request updates CRM and schedules confirmation.</p></div>
+<div class="aicard"><div class="ic">&#128196;</div><h4>Quotation</h4><p>Status change logs to CRM and notifies the team.</p></div>
+</div></div></div>
+
+<div id="v4" class="view"><div class="wrap">
+<div class="eyebrow">Future Phase</div><h2>AI Assistants</h2><p class="lead">Six planned assistants — clearly future capabilities, not live. None make binding quotations without human review.</p>
+<div class="grid g3">
+<div class="aicard"><div class="ic">&#127919;</div><h4>Lead Qualification</h4><p>Scores leads and suggests priority.</p></div>
+<div class="aicard"><div class="ic">&#128172;</div><h4>Customer Support</h4><p>Answers approved common questions.</p></div>
+<div class="aicard"><div class="ic">&#128200;</div><h4>Sales Follow-up</h4><p>Suggests follow-up actions.</p></div>
+<div class="aicard"><div class="ic">&#128207;</div><h4>Estimation</h4><p>Preliminary estimates from approved pricing.</p></div>
+<div class="aicard"><div class="ic">&#128197;</div><h4>Visit Scheduling</h4><p>Assists with site visits.</p></div>
+<div class="aicard"><div class="ic">&#128227;</div><h4>Marketing &amp; SEO</h4><p>Content and marketing help.</p></div>
+</div></div></div>
+
+<div id="v5" class="view"><div class="wrap">
+<div class="eyebrow">Architecture</div><h2>System Architecture</h2><p class="lead">How website, database, CRM and automation connect.</p>
+<div class="panel"><h3>Data Flow</h3>
+<div class="flow"><div class="node">Customer</div><div class="arrow">&rarr;</div><div class="node">Website</div><div class="arrow">&rarr;</div><div class="node">Enquiry API</div><div class="arrow">&rarr;</div><div class="node">Supabase DB</div><div class="arrow">&rarr;</div><div class="node">Admin CRM</div><div class="arrow">&rarr;</div><div class="node">n8n</div></div></div>
+<div class="panel"><h3>Proposed Stack <small>To finalise</small></h3>
+<div class="flow"><div class="node">React + TS</div><div class="node">Supabase</div><div class="node">PostgreSQL</div><div class="node">n8n</div><div class="node">FastAPI</div><div class="node">Ollama (future)</div></div>
+<p class="note">Customer data protected with authentication and roles.</p></div></div></div>
+
+<div id="v6" class="view"><div class="wrap">
+<div class="eyebrow">Value</div><h2>Business Value</h2><p class="lead">How the platform supports growth — no guaranteed numbers.</p>
+<div class="grid g3">
+<div class="bv"><div class="big">&#128222;</div><h4>Never lose an enquiry</h4><p>Every website enquiry becomes a tracked lead.</p></div>
+<div class="bv"><div class="big">&#128065;</div><h4>Full visibility</h4><p>Every lead and next action in one place.</p></div>
+<div class="bv"><div class="big">&#9200;</div><h4>Consistent follow-ups</h4><p>Reminders keep the team on track.</p></div>
+<div class="bv"><div class="big">&#127760;</div><h4>Credibility</h4><p>A premium website builds trust.</p></div>
+<div class="bv"><div class="big">&#9881;</div><h4>Efficiency</h4><p>Automation handles routine coordination.</p></div>
+<div class="bv"><div class="big">&#128640;</div><h4>Ready to scale</h4><p>AI can be added on the same foundation.</p></div>
+</div></div></div>
+
+<footer>SVK Digital Platform demo &middot; Sample data &middot; Built by Harivya Digital Solutions</footer>
+<script>
+var sample=[
+ {id:'SVK-1001',name:'Ramesh Kumar',type:'Villa',location:'Kondapur',budget:'50L-1Cr',status:'NEW'},
+ {id:'SVK-1002',name:'Priya Reddy',type:'Apartment',location:'Pragathi Nagar',budget:'1Cr-2Cr',status:'CONTACTED'},
+ {id:'SVK-1003',name:'Arjun Rao',type:'Commercial',location:'Gachibowli',budget:'Above 2Cr',status:'QUALIFIED'},
+ {id:'SVK-1004',name:'Sneha Gupta',type:'Renovation',location:'Madhapur',budget:'Below 50L',status:'WON'}
+];
+var stored=[];try{stored=JSON.parse(localStorage.getItem('svk_leads')||'[]')}catch(e){}
+var leads=stored.concat(sample);
+function go(n){document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});document.getElementById('v'+n).classList.add('active');
+document.querySelectorAll('.dembar button').forEach(function(b,i){b.classList.toggle('active',i===n-1)});window.scrollTo(0,0);}
+function render(){
+ var tb=document.getElementById('leadBody');tb.innerHTML='';
+ var fb=document.getElementById('followBody');fb.innerHTML='';
+ leads.forEach(function(l){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td>'+l.id+'</td><td><b style="color:#fff">'+l.name+'</b></td><td>'+l.type+'</td><td>'+l.location+'</td><td>'+l.budget+'</td>'+
+   '<td><select onchange="setStatus(\''+l.id+'\',this.value)">'+['NEW','CONTACTED','QUALIFIED','SITE VISIT','QUOTATION','WON','LOST'].map(function(s){return '<option'+(s===l.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td>';
+  tb.appendChild(tr);
+  var fr=document.createElement('tr');
+  fr.innerHTML='<td>'+l.name+'</td><td><span class="pill '+l.status+'">'+l.status+'</span></td><td>'+(l.status==='NEW'?'Call':l.status==='CONTACTED'?'Follow up':l.status==='QUALIFIED'?'Schedule visit':l.status==='WON'?'Onboard':'—')+'</td><td>'+(['NEW','CONTACTED','QUALIFIED'].indexOf(l.status)>=0?'Soon':'—')+'</td>';
+  fb.appendChild(fr);
+ });
+ var nw=leads.filter(function(l){return l.status==='NEW'}).length,qu=leads.filter(function(l){return l.status==='QUALIFIED'}).length,wo=leads.filter(function(l){return l.status==='WON'}).length;
+ document.getElementById('kTotal').textContent=leads.length;document.getElementById('kNew').textContent=nw;
+ document.getElementById('kQual').textContent=qu;document.getElementById('kWon').textContent=wo;
+ document.getElementById('kFollow').textContent=leads.filter(function(l){return ['NEW','CONTACTED'].indexOf(l.status)>=0}).length;
+ document.getElementById('pNew').textContent=nw;document.getElementById('pContacted').textContent=leads.filter(function(l){return l.status==='CONTACTED'}).length;
+ document.getElementById('pQual').textContent=qu;document.getElementById('pWon').textContent=wo;
+}
+function setStatus(id,val){leads.forEach(function(l){if(l.id===id)l.status=val});render()}
+render();
+</script>
+</body></html>
