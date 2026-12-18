@@ -30,7 +30,34 @@ input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(
 .note{color:var(--accent);font-size:14px;min-height:20px}
 footer{padding:28px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid rgba(128,128,128,.2)}
 @media(max-width:800px){.contact{grid-template-columns:1fr}.links{display:none}}
-</style></head><body>
+</style><style id="mobile-fix">
+@media (max-width:720px){
+ html,body{overflow-x:hidden}
+ .wrap{width:94%!important}
+ nav .wrap{height:auto!important;padding:12px 0!important;gap:10px!important;flex-wrap:wrap}
+ .brand{font-size:17px!important}
+ .links{display:none!important}
+ nav .btn{padding:9px 14px!important;font-size:13px!important}
+ .hero{min-height:auto!important;padding:46px 0!important}
+ .hero .wrap{grid-template-columns:1fr!important;gap:26px!important}
+ .hero h1{font-size:clamp(26px,7.5vw,36px)!important}
+ .hero p,.hero p.lead{font-size:16px!important}
+ section{padding:50px 0!important}
+ h2,.sec-head h2{font-size:clamp(23px,6vw,30px)!important}
+ .grid,.grid.g3{grid-template-columns:1fr!important;gap:14px!important}
+ .trust .wrap{grid-template-columns:1fr 1fr!important;gap:14px!important}
+ .contact,.contact .wrap{grid-template-columns:1fr!important;gap:26px!important}
+ .row,.form-card .row{grid-template-columns:1fr!important}
+ .form-card{padding:18px!important}
+ .proj{min-height:200px!important}
+ .panel{overflow-x:auto!important}
+ table{font-size:11px!important}
+ .pipeline{grid-template-columns:1fr 1fr!important}
+ img,svg,textarea,input,select{max-width:100%!important}
+ .quote blockquote{font-size:19px!important}
+}
+</style>
+</head><body>
 <nav><div class="wrap"><a class="brand" href="#">Sri Lakshmi Silks</a>
 <div class="links"><a href="#why">Why us</a><a href="#items">Our collection</a><a href="#contact">Contact</a></div>
 <a class="btn" href="#contact">Book a Store Visit</a></div></nav>

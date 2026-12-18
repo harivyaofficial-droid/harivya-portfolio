@@ -86,7 +86,34 @@ td select{background:#0a1626;color:#e7edf5;border:1px solid #2a4a6e;border-radiu
  .row{grid-template-columns:1fr!important}.pipeline{grid-template-columns:1fr 1fr!important}
  .panel{overflow-x:auto}table{font-size:11px}img{max-width:100%}
 }
-</style></head><body>
+</style><style id="mobile-fix">
+@media (max-width:720px){
+ html,body{overflow-x:hidden}
+ .wrap{width:94%!important}
+ nav .wrap{height:auto!important;padding:12px 0!important;gap:10px!important;flex-wrap:wrap}
+ .brand{font-size:17px!important}
+ .links{display:none!important}
+ nav .btn{padding:9px 14px!important;font-size:13px!important}
+ .hero{min-height:auto!important;padding:46px 0!important}
+ .hero .wrap{grid-template-columns:1fr!important;gap:26px!important}
+ .hero h1{font-size:clamp(26px,7.5vw,36px)!important}
+ .hero p,.hero p.lead{font-size:16px!important}
+ section{padding:50px 0!important}
+ h2,.sec-head h2{font-size:clamp(23px,6vw,30px)!important}
+ .grid,.grid.g3{grid-template-columns:1fr!important;gap:14px!important}
+ .trust .wrap{grid-template-columns:1fr 1fr!important;gap:14px!important}
+ .contact,.contact .wrap{grid-template-columns:1fr!important;gap:26px!important}
+ .row,.form-card .row{grid-template-columns:1fr!important}
+ .form-card{padding:18px!important}
+ .proj{min-height:200px!important}
+ .panel{overflow-x:auto!important}
+ table{font-size:11px!important}
+ .pipeline{grid-template-columns:1fr 1fr!important}
+ img,svg,textarea,input,select{max-width:100%!important}
+ .quote blockquote{font-size:19px!important}
+}
+</style>
+</head><body>
 <div class="ribbon">Interactive Client Demo &middot; Sample Data &middot; Harivya Digital Solutions</div>
 <div class="dembar"><div class="wrap">
 <span>Demo:</span>
