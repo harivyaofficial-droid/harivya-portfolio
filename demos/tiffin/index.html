@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghar Ka Dabba | Home style tiffin service</title><meta name="description" content="Fresh balanced tiffins cooked in small batches and delivered hot to your office or home.">
+<style>
+:root{--bg:#fbf6ea;--card:#ffffff;--ink:#25251f;--muted:#706f63;--accent:#d2691e;--on:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid rgba(128,128,128,.2)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.brand{font-weight:800;font-size:20px;letter-spacing:.4px}.links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--on);padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.hero{min-height:80vh;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1800&q=80') center/cover}
+.hero small{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.05;max-width:720px;margin:12px 0 16px}
+.hero p{max-width:520px;opacity:.92;margin-bottom:26px;font-size:18px}
+section{padding:76px 0}h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:34px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid rgba(128,128,128,.18);border-radius:16px;padding:24px}
+.card .ic{font-size:28px;margin-bottom:8px}.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14px}.price{margin-top:12px;font-weight:800;color:var(--accent);font-size:20px}
+.alt{background:var(--card)}.quote{text-align:center}
+.quote blockquote{font-size:clamp(20px,3vw,30px);max-width:780px;margin:0 auto 12px;line-height:1.4}
+.quote cite{color:var(--accent);font-style:normal;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.info p{margin:8px 0;color:var(--muted)}
+form{display:grid;gap:12px;background:var(--card);padding:24px;border-radius:16px;border:1px solid rgba(128,128,128,.18)}
+input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:var(--bg);color:var(--ink);font:inherit}
+.note{color:var(--accent);font-size:14px;min-height:20px}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid rgba(128,128,128,.2)}
+@media(max-width:800px){.contact{grid-template-columns:1fr}.links{display:none}}
+</style></head><body>
+<nav><div class="wrap"><a class="brand" href="#">Ghar Ka Dabba</a>
+<div class="links"><a href="#why">Why us</a><a href="#items">Plans</a><a href="#contact">Contact</a></div>
+<a class="btn" href="#contact">Start Free Trial</a></div></nav>
+<header class="hero"><div class="wrap"><small>Home style tiffin service</small><h1>Ghar ka khana, every single day.</h1><p>Fresh balanced tiffins cooked in small batches and delivered hot to your office or home.</p><a class="btn" href="#contact">Start Free Trial</a></div></header>
+<section id="why"><div class="wrap"><h2>Lunch without the stress</h2><p class="sub">Pause or cancel anytime from WhatsApp.</p><div class="grid"><div class="card"><div class="ic">🍛</div><h3>Cooked fresh</h3><p>Never frozen, never repeated within a week.</p></div><div class="card"><div class="ic">🛵</div><h3>Free delivery</h3><p>On time, sealed and hot.</p></div><div class="card"><div class="ic">⏸️</div><h3>Pause anytime</h3><p>Travelling? Skip days without charges.</p></div></div></div></section>
+<section id="items" class="alt"><div class="wrap"><h2>Plans</h2><p class="sub">Every tiffin has rice, dal, sabzi, chapati, salad and pickle.</p><div class="grid"><div class="card"><h3>Trial Pack</h3><p>3 lunches, no commitment</p><div class="price">Rs 399</div></div><div class="card"><h3>Weekly Plan</h3><p>6 meals plus Sunday special</p><div class="price">Rs 899 / week</div></div><div class="card"><h3>Monthly Plan</h3><p>24 meals plus 2 guest meals</p><div class="price">Rs 3,299 / month</div></div></div></div></section>
+<section class="quote"><div class="wrap"><blockquote>It tastes like someone's mother is cooking next door. Best dal outside home.</blockquote><cite>Priya N., monthly subscriber</cite></div></section>
+<section id="contact" class="alt"><div class="wrap contact"><div class="info"><h2>Claim your free trial</h2><p class="sub">Tell us your area and we will confirm delivery.</p>
+<p>Phone: +91 98765 43213</p><p>Address: 12 Lake Road, Indiranagar</p><p>Hours: Lunch 12 to 2 PM, Dinner 7 to 9 PM</p></div>
+<form onsubmit="event.preventDefault();this.querySelector('.note').textContent='Thank you! We will contact you shortly.';">
+<input placeholder="Your name" required><input placeholder="Phone number" required><textarea rows="3" placeholder="Delivery address and meal preference"></textarea>
+<button class="btn" type="submit">Start Free Trial</button><p class="note"></p></form></div></section>
+<footer>Ghar Ka Dabba &middot; Demo website by Harivya Digital Solutions</footer>
+</body></html>
