@@ -3,3 +3,5 @@
 remove_wm.py
 assets/_original/
 index.backup-*.html
+.DS_Store
+*.bak-*
