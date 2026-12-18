@@ -1,74 +1,159 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abhiruchi Restaurant | Modern Hyderabadi kitchen</title><meta name="description" content="Slow-cooked Hyderabadi biryani, haleem, fresh fish and vegetable plates built around the Deccan pantry.">
-<style>
-:root{--bg:#141210;--card:#1d1a16;--ink:#f6f0e4;--muted:#9b9489;--accent:#d99a4e;--on:#1a1510}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid rgba(128,128,128,.2)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
-.brand{font-weight:800;font-size:20px;letter-spacing:.4px}.links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
-.btn{display:inline-block;background:var(--accent);color:var(--on);padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;border:0;cursor:pointer}
-.hero{min-height:80vh;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80') center/cover}
-.hero small{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
-.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.05;max-width:720px;margin:12px 0 16px}
-.hero p{max-width:520px;opacity:.92;margin-bottom:26px;font-size:18px}
-section{padding:76px 0}h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:34px;max-width:560px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid rgba(128,128,128,.18);border-radius:16px;padding:24px}
-.card .ic{font-size:28px;margin-bottom:8px}.card h3{font-size:18px;margin-bottom:6px}
-.card p{color:var(--muted);font-size:14px}.price{margin-top:12px;font-weight:800;color:var(--accent);font-size:20px}
-.alt{background:var(--card)}.quote{text-align:center}
-.quote blockquote{font-size:clamp(20px,3vw,30px);max-width:780px;margin:0 auto 12px;line-height:1.4}
-.quote cite{color:var(--accent);font-style:normal;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.info p{margin:8px 0;color:var(--muted)}
-form{display:grid;gap:12px;background:var(--card);padding:24px;border-radius:16px;border:1px solid rgba(128,128,128,.18)}
-input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:var(--bg);color:var(--ink);font:inherit}
-.note{color:var(--accent);font-size:14px;min-height:20px}
-footer{padding:28px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid rgba(128,128,128,.2)}
-@media(max-width:800px){.contact{grid-template-columns:1fr}.links{display:none}}
-</style><style id="mobile-fix">
-@media (max-width:720px){
- html,body{overflow-x:hidden}
- .wrap{width:94%!important}
- nav .wrap{height:auto!important;padding:12px 0!important;gap:10px!important;flex-wrap:wrap}
- .brand{font-size:17px!important}
- .links{display:none!important}
- nav .btn{padding:9px 14px!important;font-size:13px!important}
- .hero{min-height:auto!important;padding:46px 0!important}
- .hero .wrap{grid-template-columns:1fr!important;gap:26px!important}
- .hero h1{font-size:clamp(26px,7.5vw,36px)!important}
- .hero p,.hero p.lead{font-size:16px!important}
- section{padding:50px 0!important}
- h2,.sec-head h2{font-size:clamp(23px,6vw,30px)!important}
- .grid,.grid.g3{grid-template-columns:1fr!important;gap:14px!important}
- .trust .wrap{grid-template-columns:1fr 1fr!important;gap:14px!important}
- .contact,.contact .wrap{grid-template-columns:1fr!important;gap:26px!important}
- .row,.form-card .row{grid-template-columns:1fr!important}
- .form-card{padding:18px!important}
- .proj{min-height:200px!important}
- .panel{overflow-x:auto!important}
- table{font-size:11px!important}
- .pipeline{grid-template-columns:1fr 1fr!important}
- img,svg,textarea,input,select{max-width:100%!important}
- .quote blockquote{font-size:19px!important}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abhiruchi | Modern Indian Restaurant</title><style>
+:root{--bg:#14100d;--bg2:#1c1611;--ember:#e0762b;--amber:#f0a94b;--cream:#f4ece0;--muted:#a99b8a;--line:#33291f}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Georgia,"Times New Roman",serif;color:var(--cream);background:var(--bg);line-height:1.65}
+a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.btn{display:inline-block;background:var(--ember);color:#160d05;padding:13px 26px;border-radius:4px;font-weight:700;font-size:14px;border:0;cursor:pointer;font-family:system-ui,sans-serif;letter-spacing:.4px}.btn:hover{background:var(--amber)}
+.btn.ghost{background:transparent;border:1px solid var(--amber);color:var(--amber)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;padding:16px 0}
+header.scrolled{background:rgba(20,16,13,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:700;letter-spacing:3px;color:var(--cream)}.brand span{color:var(--ember)}
+.brand small{display:block;font-family:system-ui,sans-serif;font-size:8px;letter-spacing:5px;color:var(--muted);font-weight:400}
+.nav{display:flex;gap:24px;font-family:system-ui,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase}.nav a:hover{color:var(--amber)}
+.hero{min-height:100vh;display:flex;align-items:center;text-align:center;background:linear-gradient(180deg,rgba(20,16,13,.72),rgba(20,16,13,.92)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1900&q=80') center/cover}
+.hero .wrap{padding-top:80px}
+.eyebrow{font-family:system-ui,sans-serif;color:var(--amber);letter-spacing:6px;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(42px,8vw,84px);line-height:1;margin:16px 0;font-weight:400}
+.hero h1 em{color:var(--ember);font-style:italic}
+.hero p{color:var(--muted);max-width:520px;margin:0 auto 26px;font-size:16px}
+.hero .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+section{padding:80px 0}.sec-head{text-align:center;max-width:620px;margin:0 auto 46px}
+.sec-head h2{font-size:clamp(28px,4.5vw,44px);font-weight:400;margin:10px 0}.sec-head h2 em{color:var(--ember);font-style:italic}
+.sec-head p{color:var(--muted);font-size:15px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about img{width:100%;border-radius:6px;display:block;filter:saturate(.9)}
+.about h2{font-size:clamp(26px,4vw,38px);font-weight:400;margin:8px 0 16px}.about h2 em{color:var(--ember);font-style:italic}
+.about p{color:var(--muted);margin-bottom:14px;font-size:15px}
+.about .sig{color:var(--amber);font-style:italic;font-size:18px}
+.menu-wrap{max-width:760px;margin:auto}
+.menu-cat{font-family:system-ui,sans-serif;color:var(--amber);letter-spacing:3px;text-transform:uppercase;font-size:13px;margin:26px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.item{display:flex;justify-content:space-between;gap:14px;padding:10px 0;align-items:baseline}
+.item .name{font-size:17px}.item .name small{display:block;font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);font-style:normal}
+.item .dots{flex:1;border-bottom:1px dotted var(--line);margin:0 8px;transform:translateY(-4px)}
+.item .price{color:var(--amber);font-family:system-ui,sans-serif;font-weight:600}
+.cocktails{background:var(--bg2)}
+.drinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.drink{border:1px solid var(--line);border-radius:6px;padding:22px;background:rgba(255,255,255,.02)}
+.drink h4{font-size:18px;color:var(--amber);margin-bottom:6px}.drink p{font-size:13px;color:var(--muted)}.drink .p{color:var(--cream);font-family:system-ui,sans-serif;margin-top:10px;font-weight:600}
+.reserve{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.reserve .form{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:28px}
+.reserve form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reserve label{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.reserve input,.reserve select{width:100%;padding:11px;background:#0f0c09;border:1px solid var(--line);border-radius:4px;color:var(--cream);font-family:system-ui,sans-serif;font-size:14px;margin-bottom:14px}
+.reserve h2{font-size:clamp(26px,4vw,38px);font-weight:400;margin-bottom:10px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gallery img{width:100%;height:160px;object-fit:cover;border-radius:4px;filter:saturate(.9)}
+.gallery img:first-child{grid-column:span 2;grid-row:span 2;height:auto}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.rev{border:1px solid var(--line);border-radius:6px;padding:22px;background:rgba(255,255,255,.02)}
+.rev .stars{color:var(--amber);margin-bottom:8px}.rev p{color:var(--muted);font-size:14px;font-style:italic}.rev b{display:block;margin-top:10px;font-family:system-ui,sans-serif;font-size:13px;font-style:normal}
+footer{background:#0f0c09;padding:44px 0 18px;border-top:1px solid var(--line);font-family:system-ui,sans-serif}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;margin-bottom:24px}
+footer h4{color:var(--amber);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}footer p,footer a{color:var(--muted);font-size:13px;display:block;margin:5px 0}
+footer .copy{text-align:center;border-top:1px solid var(--line);padding-top:16px;color:#6a5f52;font-size:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ember);color:#160d05;padding:12px 22px;border-radius:6px;font-size:14px;font-weight:600;font-family:system-ui,sans-serif;transition:.4s;z-index:300}.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:820px){
+ .nav{display:none}.about,.reserve{grid-template-columns:1fr}.about img{order:-1}
+ footer .cols{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}
+ .gallery img:first-child{grid-column:span 2;grid-row:auto;height:160px}
 }
-</style>
-</head><body>
-<nav><div class="wrap"><a class="brand" href="#">Abhiruchi Restaurant</a>
-<div class="links"><a href="#why">Why us</a><a href="#items">From the menu</a><a href="#contact">Contact</a></div>
-<a class="btn" href="#contact">Reserve a Table</a></div></nav>
-<header class="hero"><div class="wrap"><small>Modern Hyderabadi kitchen</small><h1>Dum, fire and the flavours of the Deccan.</h1><p>Slow-cooked Hyderabadi biryani, haleem, fresh fish and vegetable plates built around the Deccan pantry.</p><a class="btn" href="#contact">Reserve a Table</a></div></header>
-<section id="why"><div class="wrap"><h2>A kitchen built around dum and fire</h2><p class="sub">Short menu, made from scratch every service.</p><div class="grid"><div class="card"><div class="ic">🔥</div><h3>Dum pukht</h3><p>Biryani sealed and finished on slow coal.</p></div><div class="card"><div class="ic">🍲</div><h3>Haleem</h3><p>Slow-cooked for eight hours, every evening.</p></div><div class="card"><div class="ic">🍹</div><h3>Deccan cocktails</h3><p>Tamarind, kokum, curry leaf and jaggery.</p></div></div></div></section>
-<section id="items" class="alt"><div class="wrap"><h2>From the menu</h2><p class="sub">Hyderabadi classics and slow-cooked Deccan plates.</p><div class="grid"><div class="card"><h3>Hyderabadi Chicken Dum Biryani</h3><p>Saffron, fried onions, served with mirchi ka salan</p><div class="price">Rs 380</div></div><div class="card"><h3>Mutton Dum Biryani</h3><p>Slow-cooked on dum, served with raita</p><div class="price">Rs 480</div></div><div class="card"><h3>Mutton Haleem</h3><p>Eight-hour slow cook, fried onions, lime</p><div class="price">Rs 340</div></div><div class="card"><h3>Apollo Fish Fry</h3><p>Boneless fish, curry leaf, lemon</p><div class="price">Rs 360</div></div><div class="card"><h3>Bagara Baingan</h3><p>Stuffed brinjal, peanut sesame gravy</p><div class="price">Rs 240</div></div><div class="card"><h3>Mirchi Ka Salan</h3><p>Peanut, sesame, green chilli</p><div class="price">Rs 220</div></div><div class="card"><h3>Double Ka Meetha</h3><p>Saffron bread pudding, dry fruits</p><div class="price">Rs 180</div></div><div class="card"><h3>Irani Chai & Osmania Biscuit</h3><p>The old city classic</p><div class="price">Rs 120</div></div></div></div></section>
-<section class="quote"><div class="wrap"><blockquote>The biryani rivals the best in the old city. Warm room, loud laughter, unforgettable haleem.</blockquote><cite>Guest review</cite></div></section>
-<section id="contact" class="alt"><div class="wrap contact"><div class="info"><h2>Save your seat by the fire</h2><p class="sub">Walk ins welcome at the bar. Call for groups of six or more.</p>
-<p>Phone: +91 40 2367 8901</p><p>Address: 14 Road No. 12, Banjara Hills, Hyderabad</p><p>Hours: Tue to Sun, 12 to 3 PM and 7 to 11 PM</p></div>
-<form onsubmit="event.preventDefault();this.querySelector('.note').textContent='Thank you! We will contact you shortly.';">
-<input placeholder="Your name" required><input placeholder="Phone number" required><textarea rows="3" placeholder="Date, time, guests and allergies"></textarea>
-<button class="btn" type="submit">Reserve a Table</button><p class="note"></p></form></div></section>
-<footer>Abhiruchi Restaurant &middot; Demo website by Harivya Digital Solutions</footer>
+@media(max-width:480px){.gallery{grid-template-columns:1fr}.reserve form .row{grid-template-columns:1fr}}
+</style></head><body>
+<header id="hdr"><div class="wrap top">
+<a class="brand" href="#">ABHIRUCHI<small>MODERN INDIAN</small></a>
+<nav class="nav"><a href="#about">Story</a><a href="#menu">Menu</a><a href="#cocktails">Bar</a><a href="#gallery">Gallery</a><a href="#reserve">Reserve</a></nav>
+<a class="btn ghost" href="#reserve">Book a Table</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Fire · Spice · Soul</div>
+<h1>Where every plate<br>tells an <em>Indian story</em></h1>
+<p>A moody, fire-lit dining experience celebrating India's boldest flavours, crafted with modern finesse.</p>
+<div class="btns"><a class="btn" href="#reserve">Reserve a Table</a><a class="btn ghost" href="#menu">View Menu</a></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+<div>
+<div class="eyebrow">Our Story</div>
+<h2>Rooted in tradition,<br>served with <em>fire</em></h2>
+<p>Abhiruchi means "a love for taste" — and that's exactly what we celebrate. Our kitchen blends age-old regional recipes with a contemporary, fire-lit presentation.</p>
+<p>From slow-cooked curries to smoky tandoor specials, every dish is made with hand-picked spices and seasonal produce.</p>
+<p class="sig">— Crafted with passion by our chefs</p>
+</div>
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80" alt="Restaurant interior">
+</div></section>
+
+<section id="menu" style="background:var(--bg2)"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">Curated</div><h2>The <em>Menu</em></h2><p>Signature dishes, expertly paired.</p></div>
+<div class="menu-wrap">
+<div class="menu-cat">Starters</div>
+<div class="item"><span class="name">Smoked Paneer Tikka<small>Charcoal-grilled, mint chutney</small></span><span class="dots"></span><span class="price">₹320</span></div>
+<div class="item"><span class="name">Abhiruchi Chaat<small>Street-style, tamarind &amp; yogurt</small></span><span class="dots"></span><span class="price">₹240</span></div>
+<div class="item"><span class="name">Tandoori Mushroom<small>Clay-oven roasted, house masala</small></span><span class="dots"></span><span class="price">₹290</span></div>
+<div class="menu-cat">Main Course</div>
+<div class="item"><span class="name">Dal Abhiruchi<small>Slow-cooked overnight, aged ghee</small></span><span class="dots"></span><span class="price">₹280</span></div>
+<div class="item"><span class="name">Smoked Butter Chicken<small>Fire-kissed, tomato &amp; cream</small></span><span class="dots"></span><span class="price">₹420</span></div>
+<div class="item"><span class="name">Paneer Lababdar<small>Rich cashew gravy, charred onion</small></span><span class="dots"></span><span class="price">₹360</span></div>
+<div class="item"><span class="name">Hyderabadi Dum Biryani<small>Sealed pot, saffron, slow-cooked</small></span><span class="dots"></span><span class="price">₹480</span></div>
+<div class="menu-cat">Desserts</div>
+<div class="item"><span class="name">Gulab Jamun Cheesecake<small>House special fusion</small></span><span class="dots"></span><span class="price">₹260</span></div>
+<div class="item"><span class="name">Kesar Phirni<small>Saffron rice pudding, pistachio</small></span><span class="dots"></span><span class="price">₹220</span></div>
+</div></div></section>
+
+<section id="cocktails" class="cocktails"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">The Bar</div><h2>Signature <em>Cocktails</em></h2><p>Spice-infused pours crafted by our mixologists.</p></div>
+<div class="drinks">
+<div class="drink"><h4>Smoked Tamarind Sour</h4><p>Whiskey, tamarind, jaggery, smoked cinnamon</p><div class="p">₹450</div></div>
+<div class="drink"><h4>Monsoon Mojito</h4><p>White rum, curry leaf, lime, soda</p><div class="p">₹420</div></div>
+<div class="drink"><h4>Saffron Old Fashioned</h4><p>Bourbon, saffron syrup, bitters</p><div class="p">₹480</div></div>
+<div class="drink"><h4>Guava Chilli Margarita</h4><p>Tequila, pink guava, green chilli</p><div class="p">₹440</div></div>
+</div></div></section>
+
+<section id="reserve"><div class="wrap reserve">
+<div>
+<div class="eyebrow">Book Now</div>
+<h2>Reserve your table</h2>
+<p style="color:var(--muted);margin-bottom:16px">Reserve a table for a memorable evening. We'll confirm your booking shortly.</p>
+<p style="color:var(--muted)">📍 Banjara Hills, Hyderabad<br>🕒 Open daily · 12 PM – 11 PM<br>📞 +91 90000 00000</p>
+</div>
+<div class="form"><form onsubmit="reserve(event)">
+<div class="row"><div><label>Full Name</label><input required placeholder="Your name"></div><div><label>Phone</label><input required placeholder="+91"></div></div>
+<div class="row"><div><label>Date</label><input type="date" required></div><div><label>Time</label><select><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option></select></div></div>
+<div class="row"><div><label>Guests</label><select><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>6 Guests</option></select></div><div><label>Occasion</label><select><option>Regular</option><option>Birthday</option><option>Anniversary</option></select></div></div>
+<button class="btn" type="submit" style="width:100%">Confirm Reservation</button>
+</form></div>
+</div></section>
+
+<section id="gallery" style="background:var(--bg2)"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">Moments</div><h2>The <em>Experience</em></h2></div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Dining">
+<img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=80" alt="Curry">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Plating">
+<img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80" alt="Bar">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Ambience">
+</div></div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><div class="eyebrow">Guests</div><h2>What they <em>say</em></h2></div>
+<div class="reviews">
+<div class="rev"><div class="stars">★★★★★</div><p>"Absolutely stunning ambience and the smoked butter chicken is unreal. A must-visit."</p><b>— Kavya R.</b></div>
+<div class="rev"><div class="stars">★★★★★</div><p>"The cocktails are inventive and perfectly balanced. Reservation was smooth and the service impeccable."</p><b>— Rohit S.</b></div>
+<div class="rev"><div class="stars">★★★★☆</div><p>"Beautiful fire-lit interiors and beautifully plated food. The biryani is a showstopper."</p><b>— Meera N.</b></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Abhiruchi</h4><p>Modern Indian dining, fire-lit and full of soul. Banjara Hills, Hyderabad.</p></div>
+<div><h4>Explore</h4><a href="#menu">Menu</a><a href="#cocktails">The Bar</a><a href="#reserve">Reservations</a></div>
+<div><h4>Hours</h4><p>Mon–Sun: 12 PM – 11 PM</p><a href="#">+91 90000 00000</a><a href="#">hello@abhiruchi.demo</a></div>
+</div>
+<div class="copy">Abhiruchi Restaurant demo · Sample data · Built by Harivya Digital Solutions</div>
+</div></footer>
+<div class="toast" id="toast">Table reservation confirmed! (demo)</div>
+<script>
+window.addEventListener("scroll",function(){document.getElementById("hdr").classList.toggle("scrolled",window.scrollY>40)});
+var tt;function reserve(e){if(e)e.preventDefault();var t=document.getElementById("toast");t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},3500)}
+</script>
 </body></html>
