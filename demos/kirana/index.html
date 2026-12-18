@@ -1,74 +1,112 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Local Daily Mart | Neighbourhood grocery</title><meta name="description" content="Daily essentials, fresh vegetables and pantry staples with free home delivery in Secunderabad, Kukatpally and nearby areas.">
-<style>
-:root{--bg:#fffaf0;--card:#ffffff;--ink:#1f2a1f;--muted:#5d6b5d;--accent:#2e7d32;--on:#ffffff}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid rgba(128,128,128,.2)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
-.brand{font-weight:800;font-size:20px;letter-spacing:.4px}.links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
-.btn{display:inline-block;background:var(--accent);color:var(--on);padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;border:0;cursor:pointer}
-.hero{min-height:80vh;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=80') center/cover}
-.hero small{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
-.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.05;max-width:720px;margin:12px 0 16px}
-.hero p{max-width:520px;opacity:.92;margin-bottom:26px;font-size:18px}
-section{padding:76px 0}h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:34px;max-width:560px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid rgba(128,128,128,.18);border-radius:16px;padding:24px}
-.card .ic{font-size:28px;margin-bottom:8px}.card h3{font-size:18px;margin-bottom:6px}
-.card p{color:var(--muted);font-size:14px}.price{margin-top:12px;font-weight:800;color:var(--accent);font-size:20px}
-.alt{background:var(--card)}.quote{text-align:center}
-.quote blockquote{font-size:clamp(20px,3vw,30px);max-width:780px;margin:0 auto 12px;line-height:1.4}
-.quote cite{color:var(--accent);font-style:normal;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.info p{margin:8px 0;color:var(--muted)}
-form{display:grid;gap:12px;background:var(--card);padding:24px;border-radius:16px;border:1px solid rgba(128,128,128,.18)}
-input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:var(--bg);color:var(--ink);font:inherit}
-.note{color:var(--accent);font-size:14px;min-height:20px}
-footer{padding:28px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid rgba(128,128,128,.2)}
-@media(max-width:800px){.contact{grid-template-columns:1fr}.links{display:none}}
-</style><style id="mobile-fix">
-@media (max-width:720px){
- html,body{overflow-x:hidden}
- .wrap{width:94%!important}
- nav .wrap{height:auto!important;padding:12px 0!important;gap:10px!important;flex-wrap:wrap}
- .brand{font-size:17px!important}
- .links{display:none!important}
- nav .btn{padding:9px 14px!important;font-size:13px!important}
- .hero{min-height:auto!important;padding:46px 0!important}
- .hero .wrap{grid-template-columns:1fr!important;gap:26px!important}
- .hero h1{font-size:clamp(26px,7.5vw,36px)!important}
- .hero p,.hero p.lead{font-size:16px!important}
- section{padding:50px 0!important}
- h2,.sec-head h2{font-size:clamp(23px,6vw,30px)!important}
- .grid,.grid.g3{grid-template-columns:1fr!important;gap:14px!important}
- .trust .wrap{grid-template-columns:1fr 1fr!important;gap:14px!important}
- .contact,.contact .wrap{grid-template-columns:1fr!important;gap:26px!important}
- .row,.form-card .row{grid-template-columns:1fr!important}
- .form-card{padding:18px!important}
- .proj{min-height:200px!important}
- .panel{overflow-x:auto!important}
- table{font-size:11px!important}
- .pipeline{grid-template-columns:1fr 1fr!important}
- img,svg,textarea,input,select{max-width:100%!important}
- .quote blockquote{font-size:19px!important}
-}
-</style>
-</head><body>
-<nav><div class="wrap"><a class="brand" href="#">Local Daily Mart</a>
-<div class="links"><a href="#why">Why us</a><a href="#items">Popular items</a><a href="#contact">Contact</a></div>
-<a class="btn" href="#contact">Order on WhatsApp</a></div></nav>
-<header class="hero"><div class="wrap"><small>Neighbourhood grocery</small><h1>Fresh groceries across Hyderabad in 60 minutes.</h1><p>Daily essentials, fresh vegetables and pantry staples with free home delivery in Secunderabad, Kukatpally and nearby areas.</p><a class="btn" href="#contact">Order on WhatsApp</a></div></header>
-<section id="why"><div class="wrap"><h2>Why Hyderabad families choose us</h2><p class="sub">Simple, fresh and reliable, just like your trusted local store.</p><div class="grid"><div class="card"><div class="ic">🚚</div><h3>Free delivery</h3><p>Free home delivery on orders above Rs 299 across the city.</p></div><div class="card"><div class="ic">🥬</div><h3>Farm fresh</h3><p>Vegetables sourced every morning from Bowenpally market.</p></div><div class="card"><div class="ic">💰</div><h3>Fair prices</h3><p>MRP or lower on every packed item.</p></div></div></div></section>
-<section id="items" class="alt"><div class="wrap"><h2>Popular items</h2><p class="sub">Our most ordered Hyderabad essentials this week.</p><div class="grid"><div class="card"><h3>Sona Masoori Rice 5 kg</h3><p>Aged, everyday rice</p><div class="price">Rs 340</div></div><div class="card"><h3>Toor Dal 1 kg</h3><p>Unpolished, protein rich</p><div class="price">Rs 165</div></div><div class="card"><h3>Gongura Pickle 500 g</h3><p>Andhra style, spicy</p><div class="price">Rs 120</div></div><div class="card"><h3>Osmania Biscuits 500 g</h3><p>Hyderabad's favourite chai companion</p><div class="price">Rs 90</div></div><div class="card"><h3>Fresh Milk 1 L</h3><p>Delivered by 7 AM</p><div class="price">Rs 62</div></div><div class="card"><h3>Veg Box</h3><p>Seasonal vegetables, 5 kg</p><div class="price">Rs 199</div></div></div></div></section>
-<section class="quote"><div class="wrap"><blockquote>Ordered at 6 PM in Kukatpally, groceries reached before 7. Prices beat the supermarket.</blockquote><cite>Lakshmi R., Kukatpally</cite></div></section>
-<section id="contact" class="alt"><div class="wrap contact"><div class="info"><h2>Place your order</h2><p class="sub">Send your list and we will deliver today across Hyderabad.</p>
-<p>Phone: +91 40 2789 1234</p><p>Address: 12 Market Road, Secunderabad, Hyderabad</p><p>Hours: 7 AM to 10 PM, every day</p></div>
-<form onsubmit="event.preventDefault();this.querySelector('.note').textContent='Thank you! We will contact you shortly.';">
-<input placeholder="Your name" required><input placeholder="Phone number" required><textarea rows="3" placeholder="Write your grocery list here"></textarea>
-<button class="btn" type="submit">Order on WhatsApp</button><p class="note"></p></form></div></section>
-<footer>Local Daily Mart &middot; Demo website by Harivya Digital Solutions</footer>
-</body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreshKirana | Groceries in 30 Minutes</title><style>
+:root{--green:#1f7a4d;--green2:#2e9d66;--amber:#f5a623;--cream:#fbf8f2;--ink:#17251d;--muted:#6b7a70;--line:#e6e1d6}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,94%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.top{display:flex;align-items:center;gap:10px;height:62px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--green);white-space:nowrap}
+.brand .leaf{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,var(--green2),var(--green));color:#fff;display:grid;place-items:center;font-size:16px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0}
+.search input{border:0;background:none;outline:none;font:inherit;font-size:14px;width:100%}
+.cartbtn{position:relative;background:var(--green);color:#fff;border:0;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;cursor:pointer;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.cartbtn .count{background:#fff;color:var(--green);border-radius:20px;font-size:12px;padding:1px 7px;font-weight:800}
+.hero{background:linear-gradient(120deg,#144d31,#1f7a4d 60%,#2e9d66);color:#fff;padding:34px 0 30px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin-bottom:8px}
+.hero p{color:#dbeadf;font-size:15px;max-width:440px}
+.hero .badges{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap;font-size:12px}
+.hero .badges span{background:rgba(255,255,255,.14);padding:6px 12px;border-radius:20px}
+.offer{background:var(--amber);color:#3a2600;text-align:center;padding:9px;font-weight:700;font-size:13px;letter-spacing:.3px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 14px}
+.sec-head h2{font-size:20px}.sec-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;transition:.2s}
+.card:hover{box-shadow:0 12px 26px rgba(31,122,77,.12);transform:translateY(-3px)}
+.card .thumb{font-size:40px;text-align:center;padding:14px 0;background:var(--cream);border-radius:10px;margin-bottom:8px}
+.card h3{font-size:14px;margin-bottom:2px}.card .unit{font-size:11px;color:var(--muted);margin-bottom:8px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.card .price{font-weight:800;font-size:15px}.card .price s{color:#b5b0a4;font-weight:400;font-size:11px;margin-left:4px}
+.add{background:var(--green);color:#fff;border:0;border-radius:8px;width:30px;height:30px;font-size:18px;font-weight:700;cursor:pointer}
+.add:hover{background:var(--green2)}
+.drawer{position:fixed;top:0;right:-100%;width:min(360px,88%);height:100%;background:#fff;z-index:200;box-shadow:-20px 0 60px rgba(0,0,0,.25);transition:right .3s;display:flex;flex-direction:column}
+.drawer.open{right:0}.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.drawer .dh h3{font-size:17px}.drawer .dh button{background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted)}
+.items{flex:1;overflow:auto;padding:14px}.empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.line .q{display:flex;align-items:center;gap:8px}.line .q button{width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.dfoot{padding:16px;border-top:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}
+.checkout{width:100%;background:var(--green);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:700;font-size:15px;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150;opacity:0;pointer-events:none;transition:.3s}.overlay.open{opacity:1;pointer-events:auto}
+footer{background:#12402a;color:#bcd4c6;text-align:center;padding:26px;font-size:12px;margin-top:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--green);color:#fff;padding:11px 20px;border-radius:10px;font-size:13px;transition:.35s;z-index:250}.toast.show{transform:translateX(-50%) translateY(0)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.brand span.name{display:none}.top{height:58px}}
+</style></head><body>
+<header><div class="wrap top">
+<a class="brand" href="#"><span class="leaf">🌿</span><span class="name">FreshKirana</span></a>
+<div class="search">🔍<input placeholder="Search groceries…"></div>
+<button class="cartbtn" onclick="openCart()">🛒<span class="count" id="cnt">0</span></button>
+</div></header>
+<div class="offer">⚡ Free delivery on orders above ₹499 &middot; 30-minute express</div>
+<section class="hero"><div class="wrap">
+<h1>Fresh groceries,<br>delivered in 30 minutes.</h1>
+<p>Daily essentials, fruits, vegetables and more — at your doorstep, fresh every morning.</p>
+<div class="badges"><span>✅ 100% fresh</span><span>🚚 Same-day</span><span>💰 Best prices</span></div>
+</div></section>
+<div class="wrap">
+<div class="cats" id="cats"></div>
+<div class="sec-head"><h2 id="catTitle">All Products</h2><small>Sample catalogue</small></div>
+<div class="grid" id="grid"></div>
+</div>
+<footer>FreshKirana demo &middot; Sample catalogue &middot; Built by Harivya Digital Solutions</footer>
+<div class="overlay" id="ov" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+<div class="dh"><h3>Your Cart</h3><button onclick="closeCart()">&times;</button></div>
+<div class="items" id="items"><div class="empty">Your cart is empty 🛒</div></div>
+<div class="dfoot"><div class="total"><span>Total</span><span id="total">₹0</span></div><button class="checkout" onclick="checkout()">Checkout</button></div>
+</div>
+<div class="toast" id="toast">Added to cart</div>
+<script>
+var P=[
+{n:"Bananas",u:"1 dozen",p:49,o:60,e:"🍌",c:"Fruits"},
+{n:"Red Apples",u:"1 kg",p:129,o:160,e:"🍎",c:"Fruits"},
+{n:"Alphonso Mango",u:"1 kg",p:199,o:0,e:"🥭",c:"Fruits"},
+{n:"Tomatoes",u:"1 kg",p:39,o:50,e:"🍅",c:"Vegetables"},
+{n:"Onions",u:"1 kg",p:35,o:0,e:"🧅",c:"Vegetables"},
+{n:"Potatoes",u:"1 kg",p:30,o:42,e:"🥔",c:"Vegetables"},
+{n:"Milk",u:"500 ml",p:32,o:0,e:"🥛",c:"Dairy"},
+{n:"Paneer",u:"200 g",p:85,o:99,e:"🧀",c:"Dairy"},
+{n:"Curd",u:"400 g",p:45,o:0,e:"🥣",c:"Dairy"},
+{n:"Basmati Rice",u:"1 kg",p:110,o:135,e:"🍚",c:"Staples"},
+{n:"Toor Dal",u:"1 kg",p:140,o:0,e:"🫘",c:"Staples"},
+{n:"Sunflower Oil",u:"1 L",p:135,o:160,e:"🛢️",c:"Staples"},
+{n:"Potato Chips",u:"52 g",p:20,o:0,e:"🍟",c:"Snacks"},
+{n:"Biscuits",u:"200 g",p:40,o:50,e:"🍪",c:"Snacks"},
+{n:"Green Tea",u:"25 bags",p:180,o:0,e:"🍵",c:"Beverages"},
+{n:"Orange Juice",u:"1 L",p:99,o:120,e:"🧃",c:"Beverages"}
+];
+var cats=["All","Fruits","Vegetables","Dairy","Staples","Snacks","Beverages"],cur="All",cart={};
+function renderCats(){var el=document.getElementById("cats");el.innerHTML="";cats.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c===cur?" active":"");b.textContent=c;b.onclick=function(){cur=c;renderCats();render()};el.appendChild(b)})}
+function render(){document.getElementById("catTitle").textContent=cur==="All"?"All Products":cur;var g=document.getElementById("grid");g.innerHTML="";
+P.filter(function(x){return cur==="All"||x.c===cur}).forEach(function(x){var i=P.indexOf(x);var d=document.createElement("div");d.className="card";
+d.innerHTML='<div class="thumb">'+x.e+'</div><h3>'+x.n+'</h3><div class="unit">'+x.u+'</div><div class="row"><span class="price">₹'+x.p+(x.o?'<s>₹'+x.o+'</s>':'')+'</span><button class="add" onclick="add('+i+')">+</button></div>';
+g.appendChild(d)})}
+function add(i){cart[i]=(cart[i]||0)+1;update();toast(P[i].n+" added");}
+function change(i,d){if(!cart[i])return;cart[i]+=d;if(cart[i]<=0)delete cart[i];update();}
+function update(){var t=0,c=0,it=document.getElementById("items");it.innerHTML="";var keys=Object.keys(cart);
+if(!keys.length){it.innerHTML='<div class="empty">Your cart is empty 🛒</div>';}
+keys.forEach(function(k){var x=P[k];t+=x.p*cart[k];c+=cart[k];
+it.innerHTML+='<div class="line"><div><b>'+x.n+'</b><br><small style="color:#6b7a70">₹'+x.p+' × '+cart[k]+'</small></div><div class="q"><button onclick="change('+k+',-1)">-</button><span>'+cart[k]+'</span><button onclick="change('+k+',1)">+</button></div></div>'});
+document.getElementById("total").textContent="₹"+t;document.getElementById("cnt").textContent=c;}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("open")}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("open")}
+function checkout(){if(!Object.keys(cart).length){toast("Cart is empty");return}toast("Order placed! (demo)");cart={};update();closeCart()}
+var tt;function toast(m){var e=document.getElementById("toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("show")},2000)}
+renderCats();render();update();
+</script></body></html>
