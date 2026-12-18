@@ -150,3 +150,36 @@ At the start of every new session:
 4. Continue from Current Priorities without re-asking settled questions.
 
 This file is the durable source of truth. Update it whenever a major decision, project, or priority changes.
+
+
+## 12. Tool Routing Strategy
+
+Goal: maximum quality and speed with the available tools.
+
+| Tool | Best Use | Avoid |
+|---|---|---|
+| Perplexity | Research, current information, competitor analysis, citations, strategy | Long code generation |
+| Claude | Architecture, long-form writing, code review, complex reasoning | Real-time facts |
+| ChatGPT Free | Brainstorming, alternate ideas, quick drafts, explanations | Very long context work |
+| Local Ollama | Private data, bulk drafts, repetitive transformations, offline work | Hard reasoning, complex coding |
+| Lovable | Fast UI prototypes, React apps, landing page experiments | Simple static sites |
+| Vennela | Orchestration, memory, task routing, approvals | Doing everything itself |
+
+### Routing Rules
+
+- One primary owner per task. Another tool only as reviewer when risk is high.
+- Never ask multiple tools the same question.
+- Static business websites use single-file HTML, not Lovable.
+- Demo builds use one strong model to keep styling consistent.
+- Local models handle repetitive and private work to save cloud limits.
+- Free-tier context limits require splitting long documents into chunks.
+- Research goes to Perplexity. Execution goes to Claude or local models.
+
+### Default Stack
+
+- Research: Perplexity
+- Architecture and complex code: Claude
+- Bulk and private work: Ollama local
+- UI experiments: Lovable
+- Second opinion: ChatGPT Free
+- Coordination and memory: Vennela
