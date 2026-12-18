@@ -47,6 +47,11 @@ footer{background:#12402a;color:#bcd4c6;text-align:center;padding:26px;font-size
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:560px){.brand span.name{display:none}.top{height:58px}}
+
+/* REAL IMAGES */
+.hero{background:linear-gradient(120deg,rgba(20,77,49,.85),rgba(46,157,102,.72)),url('assets/hero.jpg') center/cover no-repeat!important}
+.card .thumb{padding:0!important;overflow:hidden}
+.card .thumb img{width:100%;height:96px;object-fit:cover;display:block}
 </style></head><body>
 <header><div class="wrap top">
 <a class="brand" href="#"><span class="leaf">🌿</span><span class="name">FreshKirana</span></a>
@@ -93,6 +98,12 @@ var P=[
 ];
 var cats=["All","Fruits","Vegetables","Dairy","Staples","Snacks","Beverages"],cur="All",cart={};
 function renderCats(){var el=document.getElementById("cats");el.innerHTML="";cats.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c===cur?" active":"");b.textContent=c;b.onclick=function(){cur=c;renderCats();render()};el.appendChild(b)})}
+
+function thumb(x){var n=x.n.toLowerCase(),s='store.jpg';
+if(/apple|banana|orange|mango|grape|fruit|lemon|pomegranate/.test(n))s='fruits.jpg';
+else if(/tomato|onion|potato|carrot|spinach|veg|cucumber|chilli|brinjal/.test(n))s='vegetables.jpg';
+else if(/chip|snack|biscuit|namkeen|mixture|kurkure|chocolate/.test(n))s='snacks.jpg';
+return '<img src="assets/'+s+'" alt="">';}
 function render(){document.getElementById("catTitle").textContent=cur==="All"?"All Products":cur;var g=document.getElementById("grid");g.innerHTML="";
 P.filter(function(x){return cur==="All"||x.c===cur}).forEach(function(x){var i=P.indexOf(x);var d=document.createElement("div");d.className="card";
 d.innerHTML='<div class="thumb">'+x.e+'</div><h3>'+x.n+'</h3><div class="unit">'+x.u+'</div><div class="row"><span class="price">₹'+x.p+(x.o?'<s>₹'+x.o+'</s>':'')+'</span><button class="add" onclick="add('+i+')">+</button></div>';
