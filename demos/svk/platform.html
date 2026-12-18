@@ -49,9 +49,18 @@ footer{text-align:center;padding:26px;color:#8fa1b7;font-size:12px;border-top:1p
 @media(max-width:720px){
  .wrap{width:94%}.grid,.g3,.kpis{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 1fr}
  .panel{overflow-x:auto}table{font-size:11px}img{max-width:100%}
- .brand{font-size:16px}
+ .topbar .wrap{flex-wrap:nowrap}.brand{font-size:15px;white-space:nowrap}.brand small{display:none}.logo{width:30px;height:30px;font-size:12px}
+ .topbar .btn{padding:8px 12px;font-size:12px;white-space:nowrap;flex-shrink:0}
 }
-</style></head><body>
+</style><style>
+.flow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.node{position:relative;background:linear-gradient(160deg,#173350,#102740);border:1px solid rgba(200,162,74,.45);border-radius:10px;padding:12px 18px;font-size:13.5px;color:#eef4fb;font-weight:600;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:.25s;overflow:hidden}
+.node::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold),var(--gold2))}
+.node:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 26px rgba(200,162,74,.22)}
+.arrow{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(200,162,74,.14);border:1px solid rgba(200,162,74,.45);color:var(--gold);font-size:15px;flex-shrink:0}
+@media(max-width:640px){.flow{justify-content:flex-start}}
+</style>
+</head><body>
 <div class="ribbon">SVK Digital Business Platform &middot; Demo &middot; Sample Data</div>
 <div class="topbar"><div class="wrap">
 <div class="brand"><span class="logo">SVK</span><span>Digital Platform<small>CRM &middot; AUTOMATION &middot; AI</small></span></div>
