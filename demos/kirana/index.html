@@ -106,7 +106,7 @@ else if(/chip|snack|biscuit|namkeen|mixture|kurkure|chocolate/.test(n))s='snacks
 return '<img src="assets/'+s+'" alt="">';}
 function render(){document.getElementById("catTitle").textContent=cur==="All"?"All Products":cur;var g=document.getElementById("grid");g.innerHTML="";
 P.filter(function(x){return cur==="All"||x.c===cur}).forEach(function(x){var i=P.indexOf(x);var d=document.createElement("div");d.className="card";
-d.innerHTML='<div class="thumb">'+x.e+'</div><h3>'+x.n+'</h3><div class="unit">'+x.u+'</div><div class="row"><span class="price">₹'+x.p+(x.o?'<s>₹'+x.o+'</s>':'')+'</span><button class="add" onclick="add('+i+')">+</button></div>';
+d.innerHTML='<div class="thumb">'+thumb(x)+'</div><h3>'+x.n+'</h3><div class="unit">'+x.u+'</div><div class="row"><span class="price">₹'+x.p+(x.o?'<s>₹'+x.o+'</s>':'')+'</span><button class="add" onclick="add('+i+')">+</button></div>';
 g.appendChild(d)})}
 function add(i){cart[i]=(cart[i]||0)+1;update();toast(P[i].n+" added");}
 function change(i,d){if(!cart[i])return;cart[i]+=d;if(cart[i]<=0)delete cart[i];update();}

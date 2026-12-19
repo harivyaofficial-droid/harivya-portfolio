@@ -43,10 +43,54 @@ footer{background:#5c1616;color:#e8cfc8;text-align:center;padding:26px;font-size
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:560px){.brand span.name{display:none}.top{height:58px}}
+
+/* REAL IMAGES */
+.hero{background:linear-gradient(120deg,rgba(92,22,22,.88),rgba(168,35,35,.7)),url('assets/hero.jpg') center/cover no-repeat!important}
+.card .thumb{padding:0!important;overflow:hidden}
+.card .thumb img{width:100%;height:96px;object-fit:cover;display:block}
+
+/* CART + PAYMENT */
+.ctl{display:inline-flex;align-items:center}
+.addbtn{background:var(--red,#a82323);color:#fff;border:0;border-radius:8px;padding:7px 16px;font-weight:700;font-size:13px;cursor:pointer}
+.addbtn:hover{opacity:.9}
+.qs{display:inline-flex;align-items:center;gap:8px;background:var(--red,#a82323);color:#fff;border-radius:8px;padding:3px 6px}
+.qs button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:6px;width:24px;height:24px;font-weight:800;cursor:pointer}
+.qs b{min-width:16px;text-align:center;font-size:13px}
+.pm-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:400;display:none;align-items:center;justify-content:center;padding:14px}
+.pm-ov.open{display:flex}
+.pm{background:#fff;border-radius:16px;width:min(440px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.pm h3{font-size:19px;margin-bottom:4px}
+.pm .sub{font-size:12px;color:#8a6f68;margin-bottom:14px}
+.pm label{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}
+.pm input,.pm textarea{width:100%;border:1px solid #e6d6d0;border-radius:9px;padding:10px 12px;font:inherit;font-size:14px;outline:none}
+.pm input:focus,.pm textarea:focus{border-color:var(--red,#a82323)}
+.pm .sum{background:#fdf1ec;border-radius:10px;padding:10px 12px;margin:12px 0;font-size:13px}
+.pm .sum div{display:flex;justify-content:space-between;padding:2px 0}
+.pm .sum .tot{font-weight:800;border-top:1px dashed #d9b8ad;margin-top:5px;padding-top:6px;font-size:15px}
+.pm .opt{display:flex;gap:10px;align-items:center;border:1px solid #e6d6d0;border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer;font-weight:600;font-size:14px}
+.pm .opt.sel{border-color:var(--red,#a82323);background:#fdf1ec}
+.pm .opt input{width:auto}
+.pm .cta{width:100%;background:var(--red,#a82323);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px}
+.pm .ghost{width:100%;background:none;border:0;color:#8a6f68;font-size:13px;cursor:pointer;margin-top:8px}
+.pm .err{color:#b3261e;font-size:12px;margin-top:6px;min-height:14px}
+.pm .demo{font-size:11px;color:#8a6f68;text-align:center;margin-top:10px}
+.pm .row2{display:flex;gap:10px}.pm .row2>div{flex:1}
+.pm .center{text-align:center;padding:14px 0}
+.pm .big{font-size:54px}
+.spin{width:44px;height:44px;border:4px solid #f0d9d3;border-top-color:var(--red,#a82323);border-radius:50%;margin:18px auto;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* UPI QR */
+.tabs{display:flex;gap:6px;margin:10px 0 4px}
+.tabs button{flex:1;background:#fff;border:1px solid #e6d6d0;border-radius:9px;padding:9px;font-weight:700;font-size:13px;cursor:pointer;color:#8a6f68}
+.tabs button.on{background:var(--red,#a82323);border-color:var(--red,#a82323);color:#fff}
+.qrbox{text-align:center;padding:10px 0 2px}
+.qrbox img{border:1px solid #e6d6d0;border-radius:12px;padding:6px;background:#fff}
+.qrbox .sub{margin:8px 0 0}
 </style></head><body>
 <header><div class="wrap top">
 <a class="brand" href="#"><span class="mark">🍗</span><span class="name">FreshCut</span></a>
-<button class="cartbtn" onclick="openCart()">🛒<span class="count" id="cnt">0</span></button>
+<button class="cartbtn" onclick="openCart()">🛒<span class="ctxt">Cart</span><span class="count" id="cnt">0</span></button>
 </div></header>
 <div class="offer">🔥 Fresh cut daily &middot; Free cleaning &amp; cutting &middot; Delivery in 90 minutes</div>
 <section class="hero"><div class="wrap">
@@ -87,13 +131,31 @@ var P=[
 ];
 var cats=["All","Chicken","Mutton","Eggs","Marinades","Combos"],cur="All",cart={};
 function renderCats(){var el=document.getElementById("cats");el.innerHTML="";cats.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c===cur?" active":"");b.textContent=c;b.onclick=function(){cur=c;renderCats();render()};el.appendChild(b)})}
+
+function thumb(x){var n=x.n.toLowerCase(),s='raw.jpg';
+if(/tikka|marinat/.test(n))s='tikka.jpg';
+else if(/bbq|combo|family/.test(n))s='bbq.jpg';
+else if(/mutton.*(keema|mince)/.test(n))s='mkeema.jpg';
+else if(/keema|mince/.test(n))s='keema.jpg';
+else if(/chop/.test(n))s='chops.jpg';
+else if(/country|desi/.test(n))s='country.jpg';
+else if(/egg/.test(n))s='eggs.jpg';
+else if(/whole|full/.test(n))s='whole.jpg';
+else if(/biryani|masala|curry|fry|ready|cooked|grill|tandoori|kebab/.test(n))s='biryani.jpg';
+else if(/boneless|breast|fillet/.test(n))s='boneless.jpg';
+else if(/wing|lollipop/.test(n))s='wings.jpg';
+else if(/leg|drumstick|thigh/.test(n))s='legs.jpg';
+return '<img src="assets/'+s+'" alt="">';}
+
+function ctl(i){var n=cart[i]||0;return n?'<div class="qs"><button onclick="change('+i+',-1)">&minus;</button><b>'+n+'</b><button onclick="change('+i+',1)">+</button></div>':'<button class="addbtn" onclick="add('+i+')">Add</button>';}
+function refreshCtl(){var els=document.querySelectorAll(".ctl");for(var k=0;k<els.length;k++){els[k].innerHTML=ctl(els[k].getAttribute("data-i"))}}
 function render(){document.getElementById("catTitle").textContent=cur==="All"?"All Products":cur;var g=document.getElementById("grid");g.innerHTML="";
 P.filter(function(x){return cur==="All"||x.c===cur}).forEach(function(x){var i=P.indexOf(x);var d=document.createElement("div");d.className="card";
-d.innerHTML='<div class="thumb">'+x.e+'</div><h3>'+x.n+'</h3><div class="unit">'+x.u+'</div><div class="row"><span class="price">₹'+x.p+(x.o?'<s>₹'+x.o+'</s>':'')+'</span><button class="add" onclick="add('+i+')">+</button></div>';
+d.innerHTML='<div class="thumb">'+thumb(x)+'</div><h3>'+x.n+'</h3><div class="unit">'+x.u+'</div><div class="row"><span class="price">₹'+x.p+(x.o?'<s>₹'+x.o+'</s>':'')+'</span><span class="ctl" data-i="'+i+'">'+ctl(i)+'</span></div>';
 g.appendChild(d)})}
 function add(i){cart[i]=(cart[i]||0)+1;update();toast(P[i].n+" added");}
 function change(i,d){if(!cart[i])return;cart[i]+=d;if(cart[i]<=0)delete cart[i];update();}
-function update(){var t=0,c=0,it=document.getElementById("items");it.innerHTML="";var keys=Object.keys(cart);
+function update(){setTimeout(refreshCtl,0);var t=0,c=0,it=document.getElementById("items");it.innerHTML="";var keys=Object.keys(cart);
 if(!keys.length){it.innerHTML='<div class="empty">Your cart is empty 🛒</div>';}
 keys.forEach(function(k){var x=P[k];t+=x.p*cart[k];c+=cart[k];
 it.innerHTML+='<div class="line"><div><b>'+x.n+'</b><br><small style="color:#8a6f68">₹'+x.p+' × '+cart[k]+'</small></div><div class="q"><button onclick="change('+k+',-1)">-</button><span>'+cart[k]+'</span><button onclick="change('+k+',1)">+</button></div></div>'});
@@ -103,4 +165,79 @@ function closeCart(){document.getElementById("drawer").classList.remove("open");
 function checkout(){if(!Object.keys(cart).length){toast("Cart is empty");return}toast("Order placed! (demo)");cart={};update();closeCart()}
 var tt;function toast(m){var e=document.getElementById("toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("show")},2000)}
 renderCats();render();update();
-</script></body></html>
+</script>
+<div class="pm-ov" id="pmOv"><div class="pm" id="pm"></div></div>
+<script>
+var RZP_KEY="";var COD_ENABLED=false;
+var ord={name:"",phone:"",addr:"",method:"upi"};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function sub(){var t=0;for(var k in cart)t+=P[k].p*cart[k];return t}
+function fee(){return sub()>=499?0:40}
+function grand(){return sub()+fee()}
+function sumHTML(){var h='<div class="sum">';for(var k in cart){h+='<div><span>'+esc(P[k].n)+' x '+cart[k]+'</span><span>\u20b9'+(P[k].p*cart[k])+'</span></div>'}
+h+='<div><span>Delivery</span><span>'+(fee()?'\u20b9'+fee():'FREE')+'</span></div><div class="tot"><span>Total</span><span>\u20b9'+grand()+'</span></div></div>';return h}
+function pmShow(h){document.getElementById("pm").innerHTML=h;document.getElementById("pmOv").classList.add("open")}
+function pmHide(){document.getElementById("pmOv").classList.remove("open")}
+function checkout(){if(!Object.keys(cart).length){toast("Cart is empty");return}closeCart();step1()}
+function step1(){pmShow('<h3>Delivery details</h3><div class="sub">Step 1 of 2</div>'+sumHTML()+
+'<label>Full name</label><input id="fn" value="'+esc(ord.name)+'" placeholder="Your name">'+
+'<label>Mobile number</label><input id="fp" value="'+esc(ord.phone)+'" placeholder="10-digit number" maxlength="10" inputmode="numeric">'+
+'<label>Delivery address</label><textarea id="fa" rows="2" placeholder="House no, street, area">'+esc(ord.addr)+'</textarea>'+
+'<div class="err" id="e1"></div><button class="cta" onclick="go2()">Continue to payment</button><button class="ghost" onclick="pmHide()">Back to shop</button>')}
+function go2(){var n=document.getElementById("fn").value.trim(),p=document.getElementById("fp").value.trim(),a=document.getElementById("fa").value.trim(),e=document.getElementById("e1");
+if(n.length<2){e.textContent="Enter your name";return}if(!/^[6-9]\d{9}$/.test(p)){e.textContent="Enter a valid 10-digit mobile number";return}if(a.length<5){e.textContent="Enter delivery address";return}
+ord.name=n;ord.phone=p;ord.addr=a;step2()}
+function step2(){pmShow('<h3>Payment</h3><div class="sub">Step 2 of 2 &middot; Pay \u20b9'+grand()+'</div>'+
+'<label class="opt" id="o_upi" onclick="pick(\'upi\')"><input type="radio" name="m"> UPI</label>'+
+'<label class="opt" id="o_card" onclick="pick(\'card\')"><input type="radio" name="m"> Credit / Debit card</label>'+
+'<label class="opt" id="o_cod" onclick="if(COD_ENABLED)pick(\'cod\')" style="'+(COD_ENABLED?'':'opacity:.5;cursor:not-allowed')+'"><input type="radio" name="m" '+(COD_ENABLED?'':'disabled')+'> Cash on delivery'+(COD_ENABLED?'':' <small style="margin-left:auto;color:#8a6f68">Coming soon</small>')+'</label>'+
+'<div id="pf"></div><div class="err" id="e2"></div><button class="cta" onclick="pay()">Pay \u20b9'+grand()+'</button><button class="ghost" onclick="step1()">Back</button>'+
+'<div class="demo">Demo checkout &middot; no real money is charged</div>');pick(ord.method)}
+function pick(m){if(m==="cod"&&!COD_ENABLED)m="upi";ord.method=m;["upi","card","cod"].forEach(function(x){document.getElementById("o_"+x).classList.toggle("sel",x===m);document.querySelector("#o_"+x+" input").checked=(x===m)});
+var f=document.getElementById("pf");
+if(m==="upi")upiUI();
+else if(m==="card")f.innerHTML='<label>Card number</label><input id="cn" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" oninput="this.value=this.value.replace(/\\D/g,\'\').replace(/(.{4})/g,\'$1 \').trim()"><div class="row2"><div><label>Expiry</label><input id="ce" placeholder="MM/YY" maxlength="5"></div><div><label>CVV</label><input id="cv" placeholder="123" maxlength="4" type="password" inputmode="numeric"></div></div>';
+else f.innerHTML='<div class="sub" style="margin-top:10px">Pay in cash when your order arrives.</div>'}
+function pay(){var m=ord.method,e=document.getElementById("e2");e.textContent="";
+if(m==="upi"&&ord.qr){payQR();return}if(m==="upi"){var u=document.getElementById("upi").value.trim();if(!/^[\w.\-]{2,}@[\w]{2,}$/.test(u)){e.textContent="Enter a valid UPI ID";return}ord.upi=u}
+if(m==="card"){var cn=document.getElementById("cn").value.replace(/\s/g,""),ce=document.getElementById("ce").value,cv=document.getElementById("cv").value;
+if(cn.length<15){e.textContent="Enter a valid card number";return}if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(ce)){e.textContent="Expiry must be MM/YY";return}if(cv.length<3){e.textContent="Enter CVV";return}}
+if(m!=="cod"&&RZP_KEY){openRzp();return}
+pmShow('<div class="center"><div class="spin"></div><h3>Processing payment...</h3><div class="sub">Please do not close this window</div></div>');
+setTimeout(function(){if(m==="upi"&&/^failure@/i.test(ord.upi||"")){fail()}else{ok("")}},1800)}
+function ok(pid){var id="FC"+Math.floor(100000+Math.random()*900000),h='<div class="center"><div class="big">\u2705</div><h3>'+(ord.method==="cod"?"Order confirmed":"Payment successful")+'</h3><div class="sub">Order #'+id+(pid?' &middot; '+esc(pid):'')+'</div></div>'+sumHTML()+
+'<div class="sub">Delivering to <b>'+esc(ord.name)+'</b>, '+esc(ord.addr)+'<br>Payment: '+(ord.method==="cod"?"Cash on delivery":ord.method.toUpperCase())+' &middot; Arrives in about 45 min</div><button class="cta" onclick="pmHide()">Done</button><div class="demo">Demo order &middot; no real payment</div>';
+cart={};update();pmShow(h)}
+function fail(){pmShow('<div class="center"><div class="big">\u274c</div><h3>Payment failed</h3><div class="sub">Your bank declined the request. You were not charged.</div></div><button class="cta" onclick="step2()">Try again</button><button class="ghost" onclick="pmHide()">Cancel</button>')}
+function openRzp(){var go=function(){var r=new Razorpay({key:RZP_KEY,amount:grand()*100,currency:"INR",name:"FreshCut",description:"Chicken order",prefill:{name:ord.name,contact:ord.phone},handler:function(x){ok(x.razorpay_payment_id)},modal:{ondismiss:function(){step2()}}});r.open()};
+if(window.Razorpay)go();else{var s=document.createElement("script");s.src="https://checkout.razorpay.com/v1/checkout.js";s.onload=go;document.head.appendChild(s)}}
+</script>
+
+<script>
+var UPI_VPA="freshcut@demo";
+function upiUI(){var f=document.getElementById("pf");
+f.innerHTML='<div class="tabs"><button id="t_id" onclick="setQR(false)">UPI ID</button><button id="t_qr" onclick="setQR(true)">Scan QR</button></div><div id="upiBody"></div>';setQR(!!ord.qr)}
+function setQR(q){ord.qr=q;document.getElementById("t_id").classList.toggle("on",!q);document.getElementById("t_qr").classList.toggle("on",q);
+var b=document.getElementById("upiBody");
+if(!q){b.innerHTML='<label>UPI ID</label><input id="upi" placeholder="name@bank">';return}
+var link="upi://pay?pa="+UPI_VPA+"&pn=FreshCut&am="+grand()+".00&cu=INR&tn=FreshCut%20order";
+b.innerHTML='<div class="qrbox"><img alt="UPI QR code" width="200" height="200" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data='+encodeURIComponent(link)+'"><div class="sub">Scan with PhonePe, Google Pay, Paytm or any UPI app, then tap <b>Pay</b> below.</div><div class="sub"><b>Demo QR</b> &middot; placeholder payee, no real payment</div></div>'}
+var qrT=null;
+function pmClose(){clearTimeout(qrT);document.getElementById("pmOv").classList.remove("open")}
+function qrPaid(){clearTimeout(qrT);pmShow('<div class="center"><div class="spin"></div><h3>Confirming payment...</h3></div>');setTimeout(function(){ok("")},1200)}
+function payQR(){ord.upi="";clearTimeout(qrT);
+var bs="display:block;width:100%;margin-top:10px;padding:12px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;";
+pmShow('<div class="center"><div class="spin"></div><h3>Waiting for payment...</h3><div class="sub">'+(ord.qr?'Scan the QR and pay in your UPI app.':'Approve the request in your UPI app.')+' Order is placed only after payment is received.</div></div><button style="'+bs+'background:var(--red);color:#fff;border:0" onclick="qrPaid()">Demo: Mark as paid</button><button style="'+bs+'background:#fff;color:#8a6f68;border:1px solid #e6d6d0" onclick="pmClose()">Cancel</button>');
+qrT=setTimeout(function(){pmShow('<div class="center"><div class="big">\u26A0\uFE0F</div><h3>Payment not received</h3><div class="sub">Your order was not placed. Please try again.</div></div><button style="'+bs+'background:var(--red);color:#fff;border:0" onclick="pmClose()">Try again</button>')},120000)}
+</script>
+
+<script>
+var _payOrig=pay;
+pay=function(){
+if(ord.method==="upi"&&!ord.qr){
+var e=document.getElementById("e2"),el=document.getElementById("upi"),u=el?el.value.trim():"";
+if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(u)){e.textContent="Enter a valid UPI ID (e.g. name@bank)";return}
+e.textContent="";ord.upi=u;payQR();return}
+_payOrig()};
+</script>
+</body></html>
