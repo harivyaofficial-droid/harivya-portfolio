@@ -34,7 +34,7 @@ footer{background:#2a1a14;color:#d8c9b8;text-align:center;padding:22px;font-size
 <section id="reviews"><h2>What Guests Say</h2><div class="grid2"><div class="card"><div class="stars">★★★★★</div><p>The dum biryani is the best in town. Perfect spice and generous portions.</p><b>Sravani K.</b></div><div class="card"><div class="stars">★★★★★</div><p>Apollo fish and Gongura mutton were outstanding. Staff was very courteous.</p><b>Ravi T.</b></div><div class="card"><div class="stars">★★★★☆</div><p>Great family restaurant. Delivery was fast and the food arrived hot.</p><b>Lakshmi P.</b></div></div></section>
 <section id="contact"><h2>Visit Us</h2><div class="card"><p><b>Abhiruchi Restaurant</b><br>Main Road, Your City</p><p>Open daily 11:00 AM to 11:00 PM<br>Phone: +91 70136 53695</p></div></section>
 <footer>Abhiruchi Restaurant demo by Harivya. Orders and reservations are stored in this browser only.</footer>
-<div id="drawer"><div id="dh"><b>Your Order</b><button id="dx">×</button></div><div id="db"></div></div>
+<div id="pm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;align-items:center;justify-content:center"><div class="card" style="width:min(360px,92%)" id="pmb"></div></div><div id="drawer"><div id="dh"><b>Your Order</b><button id="dx">×</button></div><div id="db"></div></div>
 <script>
 var M=[["Chilli Chicken","Starters",220,0,"Crispy chicken tossed in a spicy sauce"],["Chicken 65","Starters",210,0,"Classic South Indian fried chicken"],["Apollo Fish","Starters",260,0,"Fish fry with curry leaf and chilli"],["Paneer Tikka","Starters",200,1,"Tandoor grilled paneer with spices"],["Gobi Manchurian","Starters",160,1,"Crisp cauliflower in Indo-Chinese sauce"],
 ["Chicken Dum Biryani","Biryani",240,0,"Slow cooked basmati with tender chicken"],["Mutton Biryani","Biryani",320,0,"Rich dum biryani with juicy mutton"],["Egg Biryani","Biryani",180,0,"Fragrant biryani with spiced boiled eggs"],["Veg Biryani","Biryani",170,1,"Mixed vegetables in aromatic rice"],["Guntur Biryani","Biryani",260,0,"Fiery Guntur style biryani with bold spices"],["Ulavacharu Biryani","Biryani",280,0,"Biryani with traditional horse gram ulavacharu"],["Prawns Biryani","Biryani",340,0,"Dum biryani layered with fresh prawns"],["Fish Biryani","Biryani",300,0,"Aromatic biryani with spiced fish pieces"],["Mandi","Biryani",350,0,"Arabian style rice with slow cooked tender meat"],
@@ -53,7 +53,7 @@ $("menu").innerHTML=h||"<p>No dishes found.</p>"}
 function drawer(){var t=tot(),h="";$("cc").textContent=t.c;
 if(!t.c){h='<p>Your cart is empty.</p>'}else{for(var k in cart){h+='<div class="ln"><span>'+M[k].n+' x '+cart[k]+'</span><b>₹'+M[k].p*cart[k]+'</b></div>'}
 h+='<div class="tot"><div class="ln"><span>Subtotal</span><span>₹'+t.s+'</span></div><div class="ln"><span>GST 5%</span><span>₹'+t.g+'</span></div><div class="ln"><b>Total</b><b>₹'+(t.s+t.g)+'</b></div></div>';
-h+='<form id="of"><input id="on" placeholder="Your name"><input id="op" placeholder="Phone number"><select id="ot"><option>Dine-in</option><option>Takeaway</option><option>Delivery</option></select><input id="otb" placeholder="Table number"><input id="oa" placeholder="Delivery address" style="display:none"><button class="btn" type="submit" style="width:100%;margin-top:6px">Place order</button></form>'}
+h+='<form id="of"><input id="on" placeholder="Your name"><input id="op" placeholder="Phone number"><select id="ot"><option>Dine-in</option><option>Takeaway</option><option>Delivery</option></select><input id="otb" placeholder="Table number"><input id="oa" placeholder="Delivery address" style="display:none"><select id="opm"><option value="online">Pay online (UPI / Card)</option><option value="later">Pay at restaurant / cash on delivery</option></select><button class="btn" type="submit" style="width:100%;margin-top:6px">Place order</button></form>'}
 $("db").innerHTML=h+dmsg}
 function refresh(){menu();drawer()}
 function save(k,v){var L=[];try{L=JSON.parse(localStorage.getItem(k))||[]}catch(e){}L.unshift(v);localStorage.setItem(k,JSON.stringify(L))}
@@ -71,12 +71,13 @@ if(!n||!/^\d{10}$/.test(p)){dmsg='<div class="msg err">Enter your name and a 10 
 if(ty==="Dine-in"&&!tb){dmsg='<div class="msg err">Enter your table number.</div>';drawer();return}
 if(ty==="Delivery"&&!ad){dmsg='<div class="msg err">Enter your delivery address.</div>';drawer();return}
 var t=tot(),id="AB"+Math.floor(1000+Math.random()*9000),items=[];for(var k in cart)items.push({n:M[k].n,q:cart[k],p:M[k].p});
-save("ab_orders",{id:id,t:Date.now(),name:n,phone:p,type:ty,table:tb,address:ad,items:items,total:t.s+t.g,status:"New"});
-cart={};dmsg='<div class="msg">Order '+id+' placed! We will start preparing it now.</div>';refresh();return}
+var pmv=$("opm").value,fin=function(pay,how){save("ab_orders",{id:id,t:Date.now(),name:n,phone:p,type:ty,table:tb,address:ad,items:items,total:t.s+t.g,status:"New",pay:pay,payHow:how});cart={};dmsg='<div class="msg">Order '+id+' placed. '+(pay==="Paid"?"Payment received.":"Pay "+how+".")+' We will start preparing it now.</div>';refresh()};
+if(pmv==="online"){payModal(t.s+t.g,"Pay ₹"+(t.s+t.g)+" for order "+id,function(m){fin("Paid",m)})}else{fin("Unpaid",ty==="Delivery"?"cash on delivery":"at the restaurant")}return}
 if(e.target.id==="rf"){var rn=$("rn").value.trim(),rp=$("rp").value.trim(),rd=$("rd").value;
 if(!rn||!/^\d{10}$/.test(rp)||!rd){$("rm").innerHTML='<div class="msg err">Enter name, a 10 digit phone number and a date.</div>';return}
-var rid="RS"+Math.floor(1000+Math.random()*9000);save("ab_res",{id:rid,t:Date.now(),name:rn,phone:rp,date:rd,time:$("rt").value,guests:$("rg").value,status:"Pending"});
-$("rm").innerHTML='<div class="msg">Table request '+rid+' received for '+rd+' at '+$("rt").value+'. We will confirm shortly.</div>';e.target.reset();$("rt").value="19:30"}});
+var rid="RS"+Math.floor(1000+Math.random()*9000),rtv=$("rt").value,rgv=$("rg").value,fm=e.target;
+payModal(ADV,"Pay advance ₹"+ADV+" to book your table",function(m){save("ab_res",{id:rid,t:Date.now(),name:rn,phone:rp,date:rd,time:rtv,guests:rgv,status:"Confirmed",pay:"Paid",amount:ADV});
+$("rm").innerHTML='<div class="msg">Advance ₹'+ADV+' received. Table booking '+rid+' confirmed for '+rd+' at '+rtv+'. The advance is adjusted in your bill.</div>';fm.reset();$("rt").value="19:30"})}});
 $("rd").min=new Date().toISOString().slice(0,10);
 var PHONE="917013653695",CHANNEL="";
 function special(){var S;try{S=JSON.parse(localStorage.getItem("ab_special"))}catch(e){}
@@ -85,5 +86,17 @@ $("sp").innerHTML='<div style="color:#6b5a50;font-size:13px;margin-bottom:6px">'
 $("wo").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi Abhiruchi, I want to order today's special: "+S.items.join(", "));
 if(CHANNEL){$("wc").href=CHANNEL}else{$("wc").style.display="none"}}
 special();
+var ADV=200,payCb=null,payM="UPI";
+var UPI_ID="abhiruchi@demo",payAmt=0;
+function drawQR(){var q=$("pmq");if(!q)return;if(payM!=="UPI"){q.innerHTML="";return}
+var link="upi://pay?pa="+UPI_ID+"&pn=Abhiruchi&am="+payAmt+"&cu=INR&tn=Abhiruchi";
+q.innerHTML='<div style="text-align:center;margin:8px 0"><img alt="UPI QR code" width="170" height="170" src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data='+encodeURIComponent(link)+'"><div class="meta">Scan with any UPI app</div><button class="add" type="button" data-qp="1" style="width:100%">I have paid (demo)</button><div class="meta" style="margin-top:6px">or enter your UPI ID below</div></div>'}
+function payModal(amt,title,cb){payCb=cb;payM="UPI";payAmt=amt;$("pmb").innerHTML='<h3 style="margin:0 0 6px;color:var(--m)">'+title+'</h3><div class="msg" style="margin:0 0 8px;background:#fff1cf;color:#8a5a00">Demo payment. No real money is charged.</div><div class="tabs"><button data-pm="UPI" class="on">UPI</button><button data-pm="Card">Card</button></div><div id="pmq"></div><form id="pf"><input id="pmi" placeholder="UPI ID (e.g. name@upi)"><div id="pme"></div><button class="btn" type="submit" id="pmgo" style="width:100%;margin-top:8px">Pay ₹'+amt+'</button></form><button class="add" data-pmx="1" style="width:100%;margin-top:6px">Cancel</button>';$("pm").style.display="flex";drawQR()}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+if(d.pm){payM=d.pm;[].forEach.call(document.querySelectorAll("#pmb .tabs button"),function(x){x.classList.toggle("on",x.dataset.pm===payM)});$("pmi").placeholder=payM==="UPI"?"UPI ID (e.g. name@upi)":"Card number (demo 4111 1111 1111 1111)";drawQR()}
+if(d.qp){$("pm").style.display="none";var f=payCb;payCb=null;if(f)f("UPI QR");return}if(d.pmx){$("pm").style.display="none";payCb=null}});
+document.addEventListener("submit",function(e){if(e.target.id!=="pf")return;e.preventDefault();var v=$("pmi").value.trim();
+if(payM==="UPI"?v.indexOf("@")<1:v.replace(/\D/g,"").length<12){$("pme").innerHTML='<div class="msg err">Enter a valid '+(payM==="UPI"?"UPI ID":"card number")+'.</div>';return}
+var g=$("pmgo");g.disabled=true;g.textContent="Processing...";setTimeout(function(){$("pm").style.display="none";var f=payCb;payCb=null;if(f)f(payM)},1200)});
 tabs();refresh();
 </script></body></html>
