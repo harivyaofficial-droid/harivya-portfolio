@@ -26,7 +26,7 @@ function sv(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function today(t){return new Date(t).toDateString()===new Date().toDateString()}
 function getSp(){try{var s=JSON.parse(localStorage.getItem("ab_special"));if(s&&s.items)return s}catch(e){}return{date:new Date().toLocaleDateString(),items:["Guntur Biryani","Ulavacharu Biryani","Mandi"]}}
 function spText(){return "Today Special\n\n"+getSp().items.join("\n")+"\n"+PHONE}
-function nav(){var T=[["orders","Orders"],["res","Reservations"],["crm","Customers"],["promo","Promotions"],["special","Today's Special"]];
+function nav(){var T=[["orders","Orders"],["res","Reservations"],["crm","Customers"],["promo","Promotions"],["auto","Automations"],["special","Today's Special"]];
 return T.map(function(t){return'<button data-v="'+t[0]+'" class="'+(view===t[0]?"on":"")+'">'+t[1]+'</button>'}).join("")}
 function head(){return'<div class="top"><h1>Abhiruchi Admin</h1><span class="sp"></span>'+nav()+'<a href="index.html" target="_blank" rel="noopener">View website</a><button data-out="1">Logout</button></div><div class="wrap">'}
 function login(){$("app").innerHTML='<form class="login" id="lf"><h2>Abhiruchi Admin</h2><input type="password" id="pw" placeholder="Password"><button class="btn p" type="submit" style="width:100%;margin-top:10px">Login</button><div class="note">Demo password: abhiruchi'+(msg?'<br><b style="color:#b3261e">'+msg+'</b>':'')+'</div></form>'}
@@ -70,7 +70,28 @@ C.forEach(function(c){h+='<div class="row" style="padding:8px 0;border-top:1px s
 h+='<div style="border-top:1px solid var(--line);margin-top:8px;padding-top:10px"><b>New coupon</b><div class="act"><input type="text" id="ac" placeholder="CODE" style="width:120px"><select id="at" style="padding:9px;border:1px solid var(--line);border-radius:9px"><option value="pct">% off</option><option value="flat">₹ off</option></select><input type="text" id="av" placeholder="Value" style="width:90px"><input type="text" id="am" placeholder="Min order ₹" style="width:110px"><button data-ca="1">Add coupon</button></div>'+(cmsg?'<div class="meta" style="color:#b3261e"><b>'+cmsg+'</b></div>':'')+'</div></div>';cmsg="";
 h+='<div class="card"><h3 style="margin:0 0 8px;color:var(--m)">Promo message</h3><div class="act" style="margin:0 0 8px"><select id="pcs" style="padding:9px;border:1px solid var(--line);border-radius:9px">'+C.filter(function(c){return c.active}).map(function(c){return'<option'+(c.code===pcode?" selected":"")+'>'+esc(c.code)+'</option>'}).join("")+'</select><button data-gp="1">Write message</button></div><pre>'+esc(promoText())+'</pre><div class="act"><button data-cpy="1">Copy</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(promoText())+'">Open WhatsApp</a></div></div></div>';
 $("app").innerHTML=h}
-function render(){if(sessionStorage.getItem("ab_admin")!=="1")return login();if(view==="res")res();else if(view==="special")special();else if(view==="crm")crm();else if(view==="promo")promo();else orders()}
+var RL=[["confirm","Order confirmation","Message when a new order arrives"],["prep","Preparing update","When status becomes Preparing"],["ready","Out for delivery / ready","When status is out for delivery or ready"],["deliv","Thank you + review request","After the order is delivered"],["remind","Reorder reminder","Customers inactive for 7+ days, with coupon"],["daily","Daily sales summary","Auto after 9 PM, or run manually"],["special","Today's Special post","When the special is changed"]];
+function getAuto(){var R;try{R=JSON.parse(localStorage.getItem("ab_auto"))}catch(e){}R=R||{};RL.forEach(function(r){if(R[r[0]]===undefined)R[r[0]]=true});return R}
+function fire(key,rule,name,phone,text){var K={};try{K=JSON.parse(localStorage.getItem("ab_autokeys"))||{}}catch(e){}if(K[key])return;K[key]=1;localStorage.setItem("ab_autokeys",JSON.stringify(K));
+var L=ld("ab_autolog");L.unshift({t:Date.now(),rule:rule,name:name,phone:phone,text:text});localStorage.setItem("ab_autolog",JSON.stringify(L.slice(0,150)))}
+function dayText(){var ds=new Date().toDateString(),O=ld("ab_orders").filter(function(o){return o.status!=="Cancelled"&&new Date(o.t).toDateString()===ds}),rev=O.reduce(function(a,o){return a+o.total},0);
+return"Abhiruchi daily summary ("+ds+"): "+O.length+" orders, revenue ₹"+rev+(O.length?", average order ₹"+Math.round(rev/O.length):"")+"."}
+function autoRun(){var R=getAuto(),now=Date.now(),cc=actC();
+ld("ab_orders").forEach(function(o){if(now-o.t>864e5)return;var id=o.id||o.t,st=String(o.status||"").toLowerCase(),n=o.name,p=o.phone;
+if(R.confirm)fire("c"+id,"Order confirmation",n,p,"Hi "+n+", your Abhiruchi order "+id+" (₹"+o.total+") is received. We will update you shortly.");
+if(R.prep&&st.indexOf("prepar")>-1)fire("p"+id,"Preparing update",n,p,"Hi "+n+", your order "+id+" is being prepared fresh in our kitchen.");
+if(R.ready&&(st.indexOf("out")>-1||st.indexOf("ready")>-1))fire("r"+id,"Out for delivery",n,p,"Hi "+n+", your order "+id+" is on its way. Enjoy your meal!");
+if(R.deliv&&(st.indexOf("deliver")>-1||st.indexOf("complet")>-1))fire("d"+id,"Thank you + review",n,p,"Thank you "+n+" for ordering from Abhiruchi! Please rate your experience: "+siteLink())});
+if(R.remind)custs().filter(function(c){return c.days>=7}).forEach(function(c){fire("m"+c.phone+"-"+Math.floor(now/6048e5),"Reorder reminder",c.name,c.phone,"Hi "+c.name+", we miss you at Abhiruchi! "+(cc?"Use code "+cc.code+" for "+offerTxt(cc)+" on your next order. ":"")+siteLink())});
+if(R.daily&&new Date().getHours()>=21)fire("s"+new Date().toDateString(),"Daily sales summary","Owner","",dayText());
+if(R.special){var S=getSp();if(S&&S.items&&S.items.length)fire("sp"+S.items.join("|"),"Today's Special post","All customers","","Today's Special at Abhiruchi: "+S.items.join(", ")+". Order now: "+siteLink())}}
+function auto(){var R=getAuto(),L=ld("ab_autolog"),h=head()+'<div class="card"><h3 style="margin:0 0 6px;color:var(--m)">Automation rules</h3><div class="meta">Demo: messages are queued in the log below. Tap Send to open WhatsApp. Nothing is sent automatically.</div>';
+RL.forEach(function(r){h+='<div class="row" style="padding:9px 0;border-top:1px solid var(--line)"><div><b>'+r[1]+'</b><div class="meta">'+r[2]+'</div></div><button data-at="'+r[0]+'">'+(R[r[0]]?"On":"Off")+'</button></div>'});
+h+='<div class="act"><button data-ag="1">Run daily summary now</button><button data-al="1">Clear log</button></div></div><div class="card"><h3 style="margin:0 0 6px;color:var(--m)">Activity log ('+L.length+')</h3>';
+if(!L.length)h+='<div class="empty">No activity yet. Place an order on the website or change today\'s special.</div>';
+L.slice(0,40).forEach(function(l){h+='<div style="padding:9px 0;border-top:1px solid var(--line)"><div class="row"><b>'+esc(l.rule)+'</b><span class="meta">'+new Date(l.t).toLocaleString()+'</span></div><div class="meta">To: '+esc(l.name)+(l.phone?" ("+esc(l.phone)+")":"")+'</div><div style="font-size:13px;margin:4px 0">'+esc(l.text)+'</div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+(l.phone?"91"+esc(l.phone):"")+'?text='+encodeURIComponent(l.text)+'">Send on WhatsApp</a></div>'});
+$("app").innerHTML=h+'</div></div>'}
+function render(){try{autoRun()}catch(e){}if(sessionStorage.getItem("ab_admin")!=="1")return login();if(view==="res")res();else if(view==="special")special();else if(view==="crm")crm();else if(view==="promo")promo();else if(view==="auto")auto();else orders()}
 document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
 if(d.v){view=d.v;msg="";render();return}
 if(d.out){sessionStorage.removeItem("ab_admin");render();return}
@@ -81,6 +102,9 @@ if(d.pub){var it=[].map.call(document.querySelectorAll(".spc:checked"),function(
 ($("spx").value||"").split(",").forEach(function(x){x=x.trim();if(x&&it.indexOf(x)<0)it.push(x)});
 if(!it.length){msg="Select at least one dish.";special();return}
 localStorage.setItem("ab_special",JSON.stringify({date:new Date().toLocaleDateString(),items:it}));msg="Published. The website now shows these specials.";special();return}
+if(d.at){var R1=getAuto();R1[d.at]=!R1[d.at];localStorage.setItem("ab_auto",JSON.stringify(R1));render();return}
+if(d.ag){fire("sm"+Date.now(),"Daily sales summary","Owner","",dayText());render();return}
+if(d.al){localStorage.setItem("ab_autolog","[]");localStorage.setItem("ab_autokeys","{}");render();return}
 if(d.sg){seg=d.sg;render();return}
 if(d.ct){var C1=getCoupons();C1.forEach(function(c){if(c.code===d.ct)c.active=!c.active});localStorage.setItem("ab_coupons",JSON.stringify(C1));render();return}
 if(d.cd){localStorage.setItem("ab_coupons",JSON.stringify(getCoupons().filter(function(c){return c.code!==d.cd})));render();return}
