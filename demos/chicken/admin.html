@@ -74,8 +74,8 @@ h+='</div></div>'});
 h+='<div class="note">Demo admin &middot; data is stored in this browser only</div></div>';
 document.getElementById("app").innerHTML=h}
 var view="orders",cf="All";
-function nav(){var s=' style="background:#fff;color:#a82323"';return '<button data-v="orders"'+(view==="orders"?s:'')+'>Orders</button><button data-v="crm"'+(view==="crm"?s:'')+'>Customers</button><button data-v="promo"'+(view==="promo"?s:'')+'>Promotions</button>'}
-function render(){if(!sessionStorage.fc_admin){login();return}if(view==="crm")renderCRM();else if(view==="promo")renderPromo();else renderOrders()}
+function nav(){var s=' style="background:#fff;color:#a82323"';return '<button data-v="orders"'+(view==="orders"?s:'')+'>Orders</button><button data-v="crm"'+(view==="crm"?s:'')+'>Customers</button><button data-v="promo"'+(view==="promo"?s:'')+'>Promotions</button><button data-v="auto"'+(view==="auto"?s:'')+'>Automations</button>'}
+function render(){if(!sessionStorage.fc_admin){login();return}if(view==="crm")renderCRM();else if(view==="promo")renderPromo();else if(view==="auto")renderAuto();else renderOrders()}
 function renderCRM(){
 var L=load().filter(function(o){return o.status!=="Cancelled"}),M={};
 L.forEach(function(o){var k=o.phone||o.name,c=M[k];if(!c)c=M[k]={name:o.name,phone:o.phone,addr:o.addr,n:0,sp:0,last:0,it:{}};
@@ -131,9 +131,40 @@ if(C.some(function(c){return c.code===code})){alert("Code already exists");retur
 if(ty!=="free"&&v<=0){alert("Enter a value");return}
 C.push({code:code,type:ty,val:v,min:m,on:true})}
 localStorage.setItem("fc_coupons",JSON.stringify(C));render()}
+var AR=[["confirm","Order confirmation","New order placed: customer gets a confirmation, owner gets an alert"],["status","Status updates","Preparing, Out for delivery, Delivered: customer gets a message"],["review","Review request","1 hour after delivery: asks the customer for feedback"],["reorder","Reorder reminder","Customers inactive for 7+ days get a FRESH10 offer"],["daily","Daily sales report","Every night: sales summary sent to the owner"]];
+function arules(){try{var r=JSON.parse(localStorage.getItem("fc_auto"));if(r)return r}catch(e){}return{confirm:true,status:true,review:true,reorder:true,daily:true}}
+function alog(rule,to,msg){var L=[];try{L=JSON.parse(localStorage.getItem("fc_autolog"))||[]}catch(e){}L.unshift({t:Date.now(),rule:rule,to:to,msg:msg});localStorage.setItem("fc_autolog",JSON.stringify(L.slice(0,60)))}
+function onStatus(o){var R=arules(),m={"Preparing":"we are preparing your order #"+o.id+" fresh.","Out for delivery":"your order #"+o.id+" is out for delivery. It will reach you soon.","Delivered":"your order #"+o.id+" is delivered. Thank you for choosing FreshCut!"}[o.status];
+if(m&&R.status)alog("status","Customer "+o.name,"Hi "+o.name+", "+m);
+if(o.status==="Delivered"&&R.review)alog("review","Customer "+o.name,"Scheduled in 1 hour: Hi "+o.name+", how was your FreshCut order? Please rate us 1 to 5.")}
+function runReorder(th){var M={};load().filter(function(o){return o.status!=="Cancelled"}).forEach(function(o){var k=o.phone||o.name;if(!M[k]||o.t>M[k].t)M[k]=o});
+var n=0;Object.keys(M).forEach(function(k){var o=M[k],d=Math.floor((Date.now()-o.t)/864e5);if(d>=th){n++;alog("reorder","Customer "+o.name,"Hi "+o.name+", we miss you at FreshCut! Use code FRESH10 for 10% off your next order.")}});
+if(!n)alog("reorder","Owner","No customers inactive for "+th+"+ days right now.")}
+function runDaily(){var td=load().filter(function(o){return isToday(o.t)&&o.status!=="Cancelled"}),rev=td.reduce(function(a,o){return a+o.total},0),q={};
+td.forEach(function(o){(o.items||[]).forEach(function(x){q[x.n]=(q[x.n]||0)+x.q})});
+var top=Object.keys(q).sort(function(a,b){return q[b]-q[a]})[0]||"none";
+alog("daily","Owner","Today: "+td.length+" orders, Rs "+rev+" revenue. Top item: "+top+".")}
+function renderAuto(){var R=arules(),G=[];try{G=JSON.parse(localStorage.getItem("fc_autolog"))||[]}catch(e){}
+var h='<div class="top"><h1>FreshCut Admin</h1><div class="sp"></div>'+nav()+'<a href="index.html" target="_blank" rel="noopener">View store</a><button data-a="out">Logout</button></div><div class="wrap">';
+h+='<div class="card"><h3 class="sec">Automation rules</h3>';
+AR.forEach(function(r){var on=R[r[0]]!==false;
+h+='<div class="row" style="padding:10px 0;border-top:1px solid var(--line);align-items:center"><div style="flex:1;min-width:200px"><span class="id">'+r[1]+'</span> <span class="badge '+(on?'s-Delivered':'s-Cancelled')+'">'+(on?'ON':'OFF')+'</span><div class="meta">'+r[2]+'</div></div><div class="act" style="margin:0"><button data-u="tog" data-k="'+r[0]+'">'+(on?'Turn off':'Turn on')+'</button>';
+if(r[0]==="reorder")h+='<button data-u="re7">Run now</button><button data-u="re0">Demo run (all customers)</button>';
+if(r[0]==="daily")h+='<button data-u="daily">Run now</button>';
+h+='</div></div>'});
+h+='</div><div class="card"><div class="row"><h3 class="sec">Activity log</h3><button data-u="clr" style="border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:12px">Clear log</button></div>';
+if(!G.length)h+='<div class="empty">No automated messages yet. Place an order or change an order status.</div>';
+G.forEach(function(x){h+='<div class="tp"><div class="row"><b>'+esc(x.to)+'</b><span class="tm">'+new Date(x.t).toLocaleString()+'</span></div><span class="tag t-New" style="margin-right:6px">'+esc(x.rule)+'</span>'+esc(x.msg)+'</div>'});
+h+='</div><div class="note">Demo automations: messages are logged here, not actually sent. A real setup uses the WhatsApp Business API with a server.</div></div>';
+document.getElementById("app").innerHTML=h}
+function autoAct(b){var u=b.dataset.u;
+if(u==="tog"){var R=arules();R[b.dataset.k]=R[b.dataset.k]===false;localStorage.setItem("fc_auto",JSON.stringify(R))}
+if(u==="re7")runReorder(7);if(u==="re0")runReorder(0);if(u==="daily")runDaily();
+if(u==="clr")localStorage.removeItem("fc_autolog");
+render()}
 document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
-if(b.dataset.p){promoAct(b);return}if(b.dataset.v){view=b.dataset.v;render();return}if(b.dataset.c){cf=b.dataset.c;render();return}if(b.dataset.f){filter=b.dataset.f;render();return}
-if(b.dataset.id){var L=load();L.forEach(function(o){if(o.id===b.dataset.id)o.status=b.dataset.s});save(L);render();return}
+if(b.dataset.u){autoAct(b);return}if(b.dataset.p){promoAct(b);return}if(b.dataset.v){view=b.dataset.v;render();return}if(b.dataset.c){cf=b.dataset.c;render();return}if(b.dataset.f){filter=b.dataset.f;render();return}
+if(b.dataset.id){var L=load();L.forEach(function(o){if(o.id===b.dataset.id){o.status=b.dataset.s;onStatus(o)}});save(L);render();return}
 var a=b.dataset.a;if(a==="out"){sessionStorage.removeItem("fc_admin");render()}
 if(a==="clear"&&confirm("Delete all demo orders?")){localStorage.removeItem(K);render()}
 if(a==="seed"){var now=Date.now(),L=load(),S=[["Ravi","9876500001","Madhapur",[["Chicken Legs",260,1],["Boneless",320,1]],"Preparing"],["Sita","9876500002","Kondapur",[["Whole Chicken",240,2]],"Out for delivery"],["Kiran","9876500003","Gachibowli",[["Chicken Wings",220,1]],"Delivered"],["Anitha","9876500004","Miyapur",[["Country Chicken",520,1]],"New"]];

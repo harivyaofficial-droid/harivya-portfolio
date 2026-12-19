@@ -198,6 +198,11 @@ if(!c||!c.on){e.textContent="Invalid or expired coupon";return}
 if(sub()<c.min){e.textContent="Add Rs "+(c.min-sub())+" more to use "+c.code;return}
 ord.cp=c;update()}
 function rmD(){ord.cp=null;update()}
+function fcAuto(id,name,tot){var R;try{R=JSON.parse(localStorage.getItem("fc_auto"))}catch(e){}if(R&&R.confirm===false)return;
+var L=[];try{L=JSON.parse(localStorage.getItem("fc_autolog"))||[]}catch(e){}var t=Date.now();
+L.unshift({t:t,rule:"confirm",to:"Owner",msg:"New order #"+id+" of Rs "+tot+" from "+name+"."});
+L.unshift({t:t,rule:"confirm",to:"Customer "+name,msg:"Hi "+name+", your order #"+id+" of Rs "+tot+" is confirmed. Arriving in about 45 min."});
+localStorage.setItem("fc_autolog",JSON.stringify(L.slice(0,60)))}
 function sub(){var t=0;for(var k in cart)t+=P[k].p*cart[k];return t}
 function freeDel(){return !!(ord.cp&&ord.cp.type==="free"&&sub()>=ord.cp.min)}
 function fee(){return (sub()>=499||freeDel())?0:40}
@@ -247,7 +252,7 @@ pmShow('<div class="center"><div class="spin"></div><h3>Processing payment...</h
 setTimeout(function(){if(m==="upi"&&/^failure@/i.test(ord.upi||"")){fail()}else{ok("")}},1800)}
 function ok(pid){var id="FC"+Math.floor(100000+Math.random()*900000),h='<div class="center"><div class="big">\u2705</div><h3>'+(ord.method==="cod"?"Order confirmed":"Payment successful")+'</h3><div class="sub">Order #'+id+(pid?' &middot; '+esc(pid):'')+'</div></div>'+sumHTML()+
 '<div class="sub">Delivering to <b>'+esc(ord.name)+'</b>, '+esc(ord.addr)+'<br>Payment: '+(ord.method==="cod"?"Cash on delivery":ord.method.toUpperCase())+' &middot; Arrives in about 45 min</div><button class="cta" onclick="pmHide()">Done</button><div class="demo">Demo order &middot; no real payment</div>';
-try{var L=JSON.parse(localStorage.getItem("fc_orders")||"[]"),it=[];for(var k in cart){it.push({n:P[k].n,p:P[k].p,q:cart[k]})}L.unshift({id:id,t:Date.now(),name:ord.name,phone:ord.phone,addr:ord.addr,method:ord.method,items:it,total:grand(),coupon:ord.cp?ord.cp.code:"",disc:disc(),status:"New"});localStorage.setItem("fc_orders",JSON.stringify(L))}catch(e){}
+try{var L=JSON.parse(localStorage.getItem("fc_orders")||"[]"),it=[];for(var k in cart){it.push({n:P[k].n,p:P[k].p,q:cart[k]})}L.unshift({id:id,t:Date.now(),name:ord.name,phone:ord.phone,addr:ord.addr,method:ord.method,items:it,total:grand(),coupon:ord.cp?ord.cp.code:"",disc:disc(),status:"New"});localStorage.setItem("fc_orders",JSON.stringify(L));fcAuto(id,ord.name,grand())}catch(e){}
 ord.cp=null;cart={};update();pmShow(h)}
 function fail(){pmShow('<div class="center"><div class="big">\u274c</div><h3>Payment failed</h3><div class="sub">Your bank declined the request. You were not charged.</div></div><button class="cta" onclick="step2()">Try again</button><button class="ghost" onclick="pmHide()">Cancel</button>')}
 function openRzp(){var go=function(){var r=new Razorpay({key:RZP_KEY,amount:grand()*100,currency:"INR",name:"FreshCut",description:"Chicken order",prefill:{name:ord.name,contact:ord.phone},handler:function(x){ok(x.razorpay_payment_id)},modal:{ondismiss:function(){step2()}}});r.open()};
