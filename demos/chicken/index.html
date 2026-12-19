@@ -87,6 +87,14 @@ footer{background:#5c1616;color:#e8cfc8;text-align:center;padding:26px;font-size
 .qrbox{text-align:center;padding:10px 0 2px}
 .qrbox img{border:1px solid #e6d6d0;border-radius:12px;padding:6px;background:#fff}
 .qrbox .sub{margin:8px 0 0}
+.cpb{padding:10px 14px;border-top:1px solid #eee}
+.cph{font-weight:800;font-size:13px;margin-bottom:8px}
+.cpi{display:flex;gap:8px}.cpi input{flex:1;padding:9px;border:1px solid #e6d6d0;border-radius:9px;text-transform:uppercase;font-size:13px}
+.cpi button,.cpr button{padding:8px 12px;border-radius:9px;border:1px solid #a82323;background:#fff;color:#a82323;font-weight:700;font-size:12px;cursor:pointer}
+.cpr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #eee;font-size:13px}
+.cpr small{display:block;color:#8a6f68;font-size:11px}.cpn{font-size:11px;color:#8a6f68;font-weight:700;white-space:nowrap}
+.cpok{display:flex;justify-content:space-between;background:#dcf5e3;color:#13783a;border-radius:9px;padding:9px 11px;font-size:13px}
+.cpok a{color:#13783a;font-weight:700}
 </style></head><body>
 <header><div class="wrap top">
 <a class="brand" href="#"><span class="mark">🍗</span><span class="name">FreshCut</span></a>
@@ -109,7 +117,7 @@ footer{background:#5c1616;color:#e8cfc8;text-align:center;padding:26px;font-size
 <div class="drawer" id="drawer">
 <div class="dh"><h3>Your Cart</h3><button onclick="closeCart()">&times;</button></div>
 <div class="items" id="items"><div class="empty">Your cart is empty 🛒</div></div>
-<div class="dfoot"><div class="total"><span>Total</span><span id="total">₹0</span></div><button class="checkout" onclick="checkout()">Checkout</button></div>
+<div class="dfoot"><div id="cpbox" class="cpb"></div><div class="total"><span>Total</span><span id="total">₹0</span></div><button class="checkout" onclick="checkout()">Checkout</button></div>
 </div>
 <div class="toast" id="toast">Added to cart</div>
 <script>
@@ -159,7 +167,7 @@ function update(){setTimeout(refreshCtl,0);var t=0,c=0,it=document.getElementByI
 if(!keys.length){it.innerHTML='<div class="empty">Your cart is empty 🛒</div>';}
 keys.forEach(function(k){var x=P[k];t+=x.p*cart[k];c+=cart[k];
 it.innerHTML+='<div class="line"><div><b>'+x.n+'</b><br><small style="color:#8a6f68">₹'+x.p+' × '+cart[k]+'</small></div><div class="q"><button onclick="change('+k+',-1)">-</button><span>'+cart[k]+'</span><button onclick="change('+k+',1)">+</button></div></div>'});
-document.getElementById("total").textContent="₹"+t;document.getElementById("cnt").textContent=c;}
+document.getElementById("total").textContent="₹"+(t-dsc());document.getElementById("cnt").textContent=c;renderCp()}
 function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("ov").classList.add("open")}
 function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("open")}
 function checkout(){if(!Object.keys(cart).length){toast("Cart is empty");return}toast("Order placed! (demo)");cart={};update();closeCart()}
@@ -171,9 +179,41 @@ renderCats();render();update();
 var RZP_KEY="";var COD_ENABLED=false;
 var ord={name:"",phone:"",addr:"",method:"upi"};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dsc(){return (typeof ord!=="undefined"&&ord.cp)?disc():0}
+function cdsc(c){return (c.type==="pct"?c.val+"% off":c.type==="flat"?"\u20b9"+c.val+" off":"Free delivery")+(c.min>0?" above \u20b9"+c.min:"")}
+function renderCp(){var b=document.getElementById("cpbox");if(!b)return;var s=sub();
+if(!s){b.innerHTML="";ord.cp=null;return}
+if(ord.cp&&s<ord.cp.min)ord.cp=null;
+var h='<div class="cph">Offers &amp; coupons</div>';
+if(ord.cp){h+='<div class="cpok"><span><b>'+esc(ord.cp.code)+'</b> applied &middot; '+(ord.cp.type==="free"?"free delivery":"you save \u20b9"+disc())+'</span><a href="#" onclick="rmD();return false">Remove</a></div>'}
+else{h+='<div class="cpi"><input id="cpd" placeholder="Enter coupon code"><button onclick="applyDI()">Apply</button></div><div class="err" id="cde"></div>';
+lcp().filter(function(c){return c.on}).forEach(function(c){var el=s>=c.min,sv=c.type==="pct"?" &middot; save \u20b9"+Math.round(s*c.val/100):(c.type==="flat"?" &middot; save \u20b9"+Math.min(c.val,s):"");
+h+='<div class="cpr"><div><b>'+esc(c.code)+'</b><small>'+esc(cdsc(c))+(el?sv:"")+'</small></div>'+(el?'<button onclick="applyD(\''+esc(c.code)+'\')">Apply</button>':'<span class="cpn">Add \u20b9'+(c.min-s)+' more</span>')+'</div>'})}
+b.innerHTML=h;
+var tt=document.getElementById("total");if(tt)tt.textContent="\u20b9"+(s-dsc())}
+function applyD(code){var c=lcp().filter(function(x){return x.code===code})[0];if(!c||!c.on||sub()<c.min)return;ord.cp=c;update()}
+function applyDI(){var v=document.getElementById("cpd").value.trim().toUpperCase(),e=document.getElementById("cde"),c=lcp().filter(function(x){return x.code===v})[0];
+if(!v){e.textContent="Enter a coupon code";return}
+if(!c||!c.on){e.textContent="Invalid or expired coupon";return}
+if(sub()<c.min){e.textContent="Add Rs "+(c.min-sub())+" more to use "+c.code;return}
+ord.cp=c;update()}
+function rmD(){ord.cp=null;update()}
 function sub(){var t=0;for(var k in cart)t+=P[k].p*cart[k];return t}
-function fee(){return sub()>=499?0:40}
-function grand(){return sub()+fee()}
+function freeDel(){return !!(ord.cp&&ord.cp.type==="free"&&sub()>=ord.cp.min)}
+function fee(){return (sub()>=499||freeDel())?0:40}
+function disc(){var c=ord.cp;if(!c||sub()<c.min)return 0;if(c.type==="pct")return Math.round(sub()*c.val/100);if(c.type==="flat")return Math.min(c.val,sub());return 0}
+function grand(){return Math.max(0,sub()+fee()-disc())}
+function _sumH(){var s=_sumH(),d=disc();if(d>0&&ord.cp){var i=s.indexOf("Total");if(i>0){var j=s.lastIndexOf("<div",i);s=s.slice(0,j)+'<div><span>Coupon ('+esc(ord.cp.code)+')</span><span>-\u20b9'+d+'</span></div>'+s.slice(j)}}return s}
+function lcp(){var c;try{c=JSON.parse(localStorage.getItem("fc_coupons"))}catch(e){}
+return c||[{code:"FRESH10",type:"pct",val:10,min:0,on:true},{code:"FIRST50",type:"flat",val:50,min:299,on:true},{code:"FREEDEL",type:"free",val:0,min:499,on:false}]}
+function cpHTML(){if(ord.cp)return '<div class="sub" style="color:#13783a;margin:8px 0">Coupon <b>'+esc(ord.cp.code)+'</b> applied &middot; <a href="#" onclick="rmCp();return false">Remove</a></div>';
+return '<div style="display:flex;gap:8px;margin:10px 0"><input id="cpi" placeholder="Coupon code" style="flex:1;padding:10px;border:1px solid #e6d6d0;border-radius:9px;text-transform:uppercase"><button onclick="applyCp()" style="padding:10px 14px;border-radius:9px;border:1px solid #a82323;background:#fff;color:#a82323;font-weight:700;cursor:pointer">Apply</button></div><div class="err" id="ce"></div>'}
+function applyCp(){var v=document.getElementById("cpi").value.trim().toUpperCase(),e=document.getElementById("ce"),c=lcp().filter(function(x){return x.code===v})[0];
+if(!v){e.textContent="Enter a coupon code";return}
+if(!c||!c.on){e.textContent="Invalid or expired coupon";return}
+if(sub()<c.min){e.textContent="Add Rs "+(c.min-sub())+" more to use "+c.code;return}
+ord.cp=c;update();step2()}
+function rmCp(){ord.cp=null;update();step2()}
 function sumHTML(){var h='<div class="sum">';for(var k in cart){h+='<div><span>'+esc(P[k].n)+' x '+cart[k]+'</span><span>\u20b9'+(P[k].p*cart[k])+'</span></div>'}
 h+='<div><span>Delivery</span><span>'+(fee()?'\u20b9'+fee():'FREE')+'</span></div><div class="tot"><span>Total</span><span>\u20b9'+grand()+'</span></div></div>';return h}
 function pmShow(h){document.getElementById("pm").innerHTML=h;document.getElementById("pmOv").classList.add("open")}
@@ -191,7 +231,7 @@ function step2(){pmShow('<h3>Payment</h3><div class="sub">Step 2 of 2 &middot; P
 '<label class="opt" id="o_upi" onclick="pick(\'upi\')"><input type="radio" name="m"> UPI</label>'+
 '<label class="opt" id="o_card" onclick="pick(\'card\')"><input type="radio" name="m"> Credit / Debit card</label>'+
 '<label class="opt" id="o_cod" onclick="if(COD_ENABLED)pick(\'cod\')" style="'+(COD_ENABLED?'':'opacity:.5;cursor:not-allowed')+'"><input type="radio" name="m" '+(COD_ENABLED?'':'disabled')+'> Cash on delivery'+(COD_ENABLED?'':' <small style="margin-left:auto;color:#8a6f68">Coming soon</small>')+'</label>'+
-'<div id="pf"></div><div class="err" id="e2"></div><button class="cta" onclick="pay()">Pay \u20b9'+grand()+'</button><button class="ghost" onclick="step1()">Back</button>'+
+cpHTML()+'<div id="pf"></div><div class="err" id="e2"></div><button class="cta" onclick="pay()">Pay \u20b9'+grand()+'</button><button class="ghost" onclick="step1()">Back</button>'+
 '<div class="demo">Demo checkout &middot; no real money is charged</div>');pick(ord.method)}
 function pick(m){if(m==="cod"&&!COD_ENABLED)m="upi";ord.method=m;["upi","card","cod"].forEach(function(x){document.getElementById("o_"+x).classList.toggle("sel",x===m);document.querySelector("#o_"+x+" input").checked=(x===m)});
 var f=document.getElementById("pf");
@@ -207,7 +247,8 @@ pmShow('<div class="center"><div class="spin"></div><h3>Processing payment...</h
 setTimeout(function(){if(m==="upi"&&/^failure@/i.test(ord.upi||"")){fail()}else{ok("")}},1800)}
 function ok(pid){var id="FC"+Math.floor(100000+Math.random()*900000),h='<div class="center"><div class="big">\u2705</div><h3>'+(ord.method==="cod"?"Order confirmed":"Payment successful")+'</h3><div class="sub">Order #'+id+(pid?' &middot; '+esc(pid):'')+'</div></div>'+sumHTML()+
 '<div class="sub">Delivering to <b>'+esc(ord.name)+'</b>, '+esc(ord.addr)+'<br>Payment: '+(ord.method==="cod"?"Cash on delivery":ord.method.toUpperCase())+' &middot; Arrives in about 45 min</div><button class="cta" onclick="pmHide()">Done</button><div class="demo">Demo order &middot; no real payment</div>';
-cart={};update();pmShow(h)}
+try{var L=JSON.parse(localStorage.getItem("fc_orders")||"[]"),it=[];for(var k in cart){it.push({n:P[k].n,p:P[k].p,q:cart[k]})}L.unshift({id:id,t:Date.now(),name:ord.name,phone:ord.phone,addr:ord.addr,method:ord.method,items:it,total:grand(),coupon:ord.cp?ord.cp.code:"",disc:disc(),status:"New"});localStorage.setItem("fc_orders",JSON.stringify(L))}catch(e){}
+ord.cp=null;cart={};update();pmShow(h)}
 function fail(){pmShow('<div class="center"><div class="big">\u274c</div><h3>Payment failed</h3><div class="sub">Your bank declined the request. You were not charged.</div></div><button class="cta" onclick="step2()">Try again</button><button class="ghost" onclick="pmHide()">Cancel</button>')}
 function openRzp(){var go=function(){var r=new Razorpay({key:RZP_KEY,amount:grand()*100,currency:"INR",name:"FreshCut",description:"Chicken order",prefill:{name:ord.name,contact:ord.phone},handler:function(x){ok(x.razorpay_payment_id)},modal:{ondismiss:function(){step2()}}});r.open()};
 if(window.Razorpay)go();else{var s=document.createElement("script");s.src="https://checkout.razorpay.com/v1/checkout.js";s.onload=go;document.head.appendChild(s)}}
@@ -239,5 +280,13 @@ var e=document.getElementById("e2"),el=document.getElementById("upi"),u=el?el.va
 if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(u)){e.textContent="Enter a valid UPI ID (e.g. name@bank)";return}
 e.textContent="";ord.upi=u;payQR();return}
 _payOrig()};
+</script>
+
+<script>
+(function(){function bn(){var o=document.getElementById("fcBn");try{var b=JSON.parse(localStorage.getItem("fc_banner"))}catch(e){}
+if(!b||!b.on||!b.text){if(o)o.remove();return}
+if(!o){o=document.createElement("div");o.id="fcBn";o.style.cssText="background:#2a1a17;color:#fff;text-align:center;padding:9px 12px;font-size:13px;font-weight:600";document.body.insertBefore(o,document.body.firstChild)}
+o.textContent=b.text}
+bn();window.addEventListener("storage",bn)})();
 </script>
 </body></html>

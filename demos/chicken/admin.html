@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreshCut Admin</title>
+<style>
+:root{--red:#a82323;--bg:#faf5f2;--ink:#2a1a17;--mut:#8a6f68;--line:#e6d6d0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+.top{background:var(--red);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0}.top .sp{flex:1}
+.top a,.top button{color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.st{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.st b{display:block;font-size:24px;margin-top:4px}.st span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mut)}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.id{font-weight:800}.tm{font-size:12px;color:var(--mut)}
+.badge{font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px;background:#eee}
+.s-New{background:#fde8e8;color:#a82323}.s-Preparing{background:#fff1d6;color:#9a6100}
+.s-Out{background:#e0efff;color:#0b5cad}.s-Delivered{background:#dcf5e3;color:#13783a}.s-Cancelled{background:#eee;color:#777}
+.items{margin:10px 0;font-size:14px}.items div{display:flex;justify-content:space-between;padding:2px 0}
+.meta{font-size:13px;color:var(--mut)}
+.act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.act button{border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--mut)}
+.act button.p{background:var(--red);border-color:var(--red);color:#fff}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.login{max-width:320px;margin:90px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center}
+.login input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:16px;text-align:center;margin:12px 0}
+.login button{width:100%;padding:12px;border:0;border-radius:9px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.err{color:#c00;font-size:13px;min-height:18px}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:16px 0}
+.tag{font-size:11px;font-weight:800;border-radius:20px;padding:3px 10px}
+.t-VIP{background:#fff1d6;color:#9a6100}.t-Repeat{background:#dcf5e3;color:#13783a}.t-New{background:#e0efff;color:#0b5cad}.t-Inactive{background:#eee;color:#777}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0;font-size:13px}
+.cg div{background:#faf5f2;border-radius:8px;padding:8px}.cg span{display:block;font-size:11px;color:var(--mut)}
+a.wa{display:inline-block;background:#25a244;color:#fff;border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px;text-decoration:none}
+.fm{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.fm input,.fm select{padding:10px;border:1px solid var(--line);border-radius:9px;font-size:14px;flex:1;min-width:110px}
+h3.sec{margin:0 0 4px;font-size:16px}
+.tp{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;font-size:14px}
+.tp b{display:block;margin-bottom:4px}
+</style></head><body>
+<div id="app"></div>
+<script>
+var K="fc_orders",FLOW=["New","Preparing","Out for delivery","Delivered"],filter="All";
+function load(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}
+function save(L){localStorage.setItem(K,JSON.stringify(L))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cls(s){return "s-"+(s==="Out for delivery"?"Out":s)}
+function isToday(t){return new Date(t).toDateString()===new Date().toDateString()}
+function login(){var app=document.getElementById("app");
+app.innerHTML='<div class="login"><h2>FreshCut Admin</h2><div class="meta">Owner login</div><input id="pin" type="password" placeholder="PIN" inputmode="numeric"><div class="err" id="er"></div><button id="lb">Login</button><div class="meta" style="margin-top:12px">Demo PIN: 1234</div></div>';
+function go(){if(document.getElementById("pin").value==="1234"){sessionStorage.fc_admin="1";render()}else document.getElementById("er").textContent="Wrong PIN"}
+document.getElementById("lb").onclick=go;document.getElementById("pin").onkeydown=function(e){if(e.key==="Enter")go()}}
+function renderOrders(){
+if(!sessionStorage.fc_admin){login();return}
+var L=load(),td=L.filter(function(o){return isToday(o.t)}),rev=td.filter(function(o){return o.status!=="Cancelled"}).reduce(function(a,o){return a+o.total},0);
+var pend=L.filter(function(o){return o.status==="New"||o.status==="Preparing"||o.status==="Out for delivery"}).length;
+var del=L.filter(function(o){return o.status==="Delivered"}).length;
+var show=L.filter(function(o){return filter==="All"||o.status===filter});
+var h='<div class="top"><h1>FreshCut Admin</h1><div class="sp"></div>'+nav()+'<a href="index.html" target="_blank" rel="noopener">View store</a><button data-a="seed">Add sample orders</button><button data-a="clear">Clear data</button><button data-a="out">Logout</button></div><div class="wrap">';
+h+='<div class="stats"><div class="st"><span>Orders today</span><b>'+td.length+'</b></div><div class="st"><span>Revenue today</span><b>&#8377;'+rev+'</b></div><div class="st"><span>Pending</span><b>'+pend+'</b></div><div class="st"><span>Delivered</span><b>'+del+'</b></div></div>';
+h+='<div class="tabs">';["All"].concat(FLOW,["Cancelled"]).forEach(function(f){h+='<button data-f="'+f+'" class="'+(f===filter?"on":"")+'">'+f+'</button>'});h+='</div>';
+if(!show.length)h+='<div class="empty">No orders yet. Place one from the store or tap "Add sample orders".</div>';
+show.forEach(function(o){var i=FLOW.indexOf(o.status),nx=i>=0&&i<FLOW.length-1?FLOW[i+1]:null;
+h+='<div class="card"><div class="row"><div><span class="id">#'+esc(o.id)+'</span> <span class="badge '+cls(o.status)+'">'+esc(o.status)+'</span><div class="tm">'+new Date(o.t).toLocaleString()+'</div></div><div><b>&#8377;'+o.total+'</b><div class="meta">'+esc((o.method||"").toUpperCase())+'</div></div></div>';
+h+='<div class="items">'+(o.items||[]).map(function(x){return '<div><span>'+esc(x.n)+' x '+x.q+'</span><span>&#8377;'+(x.p*x.q)+'</span></div>'}).join("")+'</div>';
+h+='<div class="meta">'+esc(o.name)+' &middot; '+esc(o.phone)+' &middot; '+esc(o.addr)+(o.coupon?' &middot; Coupon '+esc(o.coupon)+' (-&#8377;'+o.disc+')':'')+'</div><div class="act">';
+if(nx)h+='<button class="p" data-id="'+esc(o.id)+'" data-s="'+nx+'">Mark '+nx+'</button>';
+if(o.status!=="Delivered"&&o.status!=="Cancelled")h+='<button data-id="'+esc(o.id)+'" data-s="Cancelled">Cancel</button>';
+h+='</div></div>'});
+h+='<div class="note">Demo admin &middot; data is stored in this browser only</div></div>';
+document.getElementById("app").innerHTML=h}
+var view="orders",cf="All";
+function nav(){var s=' style="background:#fff;color:#a82323"';return '<button data-v="orders"'+(view==="orders"?s:'')+'>Orders</button><button data-v="crm"'+(view==="crm"?s:'')+'>Customers</button><button data-v="promo"'+(view==="promo"?s:'')+'>Promotions</button>'}
+function render(){if(!sessionStorage.fc_admin){login();return}if(view==="crm")renderCRM();else if(view==="promo")renderPromo();else renderOrders()}
+function renderCRM(){
+var L=load().filter(function(o){return o.status!=="Cancelled"}),M={};
+L.forEach(function(o){var k=o.phone||o.name,c=M[k];if(!c)c=M[k]={name:o.name,phone:o.phone,addr:o.addr,n:0,sp:0,last:0,it:{}};
+c.n++;c.sp+=o.total;if(o.t>c.last)c.last=o.t;(o.items||[]).forEach(function(x){c.it[x.n]=(c.it[x.n]||0)+x.q})});
+var C=Object.keys(M).map(function(k){var c=M[k];c.days=Math.floor((Date.now()-c.last)/864e5);
+c.tag=(c.sp>=1500||c.n>=3)?"VIP":(c.days>=7?"Inactive":(c.n>=2?"Repeat":"New"));
+c.fav=Object.keys(c.it).sort(function(a,b){return c.it[b]-c.it[a]})[0]||"-";return c}).sort(function(a,b){return b.sp-a.sp});
+var tot=C.reduce(function(a,c){return a+c.sp},0),oc=C.reduce(function(a,c){return a+c.n},0);
+var vip=C.filter(function(c){return c.tag==="VIP"}).length,rep=C.filter(function(c){return c.n>=2}).length;
+var h='<div class="top"><h1>FreshCut Admin</h1><div class="sp"></div>'+nav()+'<a href="index.html" target="_blank" rel="noopener">View store</a><button data-a="out">Logout</button></div><div class="wrap">';
+h+='<div class="stats"><div class="st"><span>Customers</span><b>'+C.length+'</b></div><div class="st"><span>VIP</span><b>'+vip+'</b></div><div class="st"><span>Repeat customers</span><b>'+rep+'</b></div><div class="st"><span>Avg order value</span><b>&#8377;'+(oc?Math.round(tot/oc):0)+'</b></div></div>';
+h+='<div class="tabs">';["All","VIP","Repeat","New","Inactive"].forEach(function(f){h+='<button data-c="'+f+'" class="'+(f===cf?"on":"")+'">'+f+'</button>'});h+='</div>';
+var show=C.filter(function(c){return cf==="All"||c.tag===cf});
+if(!show.length)h+='<div class="empty">No customers in this group yet.</div>';
+show.forEach(function(c){var msg="Hi "+c.name+", thanks for ordering from FreshCut! Enjoy 10% off on your next order with code FRESH10.";
+var ph=String(c.phone||"").replace(/\D/g,"");
+h+='<div class="card"><div class="row"><div><span class="id">'+esc(c.name)+'</span> <span class="tag t-'+c.tag+'">'+c.tag+'</span><div class="tm">'+esc(c.phone)+' &middot; '+esc(c.addr)+'</div></div><div><b>&#8377;'+c.sp+'</b><div class="meta">total spent</div></div></div>';
+h+='<div class="cg"><div><span>Orders</span>'+c.n+'</div><div><span>Favourite</span>'+esc(c.fav)+'</div><div><span>Last order</span>'+(c.days===0?"Today":c.days+" day(s) ago")+'</div><div><span>Avg order</span>&#8377;'+Math.round(c.sp/c.n)+'</div></div>';
+h+='<div class="act"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+(ph.length===10?"91"+ph:ph)+'?text='+encodeURIComponent(msg)+'">WhatsApp offer</a></div></div>'});
+h+='<div class="note">Customers are built automatically from orders &middot; demo data</div></div>';
+document.getElementById("app").innerHTML=h}
+var BP=["Sankranti special: 10% off with code FRESH10","Weekend offer: free delivery above Rs 499 with code FREEDEL","Fresh country chicken now available"];
+var TPL=[["Festival offer","Happy Sankranti from FreshCut! Fresh chicken at your door. Use code FRESH10 for 10% off today."],["Weekend special","Weekend special at FreshCut: free delivery on orders above Rs 499 with code FREEDEL."],["We miss you","Hi, we miss you at FreshCut! Come back and get Rs 50 off with code FIRST50 on orders above Rs 299."],["New arrival","Fresh arrival: country chicken is now available at FreshCut. Order today for delivery in 45 minutes."]];
+function cps(){var c;try{c=JSON.parse(localStorage.getItem("fc_coupons"))}catch(e){}
+if(!c){c=[{code:"FRESH10",type:"pct",val:10,min:0,on:true},{code:"FIRST50",type:"flat",val:50,min:299,on:true},{code:"FREEDEL",type:"free",val:0,min:499,on:false}];localStorage.setItem("fc_coupons",JSON.stringify(c))}return c}
+function bnr(){try{return JSON.parse(localStorage.getItem("fc_banner"))||{on:false,text:""}}catch(e){return{on:false,text:""}}}
+function cdesc(c){return (c.type==="pct"?c.val+"% off":c.type==="flat"?"Rs "+c.val+" off":"Free delivery")+(c.min>0?" on orders above Rs "+c.min:"")}
+function renderPromo(){
+var b=bnr(),C=cps();
+var h='<div class="top"><h1>FreshCut Admin</h1><div class="sp"></div>'+nav()+'<a href="index.html" target="_blank" rel="noopener">View store</a><button data-a="out">Logout</button></div><div class="wrap">';
+h+='<div class="card"><h3 class="sec">Store banner</h3><div class="meta">Status: '+(b.on?'<b style="color:#13783a">Live on store</b>':'Off')+'</div>';
+h+='<div class="fm"><input id="bt" placeholder="Banner text" value="'+esc(b.text)+'"></div><div class="act">';
+BP.forEach(function(x,i){h+='<button data-p="bpre" data-i="'+i+'">Preset '+(i+1)+'</button>'});
+h+='</div><div class="act"><button class="p" data-p="bsave">Publish banner</button><button data-p="boff">Turn off</button></div></div>';
+h+='<div class="card"><h3 class="sec">Coupons</h3>';
+C.forEach(function(c){h+='<div class="row" style="padding:10px 0;border-top:1px solid var(--line);align-items:center"><div><span class="id">'+esc(c.code)+'</span> <span class="badge '+(c.on?'s-Delivered':'s-Cancelled')+'">'+(c.on?'Active':'Disabled')+'</span><div class="meta">'+esc(cdesc(c))+'</div></div><div class="act" style="margin:0"><button data-p="ctog" data-code="'+esc(c.code)+'">'+(c.on?'Disable':'Enable')+'</button><button data-p="cdel" data-code="'+esc(c.code)+'">Delete</button></div></div>'});
+h+='<div class="fm"><input id="cc" placeholder="CODE" maxlength="12"><select id="ct"><option value="pct">% off</option><option value="flat">Rs off</option><option value="free">Free delivery</option></select><input id="cv" type="number" placeholder="Value" min="0"><input id="cm" type="number" placeholder="Min order" min="0"></div><div class="act"><button class="p" data-p="cadd">Add coupon</button></div></div>';
+h+='<div class="card"><h3 class="sec">WhatsApp message templates</h3>';
+TPL.forEach(function(x,i){h+='<div class="tp"><b>'+esc(x[0])+'</b>'+esc(x[1])+'<div class="act"><button data-p="copy" data-i="'+i+'">Copy</button><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(x[1])+'">Send via WhatsApp</a></div></div>'});
+h+='</div><div class="note">Demo promotions &middot; saved in this browser only</div></div>';
+document.getElementById("app").innerHTML=h}
+function promoAct(b){var a=b.dataset.p,C;
+if(a==="bpre"){document.getElementById("bt").value=BP[b.dataset.i];return}
+if(a==="bsave"){var tx=document.getElementById("bt").value.trim();localStorage.setItem("fc_banner",JSON.stringify({on:!!tx,text:tx}));render();return}
+if(a==="boff"){var x=bnr();x.on=false;localStorage.setItem("fc_banner",JSON.stringify(x));render();return}
+if(a==="copy"){var s=TPL[b.dataset.i][1];if(navigator.clipboard)navigator.clipboard.writeText(s);b.textContent="Copied";return}
+C=cps();
+if(a==="ctog")C.forEach(function(c){if(c.code===b.dataset.code)c.on=!c.on});
+if(a==="cdel")C=C.filter(function(c){return c.code!==b.dataset.code});
+if(a==="cadd"){var code=document.getElementById("cc").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""),ty=document.getElementById("ct").value,v=+document.getElementById("cv").value||0,m=+document.getElementById("cm").value||0;
+if(!code){alert("Enter a coupon code");return}
+if(C.some(function(c){return c.code===code})){alert("Code already exists");return}
+if(ty!=="free"&&v<=0){alert("Enter a value");return}
+C.push({code:code,type:ty,val:v,min:m,on:true})}
+localStorage.setItem("fc_coupons",JSON.stringify(C));render()}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+if(b.dataset.p){promoAct(b);return}if(b.dataset.v){view=b.dataset.v;render();return}if(b.dataset.c){cf=b.dataset.c;render();return}if(b.dataset.f){filter=b.dataset.f;render();return}
+if(b.dataset.id){var L=load();L.forEach(function(o){if(o.id===b.dataset.id)o.status=b.dataset.s});save(L);render();return}
+var a=b.dataset.a;if(a==="out"){sessionStorage.removeItem("fc_admin");render()}
+if(a==="clear"&&confirm("Delete all demo orders?")){localStorage.removeItem(K);render()}
+if(a==="seed"){var now=Date.now(),L=load(),S=[["Ravi","9876500001","Madhapur",[["Chicken Legs",260,1],["Boneless",320,1]],"Preparing"],["Sita","9876500002","Kondapur",[["Whole Chicken",240,2]],"Out for delivery"],["Kiran","9876500003","Gachibowli",[["Chicken Wings",220,1]],"Delivered"],["Anitha","9876500004","Miyapur",[["Country Chicken",520,1]],"New"]];
+S.forEach(function(s,i){var it=s[3].map(function(x){return{n:x[0],p:x[1],q:x[2]}}),sub=it.reduce(function(a,x){return a+x.p*x.q},0);
+L.unshift({id:"FC"+(100000+Math.floor(Math.random()*899999)),t:now-(i+1)*900000,name:s[0],phone:s[1],addr:s[2],method:i%2?"upi":"cod",items:it,total:sub+40,status:s[4]})});
+save(L);render()}});
+window.addEventListener("storage",render);setInterval(function(){if(sessionStorage.fc_admin&&view!=="promo")render()},4000);
+render();
+</script></body></html>
