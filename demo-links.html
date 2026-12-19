@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Demo Links | Harivya Tech Works</title>
+<style>
+body{margin:0;background:#0d0d0f;color:#eee;font:15px/1.5 system-ui,sans-serif;padding:28px 16px}
+.w{max-width:1000px;margin:auto}h1{color:#d6b25e;margin:0 0 4px}.s{color:#9a958b;font-size:13px;margin-bottom:16px}
+input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:10px;border:1px solid #333;background:#17171a;color:#eee;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;background:#141417;border-radius:12px;overflow:hidden}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #26262b;vertical-align:middle}th{color:#d6b25e;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+a.o,button{background:#d6b25e;color:#111;border:0;border-radius:8px;padding:6px 11px;font-weight:600;font-size:12px;cursor:pointer;text-decoration:none;margin-right:4px}
+button{background:#26262b;color:#eee}code{background:#26262b;padding:2px 7px;border-radius:6px}.n{color:#6e6a62}
+@media(max-width:700px){th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body><div class="w">
+<h1>Demo Links</h1><div class="s">Auto-generated list of every demo website and admin panel. Demo credentials only.</div>
+<input id="q" placeholder="Search demos...">
+<table><thead><tr><th>Demo</th><th>Website</th><th>Admin</th><th>PIN / Password</th></tr></thead><tbody id="b"></tbody></table>
+</div>
+<script src="demos/registry.js"></script>
+<script>
+function abs(p){return new URL(p,location.href).href}
+function row(d){var a=d.admin?'<a class="o" target="_blank" rel="noopener" href="'+d.admin+'">Open</a><button data-c="'+abs(d.admin)+'">Copy</button>':'<span class="n">No admin</span>';
+return'<tr><td><b>'+d.name+'</b><br><span class="n">'+d.folder+'</span></td><td><a class="o" target="_blank" rel="noopener" href="'+d.site+'">Open</a><button data-c="'+abs(d.site)+'">Copy</button></td><td>'+a+'</td><td>'+(d.pin?'<code>'+d.pin+'</code>':'<span class="n">-</span>')+'</td></tr>'}
+function draw(){var v=document.getElementById("q").value.toLowerCase();document.getElementById("b").innerHTML=(window.DEMOS||[]).filter(function(d){return(d.name+d.folder).toLowerCase().indexOf(v)>-1}).map(row).join("")}
+document.getElementById("q").addEventListener("input",draw);
+document.addEventListener("click",function(e){var c=e.target.dataset&&e.target.dataset.c;if(c){try{navigator.clipboard.writeText(c)}catch(x){}e.target.textContent="Copied";setTimeout(function(){e.target.textContent="Copy"},1200)}});
+draw();
+</script></body></html>
