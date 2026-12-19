@@ -28,7 +28,7 @@ footer{background:#2a1a14;color:#d8c9b8;text-align:center;padding:22px;font-size
 </style></head><body>
 <header><b>Abhiruchi</b><a href="#menus">Menu</a><a href="#reserve">Reserve</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><span class="sp"></span><button class="cb" id="cbtn">Cart (<span id="cc">0</span>)</button></header>
 <div class="hero"><h1>Abhiruchi Restaurant</h1><p>Authentic Andhra flavours, dum biryani and tandoor favourites. Dine in, take away or get it delivered.</p><a class="btn" href="#menus">Order now</a> <a class="btn" href="#reserve" style="background:#fff">Reserve a table</a></div>
-<section id="special" style="padding-bottom:0"><div class="card" style="border:2px solid var(--g)"><h2 style="margin:0 0 6px">Today's Special</h2><div id="sp"></div><div style="margin-top:10px"><a class="btn" id="wo" target="_blank" rel="noopener">Order on WhatsApp</a> <a class="btn" id="wc" target="_blank" rel="noopener" style="background:#25D366;color:#fff">Join our WhatsApp channel</a></div></div></section><section id="menus"><h2>Our Menu</h2><div class="tabs" id="tabs"></div>
+<section id="special" style="padding-bottom:0"><div class="card" style="border:2px solid var(--g)"><h2 style="margin:0 0 6px">Today's Special</h2><div id="sp"></div><div style="margin-top:10px"><a class="btn" id="wo" target="_blank" rel="noopener">Order on WhatsApp</a> <a class="btn" id="wc" target="_blank" rel="noopener" style="background:#25D366;color:#fff">Join our WhatsApp channel</a></div></div></section><section id="offers" style="padding-bottom:0"><h2>Offers &amp; Coupons</h2><div class="grid2" id="ofr"></div></section><section id="menus"><h2>Our Menu</h2><div class="tabs" id="tabs"></div>
 <div class="tool"><input id="q" placeholder="Search dishes"><div class="vf" id="vf"><button data-v="all" class="on">All</button><button data-v="1">Veg</button><button data-v="0">Non-veg</button></div></div><div id="menu"></div></section>
 <section id="reserve"><h2>Reserve a Table</h2><div class="card"><form id="rf"><div class="grid2"><input id="rn" placeholder="Your name"><input id="rp" placeholder="Phone number"><input id="rd" type="date"><input id="rt" type="time" value="19:30"><select id="rg"><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option></select></div><button class="btn" type="submit" style="margin-top:8px">Book table</button><div id="rm"></div></form></div></section>
 <section id="reviews"><h2>What Guests Say</h2><div class="grid2"><div class="card"><div class="stars">★★★★★</div><p>The dum biryani is the best in town. Perfect spice and generous portions.</p><b>Sravani K.</b></div><div class="card"><div class="stars">★★★★★</div><p>Apollo fish and Gongura mutton were outstanding. Staff was very courteous.</p><b>Ravi T.</b></div><div class="card"><div class="stars">★★★★☆</div><p>Great family restaurant. Delivery was fast and the food arrived hot.</p><b>Lakshmi P.</b></div></div></section>
@@ -45,15 +45,17 @@ var M=[["Chilli Chicken","Starters",220,0,"Crispy chicken tossed in a spicy sauc
 var CATS=["All","Starters","Biryani","Curries","Breads","Desserts","Drinks"],EM={Starters:"🍗",Biryani:"🍛",Curries:"🍲",Breads:"🫓",Desserts:"🍮",Drinks:"🥤"};
 var cart={},cat="All",vf="all",qs="",dmsg="";
 function $(i){return document.getElementById(i)}
-function tot(){var s=0,c=0;for(var k in cart){s+=M[k].p*cart[k];c+=cart[k]}return{s:s,g:Math.round(s*0.05),c:c}}
+var cpn=null;
+function getCoupons(){var C;try{C=JSON.parse(localStorage.getItem("ab_coupons"))}catch(e){}return C||[{code:"WELCOME10",type:"pct",value:10,min:300,active:true},{code:"BIRYANI50",type:"flat",value:50,min:500,active:true}]}
+function tot(){var s=0,c=0;for(var k in cart){s+=M[k].p*cart[k];c+=cart[k]}var d=0;if(cpn){if(s<cpn.min){cpn=null}else d=cpn.type==="pct"?Math.round(s*cpn.value/100):Math.min(cpn.value,s)}var g=Math.round((s-d)*0.05);return{s:s,d:d,g:g,c:c,tt:s-d+g}}
 function tabs(){$("tabs").innerHTML=CATS.map(function(c){return'<button data-c="'+c+'" class="'+(c===cat?"on":"")+'">'+c+'</button>'}).join("")}
 function menu(){var h="";M.filter(function(m){return(cat==="All"||m.c===cat)&&(vf==="all"||String(m.v)===vf)&&m.n.toLowerCase().indexOf(qs)>-1}).forEach(function(m){var c=cart[m.id]||0;
 h+='<div class="it"><div class="ic">'+EM[m.c]+'</div><div class="bd"><div class="nm"><span class="dot '+(m.v?"v":"n")+'"></span>'+m.n+'</div><p>'+m.d+'</p><div class="pr"><b>₹'+m.p+'</b>'+(c?'<span class="qt"><button data-d="'+m.id+'">-</button>'+c+'<button data-a="'+m.id+'">+</button></span>':'<button class="add" data-a="'+m.id+'">Add</button>')+'</div></div></div>'});
 $("menu").innerHTML=h||"<p>No dishes found.</p>"}
 function drawer(){var t=tot(),h="";$("cc").textContent=t.c;
 if(!t.c){h='<p>Your cart is empty.</p>'}else{for(var k in cart){h+='<div class="ln"><span>'+M[k].n+' x '+cart[k]+'</span><b>₹'+M[k].p*cart[k]+'</b></div>'}
-h+='<div class="tot"><div class="ln"><span>Subtotal</span><span>₹'+t.s+'</span></div><div class="ln"><span>GST 5%</span><span>₹'+t.g+'</span></div><div class="ln"><b>Total</b><b>₹'+(t.s+t.g)+'</b></div></div>';
-h+='<form id="of"><input id="on" placeholder="Your name"><input id="op" placeholder="Phone number"><select id="ot"><option>Dine-in</option><option>Takeaway</option><option>Delivery</option></select><input id="otb" placeholder="Table number"><input id="oa" placeholder="Delivery address" style="display:none"><select id="opm"><option value="online">Pay online (UPI / Card)</option><option value="later">Pay at restaurant / cash on delivery</option></select><button class="btn" type="submit" style="width:100%;margin-top:6px">Place order</button></form>'}
+h+='<div class="tot"><div class="ln"><span>Subtotal</span><span>₹'+t.s+'</span></div>'+(t.d?'<div class="ln"><span>Discount ('+cpn.code+')</span><span>-₹'+t.d+'</span></div>':'')+'<div class="ln"><span>GST 5%</span><span>₹'+t.g+'</span></div><div class="ln"><b>Total</b><b>₹'+(t.tt)+'</b></div></div>';
+h+=''+offersCart(t)+'<div style="display:flex;gap:6px;margin-top:10px"><input id="cpi" placeholder="Coupon code" style="flex:1;padding:9px;border:1px solid var(--line);border-radius:9px"><button class="add" data-cpa="1">Apply</button></div>'+(cpn?'<div class="msg">Coupon '+cpn.code+' applied. You save ₹'+t.d+'</div>':'')+'<form id="of"><input id="on" placeholder="Your name"><input id="op" placeholder="Phone number"><select id="ot"><option>Dine-in</option><option>Takeaway</option><option>Delivery</option></select><input id="otb" placeholder="Table number"><input id="oa" placeholder="Delivery address" style="display:none"><select id="opm"><option value="online">Pay online (UPI / Card)</option><option value="later">Pay at restaurant / cash on delivery</option></select><button class="btn" type="submit" style="width:100%;margin-top:6px">Place order</button></form>'}
 $("db").innerHTML=h+dmsg}
 function refresh(){menu();drawer()}
 function save(k,v){var L=[];try{L=JSON.parse(localStorage.getItem(k))||[]}catch(e){}L.unshift(v);localStorage.setItem(k,JSON.stringify(L))}
@@ -71,8 +73,8 @@ if(!n||!/^\d{10}$/.test(p)){dmsg='<div class="msg err">Enter your name and a 10 
 if(ty==="Dine-in"&&!tb){dmsg='<div class="msg err">Enter your table number.</div>';drawer();return}
 if(ty==="Delivery"&&!ad){dmsg='<div class="msg err">Enter your delivery address.</div>';drawer();return}
 var t=tot(),id="AB"+Math.floor(1000+Math.random()*9000),items=[];for(var k in cart)items.push({n:M[k].n,q:cart[k],p:M[k].p});
-var pmv=$("opm").value,fin=function(pay,how){save("ab_orders",{id:id,t:Date.now(),name:n,phone:p,type:ty,table:tb,address:ad,items:items,total:t.s+t.g,status:"New",pay:pay,payHow:how});cart={};dmsg='<div class="msg">Order '+id+' placed. '+(pay==="Paid"?"Payment received.":"Pay "+how+".")+' We will start preparing it now.</div>';refresh()};
-if(pmv==="online"){payModal(t.s+t.g,"Pay ₹"+(t.s+t.g)+" for order "+id,function(m){fin("Paid",m)})}else{fin("Unpaid",ty==="Delivery"?"cash on delivery":"at the restaurant")}return}
+var pmv=$("opm").value,fin=function(pay,how){save("ab_orders",{id:id,t:Date.now(),name:n,phone:p,type:ty,table:tb,address:ad,items:items,total:t.tt,status:"New",pay:pay,payHow:how,coupon:cpn?cpn.code:"",disc:t.d});cart={};cpn=null;dmsg='<div class="msg">Order '+id+' placed. '+(pay==="Paid"?"Payment received.":"Pay "+how+".")+' We will start preparing it now.</div>';refresh()};
+if(pmv==="online"){payModal(t.tt,"Pay ₹"+(t.tt)+" for order "+id,function(m){fin("Paid",m)})}else{fin("Unpaid",ty==="Delivery"?"cash on delivery":"at the restaurant")}return}
 if(e.target.id==="rf"){var rn=$("rn").value.trim(),rp=$("rp").value.trim(),rd=$("rd").value;
 if(!rn||!/^\d{10}$/.test(rp)||!rd){$("rm").innerHTML='<div class="msg err">Enter name, a 10 digit phone number and a date.</div>';return}
 var rid="RS"+Math.floor(1000+Math.random()*9000),rtv=$("rt").value,rgv=$("rg").value,fm=e.target;
@@ -86,6 +88,19 @@ $("sp").innerHTML='<div style="color:#6b5a50;font-size:13px;margin-bottom:6px">'
 $("wo").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi Abhiruchi, I want to order today's special: "+S.items.join(", "));
 if(CHANNEL){$("wc").href=CHANNEL}else{$("wc").style.display="none"}}
 special();
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!b.dataset.cpa)return;
+var v=($("cpi").value||"").trim().toUpperCase(),C=getCoupons().filter(function(x){return x.active&&x.code===v})[0],t=tot();
+if(!C){dmsg='<div class="msg err">Invalid or inactive coupon.</div>'}else if(t.s<C.min){dmsg='<div class="msg err">Add items worth ₹'+C.min+' to use '+C.code+'.</div>'}else{cpn=C;dmsg=""}refresh()});
+function offersCart(t){var C=getCoupons().filter(function(c){return c.active}).sort(function(x,y){return x.min-y.min});if(!C.length)return"";
+var h='<div style="margin-top:12px"><b style="color:var(--m)">Available offers</b>';
+C.forEach(function(c){var ok=t.s>=c.min,on=cpn&&cpn.code===c.code,sv=c.type==="pct"?Math.round(t.s*c.value/100):Math.min(c.value,t.s),pc=Math.min(100,Math.round(t.s/c.min*100));
+h+='<div style="border:1.5px dashed '+(ok?'var(--g)':'#d9cfc4')+';border-radius:10px;padding:9px 10px;margin-top:8px;background:'+(on?'#eaf6ec':'#fff')+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>'+c.code+'</b><div style="font-size:12px;color:#6b5a50">'+(c.type==="pct"?c.value+"% off":"₹"+c.value+" off")+' on orders above ₹'+c.min+'</div></div>'+
+(on?'<button class="add" data-cpr="1">Remove</button>':ok?'<button class="add" data-cpo="'+c.code+'">Apply (save ₹'+sv+')</button>':'<span style="font-size:12px;color:#b35a00;text-align:right">Add ₹'+(c.min-t.s)+' more<br>to unlock</span>')+'</div>'+
+(ok?'':'<div style="height:5px;background:#eee;border-radius:4px;margin-top:7px"><div style="height:5px;width:'+pc+'%;background:var(--g);border-radius:4px"></div></div>')+'</div>'});
+return h+'</div>'}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+if(b.dataset.cpo){var C=getCoupons().filter(function(x){return x.active&&x.code===b.dataset.cpo})[0];if(C&&tot().s>=C.min){cpn=C;dmsg=""}refresh()}
+if(b.dataset.cpr){cpn=null;dmsg="";refresh()}});
 var ADV=200,payCb=null,payM="UPI";
 var UPI_ID="abhiruchi@demo",payAmt=0;
 function drawQR(){var q=$("pmq");if(!q)return;if(payM!=="UPI"){q.innerHTML="";return}
@@ -98,5 +113,10 @@ if(d.qp){$("pm").style.display="none";var f=payCb;payCb=null;if(f)f("UPI QR");re
 document.addEventListener("submit",function(e){if(e.target.id!=="pf")return;e.preventDefault();var v=$("pmi").value.trim();
 if(payM==="UPI"?v.indexOf("@")<1:v.replace(/\D/g,"").length<12){$("pme").innerHTML='<div class="msg err">Enter a valid '+(payM==="UPI"?"UPI ID":"card number")+'.</div>';return}
 var g=$("pmgo");g.disabled=true;g.textContent="Processing...";setTimeout(function(){$("pm").style.display="none";var f=payCb;payCb=null;if(f)f(payM)},1200)});
+function offers(){var C=getCoupons().filter(function(c){return c.active}),s=$("offers");if(!C.length){s.style.display="none";return}s.style.display="";
+$("ofr").innerHTML=C.map(function(c){return'<div class="card" style="border:2px dashed var(--g)"><b style="font-size:22px;color:var(--m)">'+(c.type==="pct"?c.value+"% OFF":"₹"+c.value+" OFF")+'</b><div style="font-size:13px;color:#6b5a50;margin:4px 0 10px">On orders above ₹'+c.min+'</div><span style="background:#fbefd9;padding:5px 12px;border-radius:8px;font-weight:700;letter-spacing:1px">'+c.code+'</span> <button class="add" data-oc="'+c.code+'" style="margin-left:6px">Copy code</button></div>'}).join("")}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!b.dataset.oc)return;try{navigator.clipboard.writeText(b.dataset.oc)}catch(x){}b.textContent="Copied"});
+window.addEventListener("focus",function(){offers();if(typeof special==="function")special()});
+offers();
 tabs();refresh();
 </script></body></html>
