@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abhiruchi Restaurant</title>
+<style>
+:root{--m:#7a1426;--g:#d9a441;--bg:#fffaf2;--ink:#2a1a14;--line:#eadfce}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:var(--m);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 20px}
+header b{font-size:20px;color:var(--g)}header a{color:#fff;text-decoration:none;font-size:14px}.sp{flex:1}
+.cb{background:var(--g);color:#2a1a14;border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(135deg,#7a1426,#4a0b17);color:#fff;text-align:center;padding:64px 20px}
+.hero h1{font-size:40px;margin:0 0 8px;color:var(--g)}.hero p{max-width:560px;margin:0 auto 18px;opacity:.9}
+.btn{background:var(--g);color:#2a1a14;border:0;border-radius:10px;padding:11px 20px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+section{max-width:1000px;margin:0 auto;padding:34px 18px}h2{color:var(--m);margin:0 0 14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button,.vf button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 14px;cursor:pointer}
+.tabs button.on,.vf button.on{background:var(--m);color:#fff;border-color:var(--m)}
+.tool{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tool input{flex:1;min-width:180px;padding:10px;border:1px solid var(--line);border-radius:10px}.vf{display:flex;gap:6px}
+#menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.it{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.ic{font-size:34px;width:54px;height:54px;background:#fbefd9;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.bd{flex:1}.nm{font-weight:700}.bd p{margin:4px 0 8px;font-size:13px;color:#6b5a50}.pr{display:flex;justify-content:space-between;align-items:center}
+.dot{display:inline-block;width:11px;height:11px;border:2px solid;margin-right:6px;border-radius:2px;position:relative;top:1px}.dot.v{border-color:#1b8a3a;background:#1b8a3a}.dot.n{border-color:#b3261e;background:#b3261e}
+.add{border:1px solid var(--m);color:var(--m);background:#fff;border-radius:8px;padding:6px 16px;font-weight:700;cursor:pointer}
+.qt{display:inline-flex;align-items:center;gap:10px;background:var(--m);color:#fff;border-radius:8px;padding:3px 8px}.qt button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+form input,form select{width:100%;padding:10px;margin:5px 0;border:1px solid var(--line);border-radius:9px;font:inherit}
+#drawer{position:fixed;top:0;right:-420px;width:min(400px,100%);height:100%;background:#fff;z-index:20;box-shadow:-4px 0 20px rgba(0,0,0,.2);transition:right .25s;display:flex;flex-direction:column}
+#drawer.open{right:0}#dh{padding:14px 16px;background:var(--m);color:#fff;display:flex;justify-content:space-between;align-items:center}#dh button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#db{padding:14px;overflow:auto;flex:1}.ln{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}.tot{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.msg{padding:10px;border-radius:9px;background:#e7f6ec;color:#17612f;margin-top:8px;font-size:14px}.err{background:#fde8e6;color:#8a1c14}
+footer{background:#2a1a14;color:#d8c9b8;text-align:center;padding:22px;font-size:13px}.stars{color:var(--g)}
+</style></head><body>
+<header><b>Abhiruchi</b><a href="#menus">Menu</a><a href="#reserve">Reserve</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><span class="sp"></span><button class="cb" id="cbtn">Cart (<span id="cc">0</span>)</button></header>
+<div class="hero"><h1>Abhiruchi Restaurant</h1><p>Authentic Andhra flavours, dum biryani and tandoor favourites. Dine in, take away or get it delivered.</p><a class="btn" href="#menus">Order now</a> <a class="btn" href="#reserve" style="background:#fff">Reserve a table</a></div>
+<section id="special" style="padding-bottom:0"><div class="card" style="border:2px solid var(--g)"><h2 style="margin:0 0 6px">Today's Special</h2><div id="sp"></div><div style="margin-top:10px"><a class="btn" id="wo" target="_blank" rel="noopener">Order on WhatsApp</a> <a class="btn" id="wc" target="_blank" rel="noopener" style="background:#25D366;color:#fff">Join our WhatsApp channel</a></div></div></section><section id="menus"><h2>Our Menu</h2><div class="tabs" id="tabs"></div>
+<div class="tool"><input id="q" placeholder="Search dishes"><div class="vf" id="vf"><button data-v="all" class="on">All</button><button data-v="1">Veg</button><button data-v="0">Non-veg</button></div></div><div id="menu"></div></section>
+<section id="reserve"><h2>Reserve a Table</h2><div class="card"><form id="rf"><div class="grid2"><input id="rn" placeholder="Your name"><input id="rp" placeholder="Phone number"><input id="rd" type="date"><input id="rt" type="time" value="19:30"><select id="rg"><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option></select></div><button class="btn" type="submit" style="margin-top:8px">Book table</button><div id="rm"></div></form></div></section>
+<section id="reviews"><h2>What Guests Say</h2><div class="grid2"><div class="card"><div class="stars">★★★★★</div><p>The dum biryani is the best in town. Perfect spice and generous portions.</p><b>Sravani K.</b></div><div class="card"><div class="stars">★★★★★</div><p>Apollo fish and Gongura mutton were outstanding. Staff was very courteous.</p><b>Ravi T.</b></div><div class="card"><div class="stars">★★★★☆</div><p>Great family restaurant. Delivery was fast and the food arrived hot.</p><b>Lakshmi P.</b></div></div></section>
+<section id="contact"><h2>Visit Us</h2><div class="card"><p><b>Abhiruchi Restaurant</b><br>Main Road, Your City</p><p>Open daily 11:00 AM to 11:00 PM<br>Phone: +91 70136 53695</p></div></section>
+<footer>Abhiruchi Restaurant demo by Harivya. Orders and reservations are stored in this browser only.</footer>
+<div id="drawer"><div id="dh"><b>Your Order</b><button id="dx">×</button></div><div id="db"></div></div>
+<script>
+var M=[["Chilli Chicken","Starters",220,0,"Crispy chicken tossed in a spicy sauce"],["Chicken 65","Starters",210,0,"Classic South Indian fried chicken"],["Apollo Fish","Starters",260,0,"Fish fry with curry leaf and chilli"],["Paneer Tikka","Starters",200,1,"Tandoor grilled paneer with spices"],["Gobi Manchurian","Starters",160,1,"Crisp cauliflower in Indo-Chinese sauce"],
+["Chicken Dum Biryani","Biryani",240,0,"Slow cooked basmati with tender chicken"],["Mutton Biryani","Biryani",320,0,"Rich dum biryani with juicy mutton"],["Egg Biryani","Biryani",180,0,"Fragrant biryani with spiced boiled eggs"],["Veg Biryani","Biryani",170,1,"Mixed vegetables in aromatic rice"],["Guntur Biryani","Biryani",260,0,"Fiery Guntur style biryani with bold spices"],["Ulavacharu Biryani","Biryani",280,0,"Biryani with traditional horse gram ulavacharu"],["Prawns Biryani","Biryani",340,0,"Dum biryani layered with fresh prawns"],["Fish Biryani","Biryani",300,0,"Aromatic biryani with spiced fish pieces"],["Mandi","Biryani",350,0,"Arabian style rice with slow cooked tender meat"],
+["Andhra Chicken Curry","Curries",230,0,"Spicy home style Andhra curry"],["Gongura Mutton","Curries",320,0,"Mutton cooked with tangy gongura leaves"],["Paneer Butter Masala","Curries",210,1,"Creamy tomato gravy with paneer"],["Dal Tadka","Curries",140,1,"Yellow dal tempered with ghee and garlic"],
+["Butter Naan","Breads",40,1,"Soft tandoor naan with butter"],["Rumali Roti","Breads",30,1,"Thin handkerchief roti"],["Tandoori Roti","Breads",25,1,"Whole wheat roti from the tandoor"],
+["Double Ka Meetha","Desserts",90,1,"Hyderabadi bread pudding"],["Gulab Jamun","Desserts",70,1,"Warm milk dumplings in sugar syrup"],["Ice Cream","Desserts",80,1,"Vanilla, strawberry or chocolate"],
+["Fresh Lime Soda","Drinks",60,1,"Sweet or salted"],["Buttermilk","Drinks",40,1,"Spiced chilled buttermilk"],["Masala Soda","Drinks",50,1,"Fizzy soda with masala"]].map(function(x,i){return{id:i,n:x[0],c:x[1],p:x[2],v:x[3],d:x[4]}});
+var CATS=["All","Starters","Biryani","Curries","Breads","Desserts","Drinks"],EM={Starters:"🍗",Biryani:"🍛",Curries:"🍲",Breads:"🫓",Desserts:"🍮",Drinks:"🥤"};
+var cart={},cat="All",vf="all",qs="",dmsg="";
+function $(i){return document.getElementById(i)}
+function tot(){var s=0,c=0;for(var k in cart){s+=M[k].p*cart[k];c+=cart[k]}return{s:s,g:Math.round(s*0.05),c:c}}
+function tabs(){$("tabs").innerHTML=CATS.map(function(c){return'<button data-c="'+c+'" class="'+(c===cat?"on":"")+'">'+c+'</button>'}).join("")}
+function menu(){var h="";M.filter(function(m){return(cat==="All"||m.c===cat)&&(vf==="all"||String(m.v)===vf)&&m.n.toLowerCase().indexOf(qs)>-1}).forEach(function(m){var c=cart[m.id]||0;
+h+='<div class="it"><div class="ic">'+EM[m.c]+'</div><div class="bd"><div class="nm"><span class="dot '+(m.v?"v":"n")+'"></span>'+m.n+'</div><p>'+m.d+'</p><div class="pr"><b>₹'+m.p+'</b>'+(c?'<span class="qt"><button data-d="'+m.id+'">-</button>'+c+'<button data-a="'+m.id+'">+</button></span>':'<button class="add" data-a="'+m.id+'">Add</button>')+'</div></div></div>'});
+$("menu").innerHTML=h||"<p>No dishes found.</p>"}
+function drawer(){var t=tot(),h="";$("cc").textContent=t.c;
+if(!t.c){h='<p>Your cart is empty.</p>'}else{for(var k in cart){h+='<div class="ln"><span>'+M[k].n+' x '+cart[k]+'</span><b>₹'+M[k].p*cart[k]+'</b></div>'}
+h+='<div class="tot"><div class="ln"><span>Subtotal</span><span>₹'+t.s+'</span></div><div class="ln"><span>GST 5%</span><span>₹'+t.g+'</span></div><div class="ln"><b>Total</b><b>₹'+(t.s+t.g)+'</b></div></div>';
+h+='<form id="of"><input id="on" placeholder="Your name"><input id="op" placeholder="Phone number"><select id="ot"><option>Dine-in</option><option>Takeaway</option><option>Delivery</option></select><input id="otb" placeholder="Table number"><input id="oa" placeholder="Delivery address" style="display:none"><button class="btn" type="submit" style="width:100%;margin-top:6px">Place order</button></form>'}
+$("db").innerHTML=h+dmsg}
+function refresh(){menu();drawer()}
+function save(k,v){var L=[];try{L=JSON.parse(localStorage.getItem(k))||[]}catch(e){}L.unshift(v);localStorage.setItem(k,JSON.stringify(L))}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+if(d.a!==undefined){cart[d.a]=(cart[d.a]||0)+1;dmsg="";refresh();return}
+if(d.d!==undefined){cart[d.d]=(cart[d.d]||0)-1;if(cart[d.d]<=0)delete cart[d.d];refresh();return}
+if(d.c){cat=d.c;tabs();menu();return}
+if(d.v){vf=d.v;[].forEach.call(document.querySelectorAll("#vf button"),function(x){x.classList.toggle("on",x.dataset.v===vf)});menu();return}
+if(b.id==="cbtn"){$("drawer").classList.add("open")}if(b.id==="dx"){$("drawer").classList.remove("open")}});
+$("q").addEventListener("input",function(e){qs=e.target.value.toLowerCase();menu()});
+document.addEventListener("change",function(e){if(e.target.id==="ot"){$("otb").style.display=e.target.value==="Dine-in"?"":"none";$("oa").style.display=e.target.value==="Delivery"?"":"none"}});
+document.addEventListener("submit",function(e){e.preventDefault();
+if(e.target.id==="of"){var n=$("on").value.trim(),p=$("op").value.trim(),ty=$("ot").value,tb=$("otb").value.trim(),ad=$("oa").value.trim();
+if(!n||!/^\d{10}$/.test(p)){dmsg='<div class="msg err">Enter your name and a 10 digit phone number.</div>';drawer();return}
+if(ty==="Dine-in"&&!tb){dmsg='<div class="msg err">Enter your table number.</div>';drawer();return}
+if(ty==="Delivery"&&!ad){dmsg='<div class="msg err">Enter your delivery address.</div>';drawer();return}
+var t=tot(),id="AB"+Math.floor(1000+Math.random()*9000),items=[];for(var k in cart)items.push({n:M[k].n,q:cart[k],p:M[k].p});
+save("ab_orders",{id:id,t:Date.now(),name:n,phone:p,type:ty,table:tb,address:ad,items:items,total:t.s+t.g,status:"New"});
+cart={};dmsg='<div class="msg">Order '+id+' placed! We will start preparing it now.</div>';refresh();return}
+if(e.target.id==="rf"){var rn=$("rn").value.trim(),rp=$("rp").value.trim(),rd=$("rd").value;
+if(!rn||!/^\d{10}$/.test(rp)||!rd){$("rm").innerHTML='<div class="msg err">Enter name, a 10 digit phone number and a date.</div>';return}
+var rid="RS"+Math.floor(1000+Math.random()*9000);save("ab_res",{id:rid,t:Date.now(),name:rn,phone:rp,date:rd,time:$("rt").value,guests:$("rg").value,status:"Pending"});
+$("rm").innerHTML='<div class="msg">Table request '+rid+' received for '+rd+' at '+$("rt").value+'. We will confirm shortly.</div>';e.target.reset();$("rt").value="19:30"}});
+$("rd").min=new Date().toISOString().slice(0,10);
+var PHONE="917013653695",CHANNEL="";
+function special(){var S;try{S=JSON.parse(localStorage.getItem("ab_special"))}catch(e){}
+if(!S||!S.items)S={date:new Date().toLocaleDateString(),items:["Guntur Biryani","Ulavacharu Biryani","Mandi"]};
+$("sp").innerHTML='<div style="color:#6b5a50;font-size:13px;margin-bottom:6px">'+S.date+'</div>'+S.items.map(function(x){return'<span style="display:inline-block;background:#fbefd9;border-radius:18px;padding:6px 14px;margin:3px;font-weight:600">'+x+'</span>'}).join("");
+$("wo").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi Abhiruchi, I want to order today's special: "+S.items.join(", "));
+if(CHANNEL){$("wc").href=CHANNEL}else{$("wc").style.display="none"}}
+special();
+tabs();refresh();
+</script></body></html>

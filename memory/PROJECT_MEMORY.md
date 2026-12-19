@@ -66,7 +66,7 @@ Repository: /Users/harishmamidi/Portfolio/harivya-portfolio
 Remote: https://github.com/harivyaofficial-droid/harivya-portfolio
 Live: https://harivyaofficial-droid.github.io/harivya-portfolio/
 
-Brand: Harivya Digital Solutions.
+Brand: Harivya Tech Works.
 Offer: professional websites for local businesses, plus maintenance and hosting.
 
 Demo batches:

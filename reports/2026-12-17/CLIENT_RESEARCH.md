@@ -1,14 +1,14 @@
 # Client Requirement & Premium Website Research
 
 **Prepared on:** December 17, 2026
-**Project:** Harivya Digital Solutions — Demo Website System
+**Project:** Harivya Tech Works — Demo Website System
 **Purpose:** Research premium brand websites, document client requirements, and create a reverse-engineering blueprint for the demo websites.
 
 ---
 
 ## 1. Services We Provide
 
-Harivya Digital Solutions focuses on:
+Harivya Tech Works focuses on:
 
 - Premium website design and development
 - High-converting landing pages
